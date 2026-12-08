@@ -1,0 +1,53 @@
+{
+ "B1_clear": {
+  "must": [
+   {"id": "java", "type": "skill_any", "any": ["java"], "label": "Java"},
+   {"id": "kafka", "type": "skill_any", "any": ["kafka"], "label": "Kafka"},
+   {"id": "distributed", "type": "skill_any", "any": ["distributed systems"], "label": "Scalable distributed systems"},
+   {"id": "years", "type": "years", "min": 5, "max": 8, "label": "5-8 years"},
+   {"id": "city", "type": "location_any", "any": ["bengaluru", "bangalore"], "label": "Bengaluru"}
+  ],
+  "preferred": ["product engineering experience"]
+ },
+ "B2_vague": {
+  "assumptions": "Vague brief. Gold parse assumes clarification answers: backend language skill, >= 3 years. Product company preferred.",
+  "must": [
+   {"id": "backend", "type": "skill_any", "any": ["java", "python", "go", "node.js", "c#", "ruby", "kotlin", "scala"], "label": "Backend language in production"},
+   {"id": "years", "type": "years", "min": 3, "max": 40, "label": ">= 3 years"}
+  ],
+  "preferred": ["product company"]
+ },
+ "B3_complex": {
+  "must": [
+   {"id": "k8s", "type": "skill_any", "any": ["kubernetes"], "label": "Kubernetes in production"},
+   {"id": "tf", "type": "skill_any", "any": ["terraform"], "label": "Terraform in production"},
+   {"id": "golang", "type": "skill_any", "any": ["go", "rust"], "label": "Go or Rust"},
+   {"id": "years", "type": "years", "min": 8, "max": 12, "label": "8-12 years"},
+   {"id": "city", "type": "location_any", "any": ["hyderabad", "bengaluru", "bangalore", "remote"], "label": "Hyderabad / Bengaluru / Remote"},
+   {"id": "not_services", "type": "not_services_only", "label": "Not services-only"}
+  ],
+  "preferred": ["observability tooling", "on-call ownership", "kafka"]
+ },
+ "B4_hard": {
+  "must": [
+   {"id": "pulsar", "type": "skill_any", "any": ["pulsar"], "label": "Pulsar in production"},
+   {"id": "flink", "type": "skill_any", "any": ["flink"], "label": "Flink in production"},
+   {"id": "rust", "type": "skill_any", "any": ["rust"], "label": "Rust"},
+   {"id": "cassandra", "type": "skill_any", "any": ["cassandra"], "label": "Cassandra"},
+   {"id": "lead", "type": "regex", "pattern": "\\b(led|managed|leading)\\b[^.]{0,40}\\b(1\\d|2\\d)\\+?\\s+(engineers|people|developers)", "label": "Led team of 10+"},
+   {"id": "years", "type": "years", "min": 10, "max": 40, "label": "10+ years"},
+   {"id": "city", "type": "location_any", "any": ["bengaluru", "bangalore"], "label": "Bengaluru"}
+  ],
+  "preferred": []
+ },
+ "B5_transferable": {
+  "must": [
+   {"id": "python", "type": "skill_any", "any": ["python"], "label": "Python"},
+   {"id": "ml", "type": "skill_any", "any": ["machine learning"], "label": "Machine learning"},
+   {"id": "rest", "type": "skill_any", "any": ["fastapi", "django"], "label": "FastAPI or Django production services"},
+   {"id": "stream", "type": "skill_any", "any": ["kafka", "pulsar", "rabbitmq", "kinesis", "pubsub"], "label": "Kafka or similar streaming"},
+   {"id": "years", "type": "years", "min": 3, "max": 6, "label": "3-6 years"}
+  ],
+  "preferred": []
+ }
+}

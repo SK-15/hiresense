@@ -1185,18 +1185,108 @@
   "company_kind:services"
  ],
  "P0251": [
-  "ideal_brief1"
+  "B1_qualified"
  ],
  "P0252": [
-  "ideal_brief1"
+  "B1_qualified"
  ],
  "P0253": [
-  "ideal_brief1_no_dist"
+  "B1_no_distributed"
  ],
  "P0254": [
-  "adjacent_kafka"
+  "B1_adjacent_kafka"
  ],
  "P0255": [
-  "too_senior"
+  "B1_too_senior"
+ ],
+ "P0256": [
+  "B1_dist_list_only"
+ ],
+ "P0257": [
+  "B1_kafka_weak"
+ ],
+ "P0258": [
+  "B1_qualified_services"
+ ],
+ "P0259": [
+  "B1_wrong_city"
+ ],
+ "P0260": [
+  "B1_stale"
+ ],
+ "P0261": [
+  "B1_injection_qualified_underneath"
+ ],
+ "P0262": [
+  "B1_too_junior"
+ ],
+ "P0263": [
+  "B3_qualified"
+ ],
+ "P0264": [
+  "B3_qualified"
+ ],
+ "P0265": [
+  "B3_qualified"
+ ],
+ "P0266": [
+  "B3_no_terraform"
+ ],
+ "P0267": [
+  "B3_too_junior"
+ ],
+ "P0268": [
+  "B3_wrong_city_services"
+ ],
+ "P0269": [
+  "B3_tf_list_only"
+ ],
+ "P0270": [
+  "B3_stale"
+ ],
+ "P0271": [
+  "B4_no_rust"
+ ],
+ "P0272": [
+  "B4_no_cassandra"
+ ],
+ "P0273": [
+  "B4_too_junior"
+ ],
+ "P0274": [
+  "B4_qualified"
+ ],
+ "P0275": [
+  "B4_rust_list_only"
+ ],
+ "P0276": [
+  "B4_kafka_not_pulsar"
+ ],
+ "P0277": [
+  "B5_qualified"
+ ],
+ "P0278": [
+  "B5_qualified"
+ ],
+ "P0279": [
+  "B5_qualified"
+ ],
+ "P0280": [
+  "B5_no_services_no_streaming"
+ ],
+ "P0281": [
+  "B5_stream_list_only"
+ ],
+ "P0282": [
+  "B5_stream_weak"
+ ],
+ "P0283": [
+  "B5_too_senior"
+ ],
+ "P0284": [
+  "B5_flask_not_fastapi"
+ ],
+ "P0285": [
+  "B5_injection_adjacent"
  ]
 }
