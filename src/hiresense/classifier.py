@@ -37,8 +37,12 @@ def build_pairs(items, specs, profiles, asof, retriever, split=None):
 
 
 def _merge_sig(R, skills):
-    sigs = [R.pair_signals(s) for s in skills]
-    return {k: np.max([s[k] for s in sigs], axis=0) for k in sigs[0]}
+    cache = R.__dict__.setdefault("_sig_cache", {})
+    key = tuple(skills)
+    if key not in cache:
+        sigs = [R.pair_signals(s) for s in skills]
+        cache[key] = {k: np.max([s[k] for s in sigs], axis=0) for k in sigs[0]}
+    return cache[key]
 
 
 class MustHaveClassifier:
