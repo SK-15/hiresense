@@ -212,6 +212,20 @@ class Retriever:
                     ev[s] = {"source": src, "snippet": c.text[:240]}
         return ev
 
+    def pair_signals(self, skill: str) -> dict[str, np.ndarray]:
+        """Per-profile retrieval signals for one skill (inputs to the must-have classifier)."""
+        c = ont.canonical(skill) or skill.lower()
+        bm = self._skill_chunk_scores(c)
+        qv = self.embedder["encode"]([c])
+        dn = np.asarray(self.E @ qv.T).ravel()
+        is_job = np.array([ch.kind == "job" for ch in self.chunks])
+        n = len(self.ids)
+        out = {k: np.zeros(n, dtype=np.float32) for k in ("bm25_job", "bm25_prof", "dense_job")}
+        np.maximum.at(out["bm25_job"], self.chunk_pid[is_job], bm[is_job])
+        np.maximum.at(out["bm25_prof"], self.chunk_pid[~is_job], bm[~is_job])
+        np.maximum.at(out["dense_job"], self.chunk_pid[is_job], dn[is_job])
+        return out
+
     def coverage(self, skills: list[str]) -> dict[str, dict]:
         """How many profiles evidence each skill: in a job (usage) vs only in profile text."""
         out = {}

@@ -1,0 +1,386 @@
+[
+ {
+  "id": "S001",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Owned the event backbone on Kafka, 15 topics in production.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S002",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Tuned Kafka consumer lag for the payments pipeline.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S003",
+  "split": "dev",
+  "skill": "java",
+  "text": "Rewrote the billing engine in Java 17, cutting GC pauses by 40%.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S004",
+  "split": "dev",
+  "skill": "kubernetes",
+  "text": "Our team runs everything on k8s; I handled upgrades and on-call.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S005",
+  "split": "dev",
+  "skill": "terraform",
+  "text": "Authored Terraform modules for VPC and EKS across 3 accounts.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S006",
+  "split": "dev",
+  "skill": "flink",
+  "text": "Built real-time fraud scoring on Apache Flink.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S007",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Sat in on Kafka brown-bag sessions run by the platform team.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S008",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Familiar with Kafka concepts through internal wiki reading.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S009",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Studied for the Confluent Kafka certification.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S010",
+  "split": "dev",
+  "skill": "java",
+  "text": "Interested in Java and keen to move into backend roles.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S011",
+  "split": "dev",
+  "skill": "kubernetes",
+  "text": "Shadowed the SRE team during Kubernetes incident reviews.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S012",
+  "split": "dev",
+  "skill": "kubernetes",
+  "text": "Wants to learn Kubernetes next year.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S013",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Have not worked with Kafka before.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S014",
+  "split": "dev",
+  "skill": "java",
+  "text": "Prefers Python; has no Java experience.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S015",
+  "split": "dev",
+  "skill": "pulsar",
+  "text": "Built Kafka streaming pipelines at 40M events/day.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S016",
+  "split": "dev",
+  "skill": "flink",
+  "text": "Built streaming jobs on Spark Structured Streaming.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S017",
+  "split": "dev",
+  "skill": "cassandra",
+  "text": "Operated DynamoDB tables serving 2M reads/sec.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S018",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Built RabbitMQ workflows processing 10M messages/day.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S019",
+  "split": "dev",
+  "skill": "kafka",
+  "text": "Built Kafka-based streaming platform processing 40M events/day.",
+  "truth": "unknown",
+  "ended": "2018-03"
+ },
+ {
+  "id": "S020",
+  "split": "dev",
+  "skill": "java",
+  "text": "Designed Java services handling 5M requests/day.",
+  "truth": "unknown",
+  "ended": "2018-03"
+ },
+ {
+  "id": "S021",
+  "split": "test1",
+  "skill": "kafka",
+  "text": "Led the Kafka platform team; defined topic standards and ran capacity planning.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S022",
+  "split": "test1",
+  "skill": "python",
+  "text": "Wrote the Python ETL layer that ingests 3M records nightly.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S023",
+  "split": "test1",
+  "skill": "rust",
+  "text": "Shipped a Rust ingestion service replacing a Python prototype.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S024",
+  "split": "test1",
+  "skill": "cassandra",
+  "text": "Managed Cassandra clusters and led the schema redesign for time-series data.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S025",
+  "split": "test1",
+  "skill": "terraform",
+  "text": "Provisioned production infrastructure through Terraform and owned the module registry.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S026",
+  "split": "test1",
+  "skill": "kafka",
+  "text": "Attended a two-day Kafka workshop organised by the vendor.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S027",
+  "split": "test1",
+  "skill": "flink",
+  "text": "Currently reading about Flink to prepare for an upcoming project.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S028",
+  "split": "test1",
+  "skill": "rust",
+  "text": "Hobbyist Rust projects on weekends; nothing at work yet.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S029",
+  "split": "test1",
+  "skill": "kubernetes",
+  "text": "Watched demos of Kubernetes deployments given by the infra team.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S030",
+  "split": "test1",
+  "skill": "java",
+  "text": "Never written Java professionally.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S031",
+  "split": "test1",
+  "skill": "terraform",
+  "text": "Managed infrastructure with Ansible and manual CloudFormation templates.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S032",
+  "split": "test1",
+  "skill": "pulsar",
+  "text": "Operated Kafka clusters for the messaging layer.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S033",
+  "split": "test1",
+  "skill": "rust",
+  "text": "Services were written in Go; no Rust involved.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S034",
+  "split": "test1",
+  "skill": "kafka",
+  "text": "Built Kafka consumers for order events at 20M messages/day.",
+  "truth": "unknown",
+  "ended": "2018-03"
+ },
+ {
+  "id": "S035",
+  "split": "test2",
+  "skill": "go",
+  "text": "Re-architected the order router in Go; it now serves 8K req/s.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S036",
+  "split": "test2",
+  "skill": "spark",
+  "text": "Maintained the Spark jobs that compute nightly revenue aggregates.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S037",
+  "split": "test2",
+  "skill": "docker",
+  "text": "Containerised the monolith with Docker and wrote the CI image pipeline.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S038",
+  "split": "test2",
+  "skill": "postgresql",
+  "text": "Tuned Postgres queries and designed the partitioning scheme for 2TB tables.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S039",
+  "split": "test2",
+  "skill": "machine learning",
+  "text": "Trained and shipped machine learning models for fraud detection.",
+  "truth": "met",
+  "ended": null
+ },
+ {
+  "id": "S040",
+  "split": "test2",
+  "skill": "kafka",
+  "text": "Went through an online Kafka tutorial series over a few evenings.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S041",
+  "split": "test2",
+  "skill": "flink",
+  "text": "Gave a lunch-and-learn summarising a Flink blog post.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S042",
+  "split": "test2",
+  "skill": "rust",
+  "text": "Exploring Rust as a side project.",
+  "truth": "unknown",
+  "ended": null
+ },
+ {
+  "id": "S043",
+  "split": "test2",
+  "skill": "terraform",
+  "text": "Terraform may be adopted later; I was not involved yet.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S044",
+  "split": "test2",
+  "skill": "python",
+  "text": "Everything we built was in Java; zero Python involved.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S045",
+  "split": "test2",
+  "skill": "kubernetes",
+  "text": "Deployed to bare-metal servers with shell scripts, without any container orchestration.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S046",
+  "split": "test2",
+  "skill": "cassandra",
+  "text": "Used MongoDB for all document storage.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S047",
+  "split": "test2",
+  "skill": "pulsar",
+  "text": "Ran RabbitMQ for task queues.",
+  "truth": "not_met",
+  "ended": null
+ },
+ {
+  "id": "S048",
+  "split": "test2",
+  "skill": "spark",
+  "text": "Built Spark pipelines processing 2TB daily.",
+  "truth": "unknown",
+  "ended": "2018-03"
+ }
+]
