@@ -1,0 +1,27 @@
+[
+ {
+  "id": "B1_clear",
+  "kind": "clear",
+  "text": "Senior backend engineer in Bengaluru, 5–8 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems."
+ },
+ {
+  "id": "B2_vague",
+  "kind": "vague",
+  "text": "We need a good engineer who can build backend things and work well with the team. Someone experienced, ideally from a product company."
+ },
+ {
+  "id": "B3_complex",
+  "kind": "complex",
+  "text": "Staff-level platform engineer, 8–12 years, Hyderabad or Bengaluru or remote. Must have Kubernetes and Terraform in production, and Go or Rust. Strong preference for observability tooling and on-call ownership. Nice to have Kafka. Candidates who only did consulting or services work without owning production systems are not a fit."
+ },
+ {
+  "id": "B4_hard",
+  "kind": "hard_to_fill",
+  "text": "Principal engineer in Bengaluru, 10+ years, deep Pulsar and Flink in production, plus Rust and Cassandra experience, and prior experience leading a team of 10+."
+ },
+ {
+  "id": "B5_transferable",
+  "kind": "transferable",
+  "text": "Data scientist moving into a backend role: 3–6 years, strong Python and machine learning, must be able to build production REST services (FastAPI or Django) and have worked with Kafka or similar streaming."
+ }
+]

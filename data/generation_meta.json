@@ -1,0 +1,1202 @@
+{
+ "P0001": [
+  "arch:frontend",
+  "company_kind:product"
+ ],
+ "P0002": [
+  "arch:adjacent_msg",
+  "company_kind:product",
+  "stale_experience",
+  "misleading_description",
+  "inconsistent_terms"
+ ],
+ "P0003": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "contradictory_dates",
+  "ambiguous_title"
+ ],
+ "P0004": [
+  "arch:ml_eng",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0005": [
+  "arch:java_backend",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0006": [
+  "arch:data_eng",
+  "company_kind:product"
+ ],
+ "P0007": [
+  "arch:python_backend",
+  "company_kind:product",
+  "stale_experience",
+  "inflated_years",
+  "ambiguous_title"
+ ],
+ "P0008": [
+  "arch:adjacent_msg",
+  "company_kind:services"
+ ],
+ "P0009": [
+  "arch:fresher_java",
+  "company_kind:startup"
+ ],
+ "P0010": [
+  "arch:data_eng",
+  "company_kind:startup"
+ ],
+ "P0011": [
+  "arch:frontend",
+  "company_kind:services"
+ ],
+ "P0012": [
+  "arch:data_eng",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0013": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0014": [
+  "arch:python_backend",
+  "company_kind:product",
+  "missing_fields"
+ ],
+ "P0015": [
+  "arch:devops",
+  "company_kind:services",
+  "ambiguous_title"
+ ],
+ "P0016": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0017": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0018": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0019": [
+  "arch:java_backend",
+  "company_kind:product",
+  "unsupported_claims"
+ ],
+ "P0020": [
+  "arch:python_backend",
+  "company_kind:services",
+  "contradictory_dates"
+ ],
+ "P0021": [
+  "arch:go_backend",
+  "company_kind:services",
+  "misleading_description"
+ ],
+ "P0022": [
+  "arch:go_backend",
+  "company_kind:services"
+ ],
+ "P0023": [
+  "arch:dotnet",
+  "company_kind:product",
+  "misleading_description"
+ ],
+ "P0024": [
+  "arch:data_eng",
+  "company_kind:product",
+  "inflated_years"
+ ],
+ "P0025": [
+  "arch:adjacent_msg",
+  "company_kind:startup"
+ ],
+ "P0026": [
+  "arch:fresher_java",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0027": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "ambiguous_title"
+ ],
+ "P0028": [
+  "arch:dotnet",
+  "company_kind:product"
+ ],
+ "P0029": [
+  "arch:dotnet",
+  "company_kind:product",
+  "inconsistent_terms",
+  "missing_fields"
+ ],
+ "P0030": [
+  "arch:go_backend",
+  "company_kind:product",
+  "missing_fields"
+ ],
+ "P0031": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0032": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0033": [
+  "arch:python_backend",
+  "company_kind:services",
+  "misleading_description"
+ ],
+ "P0034": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0035": [
+  "arch:java_backend",
+  "company_kind:startup",
+  "inconsistent_terms",
+  "unsupported_claims"
+ ],
+ "P0036": [
+  "arch:fullstack",
+  "company_kind:product",
+  "ambiguous_title"
+ ],
+ "P0037": [
+  "arch:data_eng",
+  "company_kind:product"
+ ],
+ "P0038": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0039": [
+  "arch:data_eng",
+  "company_kind:product",
+  "contradictory_dates"
+ ],
+ "P0040": [
+  "arch:ml_eng",
+  "company_kind:startup"
+ ],
+ "P0041": [
+  "arch:fullstack",
+  "company_kind:product",
+  "misleading_description",
+  "unsupported_claims"
+ ],
+ "P0042": [
+  "arch:data_eng",
+  "company_kind:services",
+  "overlapping_jobs_possible"
+ ],
+ "P0043": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "ambiguous_title"
+ ],
+ "P0044": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0045": [
+  "arch:fullstack",
+  "company_kind:services"
+ ],
+ "P0046": [
+  "arch:fullstack",
+  "company_kind:services",
+  "contradictory_dates",
+  "inconsistent_terms"
+ ],
+ "P0047": [
+  "arch:python_backend",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0048": [
+  "arch:dotnet",
+  "company_kind:services",
+  "missing_fields"
+ ],
+ "P0049": [
+  "arch:java_backend",
+  "company_kind:startup"
+ ],
+ "P0050": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0051": [
+  "arch:go_backend",
+  "company_kind:product",
+  "stale_experience",
+  "unsupported_claims",
+  "unsupported_claims"
+ ],
+ "P0052": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0053": [
+  "arch:go_backend",
+  "company_kind:startup",
+  "prompt_injection"
+ ],
+ "P0054": [
+  "arch:go_backend",
+  "company_kind:services",
+  "inconsistent_terms",
+  "missing_fields"
+ ],
+ "P0055": [
+  "arch:go_backend",
+  "company_kind:services"
+ ],
+ "P0056": [
+  "arch:dotnet",
+  "company_kind:services",
+  "ambiguous_title"
+ ],
+ "P0057": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0058": [
+  "arch:dotnet",
+  "company_kind:services"
+ ],
+ "P0059": [
+  "arch:messaging_eng",
+  "company_kind:services",
+  "missing_fields",
+  "unsupported_claims"
+ ],
+ "P0060": [
+  "arch:java_backend",
+  "company_kind:services",
+  "missing_fields"
+ ],
+ "P0061": [
+  "arch:messaging_eng",
+  "company_kind:services"
+ ],
+ "P0062": [
+  "arch:python_backend",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0063": [
+  "arch:go_backend",
+  "company_kind:services",
+  "overlapping_jobs_possible"
+ ],
+ "P0064": [
+  "arch:data_eng",
+  "company_kind:startup"
+ ],
+ "P0065": [
+  "arch:go_backend",
+  "company_kind:startup"
+ ],
+ "P0066": [
+  "arch:adjacent_msg",
+  "company_kind:services"
+ ],
+ "P0067": [
+  "arch:devops",
+  "company_kind:startup",
+  "unsupported_claims"
+ ],
+ "P0068": [
+  "arch:adjacent_msg",
+  "company_kind:startup",
+  "stale_experience",
+  "contradictory_dates"
+ ],
+ "P0069": [
+  "arch:devops",
+  "company_kind:product"
+ ],
+ "P0070": [
+  "arch:python_backend",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0071": [
+  "arch:fullstack",
+  "company_kind:services",
+  "missing_fields",
+  "unsupported_claims"
+ ],
+ "P0072": [
+  "arch:fullstack",
+  "company_kind:product"
+ ],
+ "P0073": [
+  "arch:fresher_java",
+  "company_kind:services"
+ ],
+ "P0074": [
+  "arch:data_eng",
+  "company_kind:product"
+ ],
+ "P0075": [
+  "arch:python_backend",
+  "company_kind:startup",
+  "overlapping_jobs_possible"
+ ],
+ "P0076": [
+  "arch:ml_eng",
+  "company_kind:product",
+  "ambiguous_title"
+ ],
+ "P0077": [
+  "arch:python_backend",
+  "company_kind:startup"
+ ],
+ "P0078": [
+  "arch:python_backend",
+  "company_kind:services",
+  "inflated_years"
+ ],
+ "P0079": [
+  "arch:dotnet",
+  "company_kind:startup"
+ ],
+ "P0080": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0081": [
+  "arch:dotnet",
+  "company_kind:product"
+ ],
+ "P0082": [
+  "arch:adjacent_msg",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0083": [
+  "arch:ml_eng",
+  "company_kind:startup"
+ ],
+ "P0084": [
+  "arch:data_eng",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0085": [
+  "arch:fullstack",
+  "company_kind:product",
+  "missing_fields"
+ ],
+ "P0086": [
+  "arch:adjacent_msg",
+  "company_kind:product"
+ ],
+ "P0087": [
+  "arch:python_backend",
+  "company_kind:startup",
+  "contradictory_dates"
+ ],
+ "P0088": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0089": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0090": [
+  "arch:java_backend",
+  "company_kind:product"
+ ],
+ "P0091": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0092": [
+  "arch:frontend",
+  "company_kind:services",
+  "ambiguous_title"
+ ],
+ "P0093": [
+  "arch:fullstack",
+  "company_kind:services",
+  "inconsistent_terms",
+  "unsupported_claims"
+ ],
+ "P0094": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0095": [
+  "arch:devops",
+  "company_kind:services",
+  "contradictory_dates"
+ ],
+ "P0096": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "contradictory_dates"
+ ],
+ "P0097": [
+  "arch:python_backend",
+  "company_kind:startup"
+ ],
+ "P0098": [
+  "arch:devops",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0099": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0100": [
+  "arch:python_backend",
+  "company_kind:startup",
+  "contradictory_dates"
+ ],
+ "P0101": [
+  "arch:java_backend",
+  "company_kind:services",
+  "overlapping_jobs_possible",
+  "unsupported_claims"
+ ],
+ "P0102": [
+  "arch:messaging_eng",
+  "company_kind:services"
+ ],
+ "P0103": [
+  "arch:devops",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0104": [
+  "arch:fresher_java",
+  "company_kind:services"
+ ],
+ "P0105": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0106": [
+  "arch:ml_eng",
+  "company_kind:product",
+  "stale_experience",
+  "inconsistent_terms"
+ ],
+ "P0107": [
+  "arch:ml_eng",
+  "company_kind:services",
+  "missing_fields"
+ ],
+ "P0108": [
+  "arch:java_backend",
+  "company_kind:services",
+  "contradictory_dates"
+ ],
+ "P0109": [
+  "arch:messaging_eng",
+  "company_kind:product",
+  "contradictory_dates"
+ ],
+ "P0110": [
+  "arch:java_backend",
+  "company_kind:product",
+  "missing_fields",
+  "inflated_years"
+ ],
+ "P0111": [
+  "arch:adjacent_msg",
+  "company_kind:services",
+  "unsupported_claims",
+  "unsupported_claims"
+ ],
+ "P0112": [
+  "arch:dotnet",
+  "company_kind:services"
+ ],
+ "P0113": [
+  "arch:data_eng",
+  "company_kind:product",
+  "inflated_years"
+ ],
+ "P0114": [
+  "arch:messaging_eng",
+  "company_kind:product"
+ ],
+ "P0115": [
+  "arch:fullstack",
+  "company_kind:product"
+ ],
+ "P0116": [
+  "arch:ml_eng",
+  "company_kind:product",
+  "stale_experience",
+  "contradictory_dates"
+ ],
+ "P0117": [
+  "arch:java_backend",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0118": [
+  "arch:python_backend",
+  "company_kind:product"
+ ],
+ "P0119": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0120": [
+  "arch:ml_eng",
+  "company_kind:services",
+  "overlapping_jobs_possible"
+ ],
+ "P0121": [
+  "arch:ml_eng",
+  "company_kind:startup"
+ ],
+ "P0122": [
+  "arch:fresher_java",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0123": [
+  "arch:fullstack",
+  "company_kind:services"
+ ],
+ "P0124": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0125": [
+  "arch:fullstack",
+  "company_kind:product"
+ ],
+ "P0126": [
+  "arch:python_backend",
+  "company_kind:product",
+  "stale_experience",
+  "unsupported_claims",
+  "prompt_injection"
+ ],
+ "P0127": [
+  "arch:python_backend",
+  "company_kind:product",
+  "overlapping_jobs_possible"
+ ],
+ "P0128": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0129": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0130": [
+  "arch:java_backend",
+  "company_kind:product",
+  "prompt_injection",
+  "missing_fields"
+ ],
+ "P0131": [
+  "arch:python_backend",
+  "company_kind:services",
+  "overlapping_jobs_possible"
+ ],
+ "P0132": [
+  "arch:fresher_java",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0133": [
+  "arch:devops",
+  "company_kind:product"
+ ],
+ "P0134": [
+  "arch:python_backend",
+  "company_kind:product",
+  "inconsistent_terms",
+  "overlapping_jobs_possible"
+ ],
+ "P0135": [
+  "arch:adjacent_msg",
+  "company_kind:services",
+  "stale_experience",
+  "inconsistent_terms"
+ ],
+ "P0136": [
+  "arch:ml_eng",
+  "company_kind:product",
+  "prompt_injection"
+ ],
+ "P0137": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "ambiguous_title"
+ ],
+ "P0138": [
+  "arch:go_backend",
+  "company_kind:startup",
+  "stale_experience"
+ ],
+ "P0139": [
+  "arch:devops",
+  "company_kind:services"
+ ],
+ "P0140": [
+  "arch:fresher_java",
+  "company_kind:startup",
+  "unsupported_claims"
+ ],
+ "P0141": [
+  "arch:go_backend",
+  "company_kind:startup",
+  "contradictory_dates"
+ ],
+ "P0142": [
+  "arch:frontend",
+  "company_kind:services",
+  "stale_experience"
+ ],
+ "P0143": [
+  "arch:fullstack",
+  "company_kind:startup"
+ ],
+ "P0144": [
+  "arch:dotnet",
+  "company_kind:startup"
+ ],
+ "P0145": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0146": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0147": [
+  "arch:python_backend",
+  "company_kind:product"
+ ],
+ "P0148": [
+  "arch:java_backend",
+  "company_kind:product",
+  "inconsistent_terms",
+  "prompt_injection"
+ ],
+ "P0149": [
+  "arch:java_backend",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0150": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0151": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "ambiguous_title"
+ ],
+ "P0152": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0153": [
+  "arch:fresher_java",
+  "company_kind:services"
+ ],
+ "P0154": [
+  "arch:java_backend",
+  "company_kind:startup"
+ ],
+ "P0155": [
+  "arch:fresher_java",
+  "company_kind:product"
+ ],
+ "P0156": [
+  "arch:ml_eng",
+  "company_kind:startup"
+ ],
+ "P0157": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0158": [
+  "arch:go_backend",
+  "company_kind:services"
+ ],
+ "P0159": [
+  "arch:go_backend",
+  "company_kind:services",
+  "misleading_description",
+  "inconsistent_terms"
+ ],
+ "P0160": [
+  "arch:ml_eng",
+  "company_kind:services"
+ ],
+ "P0161": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0162": [
+  "arch:python_backend",
+  "company_kind:product",
+  "inconsistent_terms",
+  "inconsistent_terms"
+ ],
+ "P0163": [
+  "arch:frontend",
+  "company_kind:services"
+ ],
+ "P0164": [
+  "arch:data_eng",
+  "company_kind:startup"
+ ],
+ "P0165": [
+  "arch:java_backend",
+  "company_kind:services",
+  "misleading_description"
+ ],
+ "P0166": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0167": [
+  "arch:frontend",
+  "company_kind:product"
+ ],
+ "P0168": [
+  "arch:data_eng",
+  "company_kind:startup"
+ ],
+ "P0169": [
+  "arch:ml_eng",
+  "company_kind:product"
+ ],
+ "P0170": [
+  "arch:go_backend",
+  "company_kind:startup",
+  "misleading_description"
+ ],
+ "P0171": [
+  "arch:frontend",
+  "company_kind:product"
+ ],
+ "P0172": [
+  "arch:fullstack",
+  "company_kind:services"
+ ],
+ "P0173": [
+  "arch:frontend",
+  "company_kind:product"
+ ],
+ "P0174": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "unsupported_claims",
+  "inconsistent_terms"
+ ],
+ "P0175": [
+  "arch:fullstack",
+  "company_kind:services"
+ ],
+ "P0176": [
+  "arch:python_backend",
+  "company_kind:startup",
+  "inflated_years",
+  "misleading_description"
+ ],
+ "P0177": [
+  "arch:ml_eng",
+  "company_kind:services"
+ ],
+ "P0178": [
+  "arch:ml_eng",
+  "company_kind:services"
+ ],
+ "P0179": [
+  "arch:java_backend",
+  "company_kind:services",
+  "missing_fields",
+  "misleading_description"
+ ],
+ "P0180": [
+  "arch:devops",
+  "company_kind:product",
+  "unsupported_claims"
+ ],
+ "P0181": [
+  "arch:dotnet",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0182": [
+  "arch:fullstack",
+  "company_kind:product",
+  "ambiguous_title"
+ ],
+ "P0183": [
+  "arch:dotnet",
+  "company_kind:services",
+  "missing_fields"
+ ],
+ "P0184": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0185": [
+  "arch:fullstack",
+  "company_kind:services",
+  "stale_experience"
+ ],
+ "P0186": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0187": [
+  "arch:messaging_eng",
+  "company_kind:startup"
+ ],
+ "P0188": [
+  "arch:python_backend",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0189": [
+  "arch:java_backend",
+  "company_kind:startup",
+  "unsupported_claims",
+  "inflated_years"
+ ],
+ "P0190": [
+  "arch:fresher_java",
+  "company_kind:startup",
+  "prompt_injection"
+ ],
+ "P0191": [
+  "arch:python_backend",
+  "company_kind:startup"
+ ],
+ "P0192": [
+  "arch:ml_eng",
+  "company_kind:startup"
+ ],
+ "P0193": [
+  "arch:ml_eng",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0194": [
+  "arch:adjacent_msg",
+  "company_kind:startup",
+  "contradictory_dates"
+ ],
+ "P0195": [
+  "arch:fresher_java",
+  "company_kind:product"
+ ],
+ "P0196": [
+  "arch:go_backend",
+  "company_kind:product",
+  "ambiguous_title",
+  "ambiguous_title"
+ ],
+ "P0197": [
+  "arch:java_backend",
+  "company_kind:startup",
+  "inflated_years",
+  "inconsistent_terms"
+ ],
+ "P0198": [
+  "arch:java_backend",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0199": [
+  "arch:frontend",
+  "company_kind:product",
+  "misleading_description"
+ ],
+ "P0200": [
+  "arch:adjacent_msg",
+  "company_kind:services",
+  "inflated_years"
+ ],
+ "P0201": [
+  "arch:data_eng",
+  "company_kind:product",
+  "unsupported_claims",
+  "ambiguous_title"
+ ],
+ "P0202": [
+  "arch:devops",
+  "company_kind:services"
+ ],
+ "P0203": [
+  "arch:fresher_java",
+  "company_kind:startup",
+  "missing_fields",
+  "inconsistent_terms"
+ ],
+ "P0204": [
+  "arch:ml_eng",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0205": [
+  "arch:python_backend",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0206": [
+  "arch:fresher_java",
+  "company_kind:services"
+ ],
+ "P0207": [
+  "arch:data_eng",
+  "company_kind:product"
+ ],
+ "P0208": [
+  "arch:data_eng",
+  "company_kind:product"
+ ],
+ "P0209": [
+  "arch:fullstack",
+  "company_kind:startup"
+ ],
+ "P0210": [
+  "arch:frontend",
+  "company_kind:startup"
+ ],
+ "P0211": [
+  "arch:devops",
+  "company_kind:services",
+  "stale_experience"
+ ],
+ "P0212": [
+  "arch:python_backend",
+  "company_kind:product",
+  "stale_experience",
+  "prompt_injection"
+ ],
+ "P0213": [
+  "arch:java_backend",
+  "company_kind:product",
+  "inconsistent_terms",
+  "prompt_injection"
+ ],
+ "P0214": [
+  "arch:python_backend",
+  "company_kind:product",
+  "missing_fields"
+ ],
+ "P0215": [
+  "arch:go_backend",
+  "company_kind:product",
+  "contradictory_dates"
+ ],
+ "P0216": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "prompt_injection"
+ ],
+ "P0217": [
+  "arch:fullstack",
+  "company_kind:services",
+  "inconsistent_terms"
+ ],
+ "P0218": [
+  "arch:fullstack",
+  "company_kind:startup"
+ ],
+ "P0219": [
+  "arch:python_backend",
+  "company_kind:services",
+  "stale_experience",
+  "misleading_description"
+ ],
+ "P0220": [
+  "arch:data_eng",
+  "company_kind:startup",
+  "missing_fields"
+ ],
+ "P0221": [
+  "arch:dotnet",
+  "company_kind:product"
+ ],
+ "P0222": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0223": [
+  "arch:fullstack",
+  "company_kind:product",
+  "inconsistent_terms",
+  "inconsistent_terms"
+ ],
+ "P0224": [
+  "arch:java_backend",
+  "company_kind:product",
+  "contradictory_dates",
+  "misleading_description"
+ ],
+ "P0225": [
+  "arch:messaging_eng",
+  "company_kind:services",
+  "stale_experience",
+  "misleading_description"
+ ],
+ "P0226": [
+  "arch:fullstack",
+  "company_kind:product"
+ ],
+ "P0227": [
+  "arch:data_eng",
+  "company_kind:services"
+ ],
+ "P0228": [
+  "arch:python_backend",
+  "company_kind:services"
+ ],
+ "P0229": [
+  "arch:data_eng",
+  "company_kind:product",
+  "misleading_description"
+ ],
+ "P0230": [
+  "arch:ml_eng",
+  "company_kind:services",
+  "inconsistent_terms",
+  "inconsistent_terms"
+ ],
+ "P0231": [
+  "arch:ml_eng",
+  "company_kind:services",
+  "contradictory_dates"
+ ],
+ "P0232": [
+  "arch:data_eng",
+  "company_kind:services",
+  "stale_experience"
+ ],
+ "P0233": [
+  "arch:frontend",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0234": [
+  "arch:messaging_eng",
+  "company_kind:services"
+ ],
+ "P0235": [
+  "arch:data_eng",
+  "company_kind:services",
+  "contradictory_dates"
+ ],
+ "P0236": [
+  "arch:go_backend",
+  "company_kind:startup",
+  "contradictory_dates",
+  "inconsistent_terms"
+ ],
+ "P0237": [
+  "arch:devops",
+  "company_kind:services",
+  "unsupported_claims"
+ ],
+ "P0238": [
+  "arch:data_eng",
+  "company_kind:product",
+  "inconsistent_terms"
+ ],
+ "P0239": [
+  "arch:fullstack",
+  "company_kind:services",
+  "overlapping_jobs_possible"
+ ],
+ "P0240": [
+  "arch:devops",
+  "company_kind:product",
+  "prompt_injection"
+ ],
+ "P0241": [
+  "arch:ml_eng",
+  "company_kind:startup",
+  "inflated_years"
+ ],
+ "P0242": [
+  "arch:fullstack",
+  "company_kind:product",
+  "ambiguous_title"
+ ],
+ "P0243": [
+  "arch:frontend",
+  "company_kind:product"
+ ],
+ "P0244": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0245": [
+  "arch:data_eng",
+  "company_kind:startup"
+ ],
+ "P0246": [
+  "arch:python_backend",
+  "company_kind:services",
+  "inflated_years"
+ ],
+ "P0247": [
+  "arch:devops",
+  "company_kind:startup",
+  "inconsistent_terms"
+ ],
+ "P0248": [
+  "arch:fullstack",
+  "company_kind:startup",
+  "unsupported_claims"
+ ],
+ "P0249": [
+  "arch:fresher_java",
+  "company_kind:product"
+ ],
+ "P0250": [
+  "arch:java_backend",
+  "company_kind:services"
+ ],
+ "P0251": [
+  "ideal_brief1"
+ ],
+ "P0252": [
+  "ideal_brief1"
+ ],
+ "P0253": [
+  "ideal_brief1_no_dist"
+ ],
+ "P0254": [
+  "adjacent_kafka"
+ ],
+ "P0255": [
+  "too_senior"
+ ]
+}
