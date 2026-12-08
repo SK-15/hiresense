@@ -38,7 +38,8 @@ def test_plan_rejection_aborts_without_searching():
 
 def test_save_requires_approval_at_tool_level():
     a = build_agent()
-    with pytest.raises(ToolError): a.tools.save_shortlist("S1", [{"id": "P0001"}], approved=False)
+    with pytest.raises(ToolError): a.tools.save_shortlist("S1", [{"id": "P0001"}])
+    with pytest.raises(ToolError): a.tools.save_shortlist("S1", [{"id": "P0001"}], approval_token="forged")
 
 def test_nothing_saved_until_approved():
     a, sid, s = run("B1_clear", [{"approved": True}])

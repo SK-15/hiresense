@@ -21,13 +21,18 @@ def load_data(data_dir=None):
 _RCACHE = {}
 
 
-def build_agent(db_path=":memory:", llm=None, cfg=None, tools_wrapper=None, data_dir=None, use_classifier=True):
+def build_agent(db_path=":memory:", llm=None, cfg=None, tools_wrapper=None, data_dir=None, use_classifier=True, tools_mode="local"):
     profiles, asof = load_data(data_dir)
     key = (str(data_dir), len(profiles), asof)
     R = _RCACHE.get(key) or _RCACHE.setdefault(key, Retriever(profiles, asof))  # index is read-only: safe to share
     clf = C.MustHaveClassifier.load() if use_classifier and C.MODEL_PATH.exists() else None
     store = Store(db_path)
-    tools = Tools(R, store)
+    if tools_mode == "mcp":
+        from .mcp_client import McpTools
+        assert db_path != ":memory:", "MCP mode needs a file DB shared with the server process"
+        tools = McpTools(db_path, str(data_dir) if data_dir else None)
+    else:
+        tools = Tools(R, store)
     if tools_wrapper: tools = tools_wrapper(tools)
     agent = Agent(R, store, tools, Assessor(R, asof, clf, clf is not None), asof, llm=llm, cfg=cfg,
                   checkpoint_path=None if db_path != ":memory:" else ":memory:")

@@ -301,8 +301,10 @@ class Agent:
         r = s["result"]
         if not r["shortlist"]:
             return {"status": "approved_nothing_to_save", "_decision": {"saved": False, "reason": "empty shortlist"}}
-        key = hashlib.sha1((s["sid"] + json.dumps([e["id"] for e in r["shortlist"]])).encode()).hexdigest()
-        res = self._call(s["sid"], "save_shortlist", session_id=s["sid"], shortlist=r["shortlist"], approved=True, idempotency_key=key)
+        # Reaching this node means a human chose "approve" at the review gate; only now is an approval token minted.
+        h = hashlib.sha1(json.dumps([e["id"] for e in r["shortlist"]]).encode()).hexdigest()
+        token = self.store.mint_approval(s["sid"], h)
+        res = self._call(s["sid"], "save_shortlist", session_id=s["sid"], shortlist=r["shortlist"], approval_token=token)
         return {"status": "saved", "_decision": res}
 
     # ------------------------------------------------------------------ graph

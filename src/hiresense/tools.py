@@ -27,12 +27,24 @@ class Tools:
     def coverage(self, skills: list[str]) -> dict:
         return self.R.coverage(skills)
 
-    def save_shortlist(self, session_id: str, shortlist: list[dict], approved: bool = False, idempotency_key: str | None = None) -> dict:
-        if not approved:
-            raise ToolError("save_shortlist requires explicit human approval (approved=true)")
-        key = idempotency_key or hashlib.sha1((session_id + json.dumps([e["id"] for e in shortlist])).encode()).hexdigest()
+    @staticmethod
+    def shortlist_hash(shortlist: list[dict]) -> str:
+        return hashlib.sha1(json.dumps([e["id"] for e in shortlist]).encode()).hexdigest()
+
+    def save_shortlist(self, session_id: str, shortlist: list[dict], approval_token: str = "", idempotency_key: str | None = None) -> dict:
+        """Persist a shortlist. REQUIRES a human-approval token minted by the approve path for exactly this session + shortlist.
+        A client cannot approve for itself: passing a flag is not enough."""
+        if not shortlist:
+            raise ToolError("refusing to save an empty shortlist")
+        h = self.shortlist_hash(shortlist)
+        if not self.store.verify_approval(approval_token, session_id, h):
+            raise ToolError("save_shortlist requires a valid human approval token for this session and shortlist")
+        key = idempotency_key or hashlib.sha1((session_id + h).encode()).hexdigest()
         created, payload = self.store.save_shortlist(key, session_id, {"session_id": session_id, "shortlist": shortlist})
         return {"saved": created, "duplicate": not created, "idempotency_key": key, "count": len(payload["shortlist"])}
+
+    def saved_shortlists(self, session_id: str) -> list[dict]:
+        return self.store.get_shortlists(session_id)
 
 
 class FlakyTools:

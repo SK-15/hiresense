@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, idem_key TEXT UNIQUE, b
 CREATE TABLE IF NOT EXISTS requests(session_id TEXT, request_id TEXT, response TEXT, PRIMARY KEY(session_id, request_id));
 CREATE TABLE IF NOT EXISTS traces(id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT, ts REAL, node TEXT, action TEXT,
   input TEXT, output TEXT, decision TEXT, tokens_in INTEGER, tokens_out INTEGER, cost REAL, ms REAL);
+CREATE TABLE IF NOT EXISTS approvals(token TEXT PRIMARY KEY, session_id TEXT, shl_hash TEXT, created REAL);
 CREATE TABLE IF NOT EXISTS shortlists(idem_key TEXT PRIMARY KEY, session_id TEXT, payload TEXT, created REAL);
 """
 
@@ -55,6 +56,17 @@ class Store:
                 d[k] = json.loads(d[k]) if d[k] else None
             out.append(d)
         return out
+
+    # human approvals: only the approve path mints a token; save_shortlist verifies it (a client cannot self-approve)
+    def mint_approval(self, sid, shl_hash):
+        import secrets
+        tok = secrets.token_urlsafe(18)
+        self._x("INSERT INTO approvals VALUES(?,?,?,?)", (tok, sid, shl_hash, time.time()))
+        return tok
+
+    def verify_approval(self, token, sid, shl_hash) -> bool:
+        r = self._x("SELECT 1 FROM approvals WHERE token=? AND session_id=? AND shl_hash=?", (token or "", sid, shl_hash)).fetchone()
+        return bool(r)
 
     # approved shortlists
     def save_shortlist(self, idem_key, sid, payload):
