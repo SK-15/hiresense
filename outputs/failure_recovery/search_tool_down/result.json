@@ -1,0 +1,201 @@
+{
+ "shortlist": [],
+ "provisional": [],
+ "excluded": [],
+ "n_excluded": 0,
+ "scenarios": null,
+ "weights": {
+  "experience": 20,
+  "skills": 25,
+  "education": 5,
+  "progression": 10,
+  "domain": 10,
+  "project_depth": 15,
+  "impact": 15
+ },
+ "assessed": 0,
+ "stop_reason": "no new candidates in last loop",
+ "strategy_history": [
+  {
+   "loop": 1,
+   "action": "widen",
+   "reason": "too few strong candidates; increase retrieval depth",
+   "by": "code",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 0,
+    "n_qualified": 0,
+    "n_provisional": 0,
+    "n_excluded": 0,
+    "n_above_threshold": 0,
+    "new_candidates": 0,
+    "n_skill_reqs": 3,
+    "steps_left": 55,
+    "top_score": 0
+   }
+  },
+  {
+   "loop": 2,
+   "action": "stop",
+   "reason": "no new candidates in last loop",
+   "by": "code",
+   "observation": {
+    "loop": 2,
+    "n_candidates": 0,
+    "n_qualified": 0,
+    "n_provisional": 0,
+    "n_excluded": 0,
+    "n_above_threshold": 0,
+    "new_candidates": 0,
+    "n_skill_reqs": 3,
+    "steps_left": 52,
+    "top_score": 0
+   }
+  }
+ ],
+ "warning": "No qualified candidates in the shortlist. The search tool was unavailable.",
+ "spec": {
+  "must": [
+   {
+    "id": "java",
+    "type": "skill_any",
+    "any": [
+     "java"
+    ],
+    "label": "Java"
+   },
+   {
+    "id": "kafka",
+    "type": "skill_any",
+    "any": [
+     "kafka"
+    ],
+    "label": "Kafka"
+   },
+   {
+    "id": "distributed_systems",
+    "type": "skill_any",
+    "any": [
+     "distributed systems"
+    ],
+    "label": "Distributed Systems"
+   },
+   {
+    "id": "years",
+    "type": "years",
+    "min": 5,
+    "max": 8,
+    "label": "5-8 years"
+   },
+   {
+    "id": "city",
+    "type": "location_any",
+    "any": [
+     "bengaluru",
+     "bangalore"
+    ],
+    "label": "Bengaluru"
+   }
+  ],
+  "preferred": [
+   "product engineering"
+  ]
+ },
+ "notes": [
+  "search tool unavailable in loop 1: continuing with candidates found so far",
+  "search tool unavailable in loop 2: continuing with candidates found so far"
+ ],
+ "plan": {
+  "requirements": {
+   "must": [
+    {
+     "id": "java",
+     "type": "skill_any",
+     "any": [
+      "java"
+     ],
+     "label": "Java"
+    },
+    {
+     "id": "kafka",
+     "type": "skill_any",
+     "any": [
+      "kafka"
+     ],
+     "label": "Kafka"
+    },
+    {
+     "id": "distributed_systems",
+     "type": "skill_any",
+     "any": [
+      "distributed systems"
+     ],
+     "label": "Distributed Systems"
+    },
+    {
+     "id": "years",
+     "type": "years",
+     "min": 5,
+     "max": 8,
+     "label": "5-8 years"
+    },
+    {
+     "id": "city",
+     "type": "location_any",
+     "any": [
+      "bengaluru",
+      "bangalore"
+     ],
+     "label": "Bengaluru"
+    }
+   ],
+   "preferred": [
+    "product engineering"
+   ]
+  },
+  "inferred": [
+   "system design",
+   "mentoring"
+  ],
+  "assumptions": [],
+  "unknowns": [],
+  "weights": {
+   "experience": 20,
+   "skills": 25,
+   "education": 5,
+   "progression": 10,
+   "domain": 10,
+   "project_depth": 15,
+   "impact": 15
+  },
+  "first_search": {
+   "mode": "combined",
+   "skills": [
+    "java",
+    "kafka",
+    "distributed systems"
+   ],
+   "filters": {
+    "min_years": 5,
+    "max_years": 8,
+    "city_any": [
+     "bengaluru",
+     "bangalore"
+    ]
+   },
+   "k": 30
+  },
+  "strategy_menu": [
+   "reorder_rarest_first",
+   "widen",
+   "expand_synonyms",
+   "stop"
+  ],
+  "stop_conditions": {
+   "max_loops": 3,
+   "enough": ">= 5 candidates above 60%",
+   "max_steps": 60
+  }
+ },
+ "llm_usage": null
+}

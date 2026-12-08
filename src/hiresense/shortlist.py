@@ -28,8 +28,8 @@ def _entry(profile, verdicts, status, scored):
 
 
 def build_shortlist(pids, R, assessor, spec, asof, brief_text="", top_n=5, threshold=DEFAULT_THRESHOLD,
-                    llm=None, refine_k=15, known_failures=frozenset()):
-    weights = scoring.weights_for(spec, brief_text)
+                    llm=None, refine_k=15, known_failures=frozenset(), weights=None):
+    weights = weights or scoring.weights_for(spec, brief_text)
     buckets = {"qualified": [], "provisional": [], "excluded": []}
     for pid in pids:
         if pid in known_failures:

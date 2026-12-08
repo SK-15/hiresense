@@ -117,3 +117,19 @@ def find_skills(text: str) -> set[str]:
 def mentions(text: str, skill: str) -> bool:
     c = canonical(skill) or skill.lower()
     return any(_PATTERNS.get(a.lower(), _pattern(a)).search(text) for a in aliases(c))
+
+
+def find_skill_spans(text: str) -> list[tuple[int, int, str]]:
+    """(start, end, canonical) for every skill mention, longest-match wins on overlap."""
+    spans = []
+    for term, pat in _PATTERNS.items():
+        if len(term) <= 2 and term not in ("go", "ml", "ts", "js", "py"):
+            continue
+        for m in pat.finditer(text):
+            spans.append((m.start(), m.end(), _ALIAS_TO_CANON[term]))
+    spans.sort(key=lambda x: (x[0], -(x[1] - x[0])))
+    out, last_end = [], -1
+    for s in spans:
+        if s[0] >= last_end:
+            out.append(s); last_end = s[1]
+    return out

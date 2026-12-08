@@ -1,0 +1,35 @@
+{
+ "brief": "Senior backend engineer in Bengaluru, 5\u20138 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems.",
+ "mode": "offline (rules + deterministic policy, 0 LLM calls)",
+ "steps": [
+  {
+   "event": "start",
+   "status": "awaiting_plan_approval",
+   "pending": "plan_approval"
+  },
+  {
+   "event": "human:plan_approval",
+   "value": {
+    "approved": true
+   },
+   "status": "awaiting_review",
+   "pending": "review"
+  },
+  {
+   "event": "human:review",
+   "value": {
+    "action": "approve"
+   },
+   "status": "approved_nothing_to_save",
+   "pending": null
+  }
+ ],
+ "review_snapshots": [
+  {
+   "round": 0,
+   "shortlist": [],
+   "provisional": [],
+   "scenarios": null
+  }
+ ]
+}

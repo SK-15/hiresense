@@ -1,0 +1,732 @@
+{
+ "shortlist": [
+  {
+   "id": "P0274",
+   "name": "Divya Chatterjee",
+   "status": "qualified",
+   "weighted": 81.1,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 5.0,
+    "domain": 5.0,
+    "project_depth": 4.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "13.0 relevant yrs vs target 10",
+    "skills": "per-requirement depth [5, 5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->5",
+    "domain": "100% of jobs in the required tech domain",
+    "project_depth": "5 scale sentences of 5 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "pulsar",
+     "verdict": "met",
+     "quote": "Built Pulsar-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "flink",
+     "verdict": "met",
+     "quote": "Implemented Flink jobs for real-time aggregation over 30M events/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "rust",
+     "verdict": "met",
+     "quote": "Wrote latency-critical services in Rust handling 5M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "cassandra",
+     "verdict": "met",
+     "quote": "Operated Cassandra clusters serving 2M reads/sec across 3 regions.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "lead",
+     "verdict": "met",
+     "quote": "Led a team of 14 engineers",
+     "source": "jobs[0].description"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "13.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 7 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0276",
+   "name": "Sanjay Chatterjee",
+   "status": "qualified",
+   "weighted": 81.1,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 5.0,
+    "domain": 5.0,
+    "project_depth": 4.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "12.0 relevant yrs vs target 10",
+    "skills": "per-requirement depth [5, 5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->5",
+    "domain": "100% of jobs in the required tech domain",
+    "project_depth": "5 scale sentences of 5 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "pulsar",
+     "verdict": "met",
+     "quote": "Built Kafka-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "flink",
+     "verdict": "met",
+     "quote": "Implemented Flink jobs for real-time aggregation over 30M events/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.997,
+      "not_met": 0.0,
+      "unknown": 0.002
+     }
+    },
+    {
+     "must": "rust",
+     "verdict": "met",
+     "quote": "Wrote latency-critical services in Rust handling 5M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "cassandra",
+     "verdict": "met",
+     "quote": "Operated Cassandra clusters serving 2M reads/sec across 3 regions.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "lead",
+     "verdict": "met",
+     "quote": "Led a team of 10 engineers",
+     "source": "jobs[0].description"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "12.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 7 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  }
+ ],
+ "provisional": [
+  {
+   "id": "P0275",
+   "name": "Kabir Singh",
+   "status": "provisional",
+   "weighted": 75.8,
+   "dims": {
+    "experience": 5.0,
+    "skills": 4.0,
+    "education": null,
+    "progression": 5.0,
+    "domain": 5.0,
+    "project_depth": 4.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "14.0 relevant yrs vs target 10",
+    "skills": "per-requirement depth [5, 5, 1, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->5",
+    "domain": "100% of jobs in the required tech domain",
+    "project_depth": "4 scale sentences of 4 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "pulsar",
+     "verdict": "met",
+     "quote": "Built Pulsar-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "flink",
+     "verdict": "met",
+     "quote": "Implemented Flink jobs for real-time aggregation over 30M events/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "rust",
+     "verdict": "unknown",
+     "quote": "Rust",
+     "source": "skills",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.002,
+      "unknown": 0.997
+     }
+    },
+    {
+     "must": "cassandra",
+     "verdict": "met",
+     "quote": "Operated Cassandra clusters serving 2M reads/sec across 3 regions.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "lead",
+     "verdict": "met",
+     "quote": "Led a team of 11 engineers",
+     "source": "jobs[0].description"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "14.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: rust. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: rust",
+    "no data for: education"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "P0272",
+   "failed": [
+    "cassandra"
+   ]
+  },
+  {
+   "id": "P0271",
+   "failed": [
+    "rust"
+   ]
+  },
+  {
+   "id": "P0166",
+   "failed": [
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0109",
+   "failed": [
+    "flink",
+    "rust",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0003",
+   "failed": [
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0208",
+   "failed": [
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0194",
+   "failed": [
+    "flink",
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0068",
+   "failed": [
+    "flink",
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0220",
+   "failed": [
+    "rust",
+    "cassandra",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0174",
+   "failed": [
+    "pulsar",
+    "flink",
+    "rust",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0004",
+   "failed": [
+    "flink",
+    "rust",
+    "lead"
+   ]
+  },
+  {
+   "id": "P0273",
+   "failed": [
+    "years"
+   ]
+  },
+  {
+   "id": "P0270",
+   "failed": [
+    "pulsar",
+    "flink",
+    "cassandra",
+    "lead",
+    "years"
+   ]
+  },
+  {
+   "id": "P0114",
+   "failed": [
+    "rust",
+    "lead",
+    "years",
+    "city"
+   ]
+  },
+  {
+   "id": "P0264",
+   "failed": [
+    "pulsar",
+    "flink",
+    "cassandra",
+    "lead",
+    "city"
+   ]
+  }
+ ],
+ "n_excluded": 75,
+ "scenarios": {
+  "A_strict": {
+   "requirements_changed": null,
+   "qualified": 2,
+   "top": [
+    "P0274",
+    "P0276"
+   ]
+  },
+  "B_relaxed": {
+   "requirements_changed": {
+    "must": "rust",
+    "any": [
+     "rust",
+     "go",
+     "c++"
+    ],
+    "added_adjacent": [
+     "go",
+     "c++"
+    ]
+   },
+   "qualified": 2,
+   "new_candidates": [],
+   "top": [
+    "P0274",
+    "P0276"
+   ],
+   "needs_approval": "adopting B changes a mandatory requirement"
+  }
+ },
+ "weights": {
+  "experience": 20,
+  "skills": 25,
+  "education": 5,
+  "progression": 10,
+  "domain": 10,
+  "project_depth": 15,
+  "impact": 15
+ },
+ "assessed": 78,
+ "stop_reason": "loop limit 3 reached",
+ "strategy_history": [
+  {
+   "loop": 1,
+   "action": "widen",
+   "reason": "too few strong candidates; increase retrieval depth",
+   "by": "code",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 14,
+    "n_qualified": 1,
+    "n_provisional": 1,
+    "n_excluded": 12,
+    "n_above_threshold": 1,
+    "new_candidates": 14,
+    "n_skill_reqs": 4,
+    "steps_left": 55,
+    "top_score": 81.1
+   }
+  },
+  {
+   "loop": 2,
+   "action": "reorder_rarest_first",
+   "reason": "next untried strategy",
+   "by": "code",
+   "observation": {
+    "loop": 2,
+    "n_candidates": 59,
+    "n_qualified": 1,
+    "n_provisional": 1,
+    "n_excluded": 57,
+    "n_above_threshold": 1,
+    "new_candidates": 45,
+    "n_skill_reqs": 4,
+    "steps_left": 52,
+    "top_score": 81.1
+   }
+  },
+  {
+   "loop": 3,
+   "action": "stop",
+   "reason": "loop limit 3 reached",
+   "by": "code",
+   "observation": {
+    "loop": 3,
+    "n_candidates": 61,
+    "n_qualified": 1,
+    "n_provisional": 1,
+    "n_excluded": 59,
+    "n_above_threshold": 1,
+    "new_candidates": 2,
+    "n_skill_reqs": 4,
+    "steps_left": 49,
+    "top_score": 81.1
+   }
+  },
+  {
+   "loop": 1,
+   "action": "widen",
+   "reason": "too few strong candidates; increase retrieval depth",
+   "by": "code",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 70,
+    "n_qualified": 2,
+    "n_provisional": 1,
+    "n_excluded": 67,
+    "n_above_threshold": 2,
+    "new_candidates": 9,
+    "n_skill_reqs": 4,
+    "steps_left": 42,
+    "top_score": 81.1
+   }
+  },
+  {
+   "loop": 2,
+   "action": "reorder_rarest_first",
+   "reason": "next untried strategy",
+   "by": "code",
+   "observation": {
+    "loop": 2,
+    "n_candidates": 78,
+    "n_qualified": 2,
+    "n_provisional": 1,
+    "n_excluded": 75,
+    "n_above_threshold": 2,
+    "new_candidates": 8,
+    "n_skill_reqs": 4,
+    "steps_left": 39,
+    "top_score": 81.1
+   }
+  },
+  {
+   "loop": 3,
+   "action": "stop",
+   "reason": "loop limit 3 reached",
+   "by": "code",
+   "observation": {
+    "loop": 3,
+    "n_candidates": 78,
+    "n_qualified": 2,
+    "n_provisional": 1,
+    "n_excluded": 75,
+    "n_above_threshold": 2,
+    "new_candidates": 0,
+    "n_skill_reqs": 4,
+    "steps_left": 36,
+    "top_score": 81.1
+   }
+  }
+ ],
+ "warning": null,
+ "spec": {
+  "must": [
+   {
+    "id": "pulsar",
+    "type": "skill_any",
+    "any": [
+     "pulsar",
+     "kafka",
+     "rabbitmq"
+    ],
+    "label": "Pulsar"
+   },
+   {
+    "id": "flink",
+    "type": "skill_any",
+    "any": [
+     "flink"
+    ],
+    "label": "Flink"
+   },
+   {
+    "id": "rust",
+    "type": "skill_any",
+    "any": [
+     "rust"
+    ],
+    "label": "Rust"
+   },
+   {
+    "id": "cassandra",
+    "type": "skill_any",
+    "any": [
+     "cassandra"
+    ],
+    "label": "Cassandra"
+   },
+   {
+    "id": "lead",
+    "type": "regex",
+    "pattern": "\\b(led|managed|leading)\\b[^.]{0,40}\\b(1\\d|2\\d)\\+?\\s+(engineers|people|developers)",
+    "label": "Led team of 10+"
+   },
+   {
+    "id": "years",
+    "type": "years",
+    "min": 10,
+    "max": 40,
+    "label": ">= 10 years"
+   },
+   {
+    "id": "city",
+    "type": "location_any",
+    "any": [
+     "bengaluru",
+     "bangalore"
+    ],
+    "label": "Bengaluru"
+   }
+  ],
+  "preferred": []
+ },
+ "notes": [
+  "requirement changed with approval: {\"kind\": \"adopt_scenario\", \"spec\": {\"must\": [{\"id\": \"pulsar\", \"type\": \"skill_any\", \"any\": [\"pulsar\", \"kafka\", \"rabbitmq\"], \"label\": \"Pulsar\"}, {\"id\": \"flink\", \"type\": \"skill_any\", \"any\": [\"flink\"], \"l..."
+ ],
+ "plan": {
+  "requirements": {
+   "must": [
+    {
+     "id": "pulsar",
+     "type": "skill_any",
+     "any": [
+      "pulsar"
+     ],
+     "label": "Pulsar"
+    },
+    {
+     "id": "flink",
+     "type": "skill_any",
+     "any": [
+      "flink"
+     ],
+     "label": "Flink"
+    },
+    {
+     "id": "rust",
+     "type": "skill_any",
+     "any": [
+      "rust"
+     ],
+     "label": "Rust"
+    },
+    {
+     "id": "cassandra",
+     "type": "skill_any",
+     "any": [
+      "cassandra"
+     ],
+     "label": "Cassandra"
+    },
+    {
+     "id": "lead",
+     "type": "regex",
+     "pattern": "\\b(led|managed|leading)\\b[^.]{0,40}\\b(1\\d|2\\d)\\+?\\s+(engineers|people|developers)",
+     "label": "Led team of 10+"
+    },
+    {
+     "id": "years",
+     "type": "years",
+     "min": 10,
+     "max": 40,
+     "label": ">= 10 years"
+    },
+    {
+     "id": "city",
+     "type": "location_any",
+     "any": [
+      "bengaluru",
+      "bangalore"
+     ],
+     "label": "Bengaluru"
+    }
+   ],
+   "preferred": []
+  },
+  "inferred": [
+   "system design",
+   "technical leadership",
+   "cross-team influence"
+  ],
+  "assumptions": [],
+  "unknowns": [],
+  "weights": {
+   "experience": 20,
+   "skills": 25,
+   "education": 5,
+   "progression": 10,
+   "domain": 10,
+   "project_depth": 15,
+   "impact": 15
+  },
+  "first_search": {
+   "mode": "combined",
+   "skills": [
+    "pulsar",
+    "flink",
+    "rust",
+    "cassandra"
+   ],
+   "filters": {
+    "min_years": 10,
+    "max_years": 40,
+    "city_any": [
+     "bengaluru",
+     "bangalore"
+    ]
+   },
+   "k": 30
+  },
+  "strategy_menu": [
+   "reorder_rarest_first",
+   "widen",
+   "expand_synonyms",
+   "stop"
+  ],
+  "stop_conditions": {
+   "max_loops": 3,
+   "enough": ">= 5 candidates above 60%",
+   "max_steps": 60
+  }
+ },
+ "llm_usage": null
+}

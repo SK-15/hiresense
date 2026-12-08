@@ -1,0 +1,316 @@
+[
+ {
+  "ts": 1796736884.155466,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "rules",
+   "n_must": 0,
+   "questions": 4
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.94
+ },
+ {
+  "ts": 1796736884.1560907,
+  "node": "clarify",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736884.1570954,
+  "node": "human",
+  "action": "resume:clarify",
+  "input": {
+   "answers": [
+    "Java or Python backend, at least 3 years, Bengaluru"
+   ]
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736884.1576972,
+  "node": "clarify",
+  "action": "clarify",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "answers": 1,
+   "skipped": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736884.1589713,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "rules",
+   "n_must": 3,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.7
+ },
+ {
+  "ts": 1796736884.1595826,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"java\", \"python\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_years\": 3, \"max_years\": 40..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736884.1600478,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736884.1612153,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736884.1617203,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736884.1674201,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "30"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 30,
+   "new": 30
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 5.16
+ },
+ {
+  "ts": 1796736884.264872,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 30, \"n_qualified\": 23, \"n_provisional\": 7, \"n_excluded\": 0, \"n_above_threshold\": 19, \"new_candidates\": 30, \"n_skill_reqs\": 1, \"steps..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 30,
+   "n_qualified": 23,
+   "n_provisional": 7,
+   "n_excluded": 0,
+   "n_above_threshold": 19,
+   "new_candidates": 30,
+   "n_skill_reqs": 1,
+   "steps_left": 53,
+   "top_score": 91.6
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 97.1
+ },
+ {
+  "ts": 1796736884.2653005,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\">= 5 candidates above threshold\""
+  },
+  "decision": {
+   "reason": ">= 5 candidates above threshold"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736884.3590925,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0223",
+    "P0162",
+    "P0004",
+    "P0035",
+    "P0230"
+   ],
+   "provisional": 7,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 92.7
+ },
+ {
+  "ts": 1796736884.3597388,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736884.3621078,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736884.36274,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736884.363568,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "e80c4ffa87a5d69995546e6620d8379a796bc8b4",
+   "count": 5
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.12
+ }
+]

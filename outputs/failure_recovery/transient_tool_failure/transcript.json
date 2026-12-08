@@ -1,0 +1,124 @@
+{
+ "brief": "Senior backend engineer in Bengaluru, 5\u20138 years, strong Java and Kafka, preferably product engineering experience, with experience building scalable distributed systems.",
+ "mode": "offline (rules + deterministic policy, 0 LLM calls)",
+ "steps": [
+  {
+   "event": "start",
+   "status": "awaiting_plan_approval",
+   "pending": "plan_approval"
+  },
+  {
+   "event": "human:plan_approval",
+   "value": {
+    "approved": true
+   },
+   "status": "awaiting_review",
+   "pending": "review"
+  },
+  {
+   "event": "human:review",
+   "value": {
+    "action": "approve"
+   },
+   "status": "saved",
+   "pending": null
+  }
+ ],
+ "review_snapshots": [
+  {
+   "round": 0,
+   "shortlist": [
+    {
+     "id": "P0252",
+     "name": "Meera Menon",
+     "weighted": 78.9,
+     "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0261",
+     "name": "Isha Pillai",
+     "weighted": 76.8,
+     "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education",
+      "profile contained instruction-like text (ignored)"
+     ]
+    },
+    {
+     "id": "P0251",
+     "name": "Shreya Pillai",
+     "weighted": 76.8,
+     "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0258",
+     "name": "Suresh Gupta",
+     "weighted": 67.4,
+     "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    }
+   ],
+   "provisional": [
+    {
+     "id": "P0189",
+     "name": "Anita Desai",
+     "weighted": 75.1,
+     "rationale": "No must-have failed, but 3 unverified: java, distributed_systems, years. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: java, distributed_systems, years",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0257",
+     "name": "Farhan Bhat",
+     "weighted": 69.8,
+     "rationale": "No must-have failed, but 1 unverified: kafka. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: kafka",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0035",
+     "name": "Kabir Patel",
+     "weighted": 68.8,
+     "rationale": "No must-have failed, but 2 unverified: kafka, distributed_systems. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: kafka, distributed_systems",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0256",
+     "name": "Divya Singh",
+     "weighted": 66.7,
+     "rationale": "No must-have failed, but 1 unverified: distributed_systems. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: distributed_systems",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0109",
+     "name": "Divya Nair",
+     "weighted": 61.2,
+     "rationale": "No must-have failed, but 1 unverified: years. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: years",
+      "no data for: education, progression"
+     ]
+    }
+   ],
+   "scenarios": null
+  }
+ ]
+}

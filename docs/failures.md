@@ -12,3 +12,15 @@
 - **Fix:** two general cue features (`n_neg_sents`, `n_learn_sents`) plus 20 hand-written dev stress cases added to the training set. Final model abstains to `unknown` below tau.
 - **Measured impact** (unseen `test2`, n=14, written before the fix and never inspected): accuracy 0.64 -> 0.93, macro-F1 0.61 -> 0.93, false "met" 5 -> 0. Rule baseline unchanged at 0.64 / 5. `test1` (n=14) was visible while debugging and is reported but not relied on.
 - **Caveats:** n is small; I wrote both the cues and the test cases, so phrasing overlaps in spirit. A pretrained NLI model (DeBERTa-v3 MNLI) is the planned next feature for broader paraphrase coverage; it needs `pip install -e ".[ml]"`.
+
+## F3: Duplicate-request detection swallowed a legitimate approval (agent)
+- **Symptom:** in the hard-brief run, approving the requirement change did nothing; the session stayed "awaiting_review" with the old requirements.
+- **Cause:** the derived idempotency key was a hash of (session, payload). `{"approved": true}` for the requirement change was byte-identical to the earlier plan approval, so it was returned from the request cache as a "duplicate" and the graph never resumed.
+- **Fix:** the derived key now binds the payload to the pending question (`interrupt type` + step count). Explicit client `request_id` values still dedupe exactly.
+- **Impact:** hard-brief adoption flow works (P0276 enters the shortlist after approval). Regression tests: `test_identical_answers_to_different_questions_not_confused`, `test_duplicate_start_and_resume_are_idempotent`.
+
+## F4: A broken model burned the call budget (reliability)
+- **Symptom:** with a model that returns non-JSON, one B1 session made **21 LLM calls** (3 attempts for the brief parse, then 3 per strategy decision and per refinement), all wasted.
+- **Cause:** retries were per call; nothing remembered that the model was unusable.
+- **Fix:** circuit breaker in `LLM.chat_json`: after 2 consecutive failed calls it stops calling the model and the pipeline uses the rule parser / deterministic policy.
+- **Measured impact:** 21 -> 6 calls for the same session, identical shortlist (`outputs/failure_recovery/summary.json`, `test_malformed_llm_output_falls_back_and_circuit_opens`).

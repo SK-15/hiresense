@@ -1,0 +1,38 @@
+{
+ "transient_tool_failure": {
+  "failed_calls": 2,
+  "recovered": 1,
+  "final_status": "saved",
+  "shortlist": [
+   "P0252",
+   "P0261",
+   "P0251",
+   "P0258"
+  ]
+ },
+ "search_tool_down": {
+  "final_status": "approved_nothing_to_save",
+  "shortlist": [],
+  "notes": [
+   "search tool unavailable in loop 1: continuing with candidates found so far",
+   "search tool unavailable in loop 2: continuing with candidates found so far"
+  ]
+ },
+ "malformed_llm_output": {
+  "llm_calls_attempted": 6,
+  "final_status": "saved",
+  "parse_source": "rules",
+  "shortlist": [
+   "P0252",
+   "P0261",
+   "P0251",
+   "P0258"
+  ]
+ },
+ "duplicate_requests": {
+  "same_session_on_duplicate_start": true,
+  "duplicate_resume_flagged": true,
+  "graph_not_rerun": true,
+  "shortlists_saved": 1
+ }
+}

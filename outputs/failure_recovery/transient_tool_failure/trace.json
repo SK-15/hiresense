@@ -1,0 +1,454 @@
+[
+ {
+  "ts": 1796736896.6224806,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "rules",
+   "n_must": 5,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.95
+ },
+ {
+  "ts": 1796736896.6230905,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_year..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736896.6274107,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736896.628346,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736896.6289587,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736896.6297019,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "{\"min_years\": 5, \"max_years\": 8, \"city_any\": [\"bengaluru\", \"bangalore\"]}",
+   "k": "30",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736896.650427,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "{\"min_years\": 5, \"max_years\": 8, \"city_any\": [\"bengaluru\", \"bangalore\"]}",
+   "k": "30",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736896.699764,
+  "node": "tool",
+  "action": "search_profiles:recovered",
+  "input": null,
+  "output": {
+   "attempts": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 8.35
+ },
+ {
+  "ts": 1796736896.6998396,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "30"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 30,
+   "new": 30
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 70.17
+ },
+ {
+  "ts": 1796736896.8390784,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 30, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 19, \"n_above_threshold\": 4, \"new_candidates\": 30, \"n_skill_reqs\": 3, \"steps_..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 30,
+   "n_qualified": 4,
+   "n_provisional": 7,
+   "n_excluded": 19,
+   "n_above_threshold": 4,
+   "new_candidates": 30,
+   "n_skill_reqs": 3,
+   "steps_left": 55,
+   "top_score": 78.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 138.71
+ },
+ {
+  "ts": 1796736896.8396354,
+  "node": "strategy",
+  "action": "adapt:widen",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"widen\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {}, \"k\": 60}"
+  },
+  "decision": {
+   "action": "widen",
+   "reason": "too few strong candidates; increase retrieval depth",
+   "by": "code"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736896.852009,
+  "node": "search",
+  "action": "search[widen]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "n_new": "40"
+  },
+  "decision": {
+   "strategy": "widen",
+   "mode": "combined",
+   "k": 60,
+   "found": 60,
+   "new": 40
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 11.41
+ },
+ {
+  "ts": 1796736897.147473,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 70
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 70, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 59, \"n_above_threshold\": 4, \"new_candidates\": 40, \"n_skill_reqs\": 3, \"steps_..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 70,
+   "n_qualified": 4,
+   "n_provisional": 7,
+   "n_excluded": 59,
+   "n_above_threshold": 4,
+   "new_candidates": 40,
+   "n_skill_reqs": 3,
+   "steps_left": 52,
+   "top_score": 78.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 295.13
+ },
+ {
+  "ts": 1796736897.1479924,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 2,
+   "n_candidates": 70
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [[\"distributed systems\"], [\"java\"], [\"kaf..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "next untried strategy",
+   "by": "code"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796736897.154816,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 2,
+   "n_candidates": 70
+  },
+  "output": {
+   "n_new": "11"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 60,
+   "found": 60,
+   "new": 11
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 5.76
+ },
+ {
+  "ts": 1796736897.497174,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 3,
+   "n_candidates": 81
+  },
+  "output": {
+   "obs": "{\"loop\": 3, \"n_candidates\": 81, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 70, \"n_above_threshold\": 4, \"new_candidates\": 11, \"n_skill_reqs\": 3, \"steps_..."
+  },
+  "decision": {
+   "loop": 3,
+   "n_candidates": 81,
+   "n_qualified": 4,
+   "n_provisional": 7,
+   "n_excluded": 70,
+   "n_above_threshold": 4,
+   "new_candidates": 11,
+   "n_skill_reqs": 3,
+   "steps_left": 49,
+   "top_score": 78.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 342.03
+ },
+ {
+  "ts": 1796736897.4977252,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 3,
+   "n_candidates": 81
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"loop limit 3 reached\""
+  },
+  "decision": {
+   "reason": "loop limit 3 reached"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736897.8395102,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 3,
+   "n_candidates": 81
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0252",
+    "P0261",
+    "P0251",
+    "P0258"
+   ],
+   "provisional": 7,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 341.13
+ },
+ {
+  "ts": 1796736897.8404872,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736897.8432145,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736897.8439274,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 3,
+   "n_candidates": 81
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736897.8449051,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 3,
+   "n_candidates": 81
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "fda14c85981d72032732be88e5ff6d314b747e37",
+   "count": 4
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.11
+ }
+]

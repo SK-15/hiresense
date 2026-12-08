@@ -1,0 +1,619 @@
+[
+ {
+  "ts": 1796736898.7426474,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "rules",
+   "n_must": 5,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.92
+ },
+ {
+  "ts": 1796736898.7433338,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_year..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796736898.7440891,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736898.7459095,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.746498,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736898.7470942,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "{\"min_years\": 5, \"max_years\": 8, \"city_any\": [\"bengaluru\", \"bangalore\"]}",
+   "k": "30",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.7674098,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "{\"min_years\": 5, \"max_years\": 8, \"city_any\": [\"bengaluru\", \"bangalore\"]}",
+   "k": "30",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.8076744,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "{\"min_years\": 5, \"max_years\": 8, \"city_any\": [\"bengaluru\", \"bangalore\"]}",
+   "k": "30",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.8684518,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 0,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 121.38
+ },
+ {
+  "ts": 1796736898.870473,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 0
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 0, \"n_qualified\": 0, \"n_provisional\": 0, \"n_excluded\": 0, \"n_above_threshold\": 0, \"new_candidates\": 0, \"n_skill_reqs\": 3, \"steps_lef..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 0,
+   "n_qualified": 0,
+   "n_provisional": 0,
+   "n_excluded": 0,
+   "n_above_threshold": 0,
+   "new_candidates": 0,
+   "n_skill_reqs": 3,
+   "steps_left": 55,
+   "top_score": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.71
+ },
+ {
+  "ts": 1796736898.871271,
+  "node": "strategy",
+  "action": "adapt:widen",
+  "input": {
+   "loop": 1,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"widen\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {}, \"k\": 60}"
+  },
+  "decision": {
+   "action": "widen",
+   "reason": "too few strong candidates; increase retrieval depth",
+   "by": "code"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.04
+ },
+ {
+  "ts": 1796736898.8721848,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "null",
+   "k": "60",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.892873,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "null",
+   "k": "60",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.934079,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"java\", \"kafka\", \"distributed systems\"]",
+   "text": "\"\"",
+   "expand": "\"none\"",
+   "filters": "null",
+   "k": "60",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736898.9948115,
+  "node": "search",
+  "action": "search[widen]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "widen",
+   "mode": "combined",
+   "k": 60,
+   "found": 0,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 122.64
+ },
+ {
+  "ts": 1796736898.9971733,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 0
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 0, \"n_qualified\": 0, \"n_provisional\": 0, \"n_excluded\": 0, \"n_above_threshold\": 0, \"new_candidates\": 0, \"n_skill_reqs\": 3, \"steps_lef..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 0,
+   "n_qualified": 0,
+   "n_provisional": 0,
+   "n_excluded": 0,
+   "n_above_threshold": 0,
+   "new_candidates": 0,
+   "n_skill_reqs": 3,
+   "steps_left": 52,
+   "top_score": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.96
+ },
+ {
+  "ts": 1796736898.9975312,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 2,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"no new candidates in last loop\""
+  },
+  "decision": {
+   "reason": "no new candidates in last loop"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736898.9986396,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"kotlin\", \"scala\", \"c#\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.0188198,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"kotlin\", \"scala\", \"c#\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.0597038,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"kotlin\", \"scala\", \"c#\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.1200118,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.1406007,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.1810217,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.241884,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"microservices\", \"system design\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.2622364,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"microservices\", \"system design\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.3028538,
+  "node": "tool",
+  "action": "search_profiles:failed",
+  "input": {
+   "skills": "[\"microservices\", \"system design\"]",
+   "k": "40",
+   "exclude": "[]"
+  },
+  "output": {
+   "error": "tool unavailable",
+   "attempt": 3
+  },
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.3635178,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 2,
+   "n_candidates": 0
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [],
+   "provisional": 0,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 364.93
+ },
+ {
+  "ts": 1796736899.3642764,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796736899.3659515,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796736899.366607,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 2,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796736899.3672204,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 2,
+   "n_candidates": 0
+  },
+  "output": {
+   "status": "\"approved_nothing_to_save\""
+  },
+  "decision": {
+   "saved": false,
+   "reason": "empty shortlist"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ }
+]

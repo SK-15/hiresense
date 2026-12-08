@@ -46,6 +46,7 @@ class LLM:
         self.usage = Usage()
         self.on_call = on_call  # trace hook(dict)
         self._client = None
+        self.fail_streak, self.fail_limit = 0, int(os.getenv("LLM_FAIL_LIMIT", "2"))  # circuit breaker: stop paying for a broken model
 
     def _raw(self, system, user):
         if self.mode == "mock":
@@ -63,6 +64,8 @@ class LLM:
 
     def chat_json(self, system: str, user: str, validate=None, retries: int = 2, purpose: str = ""):
         """Returns parsed+validated JSON. Retries on malformed output or failed validation."""
+        if self.fail_streak >= self.fail_limit:
+            raise LLMError("circuit open: model repeatedly returned unusable output")
         last = None
         for attempt in range(retries + 1):
             if self.usage.calls >= self.max_calls or self.usage.tokens_in + self.usage.tokens_out >= self.max_tokens:
@@ -78,7 +81,8 @@ class LLM:
             ms = (time.perf_counter() - t) * 1000
             u = self.usage
             u.calls += 1; u.tokens_in += ti; u.tokens_out += to; u.latencies_ms.append(ms)
-            u.cost += ti * self.p_in / 1e6 + to * self.p_out / 1e6
+            call_cost = ti * self.p_in / 1e6 + to * self.p_out / 1e6
+            u.cost += call_cost
             ok, data = True, None
             try:
                 data = extract_json(out)
@@ -86,7 +90,9 @@ class LLM:
             except Exception as e:
                 ok, last = False, e
             if self.on_call:
-                self.on_call({"purpose": purpose, "attempt": attempt, "ok": ok, "tokens_in": ti, "tokens_out": to, "ms": round(ms, 1)})
+                self.on_call({"purpose": purpose, "attempt": attempt, "ok": ok, "tokens_in": ti, "tokens_out": to, "cost": call_cost, "ms": round(ms, 1)})
             if ok:
+                self.fail_streak = 0
                 return data
+        self.fail_streak += 1
         raise LLMError(f"no valid JSON after {retries + 1} attempts: {last}")
