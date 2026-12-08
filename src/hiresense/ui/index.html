@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireSense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">HireSense <span class="sub">agentic shortlist service</span></div>
+    <nav id="tabs">
+      <button data-tab="run" class="active">Run</button>
+      <button data-tab="graph">Graph</button>
+      <button data-tab="decisions">Decisions</button>
+      <button data-tab="evaluation">Evaluation</button>
+      <button data-tab="docs">Docs</button>
+    </nav>
+    <div id="status-badges"></div>
+  </header>
+
+  <main>
+    <!-- RUN: start a session and walk through the human gates -->
+    <section id="tab-run" class="tab active">
+      <div class="layout">
+        <aside class="panel">
+          <h2>Hiring brief</h2>
+          <label for="brief-select">Sample briefs</label>
+          <select id="brief-select"></select>
+          <label for="brief-text">Brief text (edit freely)</label>
+          <textarea id="brief-text" rows="8"></textarea>
+          <div class="row">
+            <button id="start-btn" class="primary">Start session</button>
+            <button id="reset-btn" class="ghost">Reset</button>
+          </div>
+          <p class="hint" id="session-line">No session yet.</p>
+          <ol class="stepper" id="stepper"></ol>
+        </aside>
+        <div class="content">
+          <div id="pending"></div>
+          <div id="results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH: the compiled LangGraph, with the current session's path highlighted -->
+    <section id="tab-graph" class="tab">
+      <div class="panel">
+        <h2>Agent graph</h2>
+        <p class="hint">Drawn from the compiled LangGraph (not hand-maintained edges). Start a session on the Run tab to see its path highlighted.</p>
+        <div id="graph"></div>
+        <div class="legend">
+          <span><i class="dot gate"></i> human gate (graph pauses)</span>
+          <span><i class="dot node"></i> automatic step</span>
+          <span><i class="dot visited"></i> visited in this session</span>
+          <span><i class="dot current"></i> waiting for you</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-decisions" class="tab"><div class="panel doc" id="decisions-body"></div></section>
+
+    <section id="tab-evaluation" class="tab">
+      <div class="panel" id="eval-body"></div>
+    </section>
+
+    <section id="tab-docs" class="tab">
+      <div class="panel">
+        <div class="row" id="doc-buttons"></div>
+        <div class="doc" id="doc-body"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

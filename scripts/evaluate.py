@@ -235,7 +235,8 @@ meta = {"labels_reviewed": f"{reviewed}/{len(items)}", "heldout_items": sum(i["s
 f = lambda x: f"{x:.3f}" if isinstance(x, float) else str(x)
 H, A = E["heldout"], E["all"]
 md = [f"# Evaluation report\n",
-      f"**Labels reviewed by a human: {meta['labels_reviewed']}.** " + ("Labels are rule-DRAFTS until reviewed, so numbers for rule-like systems are optimistic/circular; the independent stress set below is the honest check." if reviewed < len(items) else "All labels human-reviewed."),
+      f"**Labels reviewed: {meta['labels_reviewed']}, by {doc.get('review', {}).get('reviewer', 'nobody')} ({doc.get('review', {}).get('overrides', 0)} verdict overrides of the draft).** "
+      "The reviewer is an AI working from the same rubric and rules, not an independent human, so numbers for rule-like systems stay optimistic/circular; the independent stress set below is the honest check.",
       f"\nHeld-out = {meta['heldout_items']} of {meta['total_items']} labelled profiles (10 per brief; never used to pick the model, tau or features). Retrieval index: {meta['retriever']}. As-of {ASOF}.\n",
       "## 1. Quality (same labelled items, held-out)\n",
       "| Metric | Baseline (literal) | Rules gate | Improved (classifier gate + score) |", "|---|---|---|---|"]

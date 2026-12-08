@@ -65,3 +65,20 @@ def test_label_file_balanced():
     from collections import Counter
     c = Counter(i["brief"] for i in doc["items"])
     assert set(c.values()) == {30} and len(c) == 5
+
+
+# ---- years rule refinements found during label review ----
+def test_years_rounding_tolerance():
+    p = {"id": "y1", "years_experience": 5.0, "jobs": [{"company": "A", "start": "2021-12", "end": None, "description": "x"}]}   # computed 5.0 (2021-12 -> 2026-12)
+    p["jobs"][0]["start"] = "2022-01"                                                                                        # computed 4.9
+    v = {x["must"]: x["verdict"] for x in rules.assess(p, S["B1_clear"], ASOF)}
+    assert v["years"] == "met"          # 4.9 vs "5-8": within the 0.25-year rounding tolerance
+
+def test_years_disagreeing_sources_decide_only_when_both_agree():
+    def years_verdict(claimed, start, spec):
+        p = {"id": "y", "years_experience": claimed, "jobs": [{"company": "A", "start": start, "end": None, "description": "x"}]}
+        return rules.assess_must(p, spec, rules.parse_asof(ASOF))[0]
+    ge3 = {"type": "years", "min": 3, "max": 40}
+    assert years_verdict(13.0, "2018-12", ge3) == "met"                                  # claimed 13, computed 8: both >= 3
+    assert years_verdict(13.0, "2018-12", {"type": "years", "min": 3, "max": 6}) == "not_met"   # both above 6
+    assert years_verdict(13.0, "2018-12", {"type": "years", "min": 8, "max": 12}) == "unknown"  # computed fits, claimed does not

@@ -103,3 +103,33 @@ def test_agent_runs_end_to_end_over_mcp_and_saves_via_mcp(tmp_path):
         assert len(a.tools.saved_shortlists(sid)) == 1           # read back through the MCP server
     finally:
         a.tools.close()
+
+
+# ---------------- UI support endpoints ----------------
+def test_ui_is_served_and_root_redirects(client):
+    assert client.get("/ui/").status_code == 200 and "HireSense" in client.get("/ui/").text
+    r = client.get("/", follow_redirects=False); assert r.status_code in (302, 307) and r.headers["location"] == "/ui/"
+    assert client.get("/ui/app.js").status_code == 200
+
+def test_graph_endpoint_matches_compiled_graph(client):
+    g = client.get("/graph").json()
+    ids = {n["id"] for n in g["nodes"]}
+    assert {"parse", "plan_approval", "search", "assess", "strategy", "finalize", "review", "save"} <= ids
+    gates = {n["id"] for n in g["nodes"] if n["gate"]}
+    assert gates == {"clarify", "plan_approval", "review", "requirement_change"}
+    assert {"from": "review", "to": "save", "conditional": True} in g["edges"]
+
+def test_content_endpoint_is_an_allowlist(client):
+    assert client.get("/content/decisions").json()["markdown"].startswith("# Decisions")
+    assert client.get("/content/..%2F..%2Fetc%2Fpasswd").status_code == 404
+    assert client.get("/content/not_a_doc").status_code == 404
+
+def test_briefs_and_eval_endpoints(client):
+    assert [b["kind"] for b in client.get("/briefs").json()] == ["clear", "vague", "complex", "hard_to_fill", "transferable"]
+    e = client.get("/eval").json()
+    assert {"quality", "stress", "cost", "latency", "meta"} <= set(e)
+    assert client.get("/eval/status").json()["running"] in (True, False)
+
+def test_health_reports_mode(client):
+    h = client.get("/healthz").json()
+    assert h["ok"] and h["llm"] is False

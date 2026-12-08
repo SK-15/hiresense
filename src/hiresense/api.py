@@ -10,6 +10,7 @@
   POST /sessions/{id}/reject             reject the shortlist
   GET  /sessions/{id}/result             shortlist, provisional, excluded, scenarios, strategy history
   GET  /sessions/{id}/traces             action / input / output / decision / tokens / cost / timing log
+Web UI: /ui/  (served from src/hiresense/ui). Read-only helpers for it: /briefs /graph /content/{name} /eval /eval/run /eval/status.
 Every action takes an optional request_id: a repeated request_id returns the first response without re-running anything.
 """
 from __future__ import annotations
@@ -18,6 +19,9 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
+import pathlib
 from pydantic import BaseModel, Field, field_validator
 
 DIMS = ("experience", "skills", "education", "progression", "domain", "project_depth", "impact")
@@ -107,10 +111,18 @@ def create_app(agent=None) -> FastAPI:
         yield
 
     app = FastAPI(title="HireSense agentic shortlist service", lifespan=lifespan)
+    from .api_extras import router as extras
+    app.include_router(extras)
+    app.mount("/ui", StaticFiles(directory=pathlib.Path(__file__).parent / "ui", html=True), name="ui")
     A = lambda r: r.app.state.agent
 
+    @app.get("/", include_in_schema=False)
+    def home(): return RedirectResponse("/ui/")
+
     @app.get("/healthz")
-    def healthz(): return {"ok": True}
+    def healthz(request: Request):
+        agent = request.app.state.agent
+        return {"ok": True, "llm": agent.llm is not None, "tools": type(agent.tools).__name__}
 
     @app.post("/sessions", status_code=201)
     def start(body: StartIn, request: Request):

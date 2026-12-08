@@ -68,6 +68,16 @@
    ],
    "provisional": [
     {
+     "id": "P0059",
+     "name": "Kavya Naidu",
+     "weighted": 83.2,
+     "rationale": "No must-have failed, but 1 unverified: city. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: city",
+      "no data for: education"
+     ]
+    },
+    {
      "id": "P0189",
      "name": "Anita Desai",
      "weighted": 75.1,
@@ -105,16 +115,6 @@
      "uncertainty": [
       "unverified: distributed_systems",
       "no data for: education"
-     ]
-    },
-    {
-     "id": "P0109",
-     "name": "Divya Nair",
-     "weighted": 61.2,
-     "rationale": "No must-have failed, but 1 unverified: years. Needs recruiter check.",
-     "uncertainty": [
-      "unverified: years",
-      "no data for: education, progression"
      ]
     }
    ],

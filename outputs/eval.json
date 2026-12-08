@@ -1,6 +1,6 @@
 {
  "meta": {
-  "labels_reviewed": "0/150",
+  "labels_reviewed": "150/150",
   "heldout_items": 50,
   "total_items": 150,
   "latency_runs": 5,
@@ -15,14 +15,14 @@
   },
   "asof": "2026-12",
   "tokens_estimated_as": "len(text)//4",
-  "wall_seconds": 8.3
+  "wall_seconds": 8.4
  },
  "quality": {
   "heldout": {
    "baseline": {
-    "verdict_acc": 0.84,
+    "verdict_acc": 0.844,
     "skill_verdict_acc": 0.8066666666666666,
-    "false_met": 31,
+    "false_met": 30,
     "n_verdicts": 250,
     "ndcg@10": 0.9674726308721574,
     "shortlisted": 13,
@@ -52,9 +52,9 @@
   },
   "all": {
    "baseline": {
-    "verdict_acc": 0.84,
+    "verdict_acc": 0.8493333333333334,
     "skill_verdict_acc": 0.8133333333333334,
-    "false_met": 96,
+    "false_met": 93,
     "n_verdicts": 750,
     "ndcg@10": 0.9438963288873286,
     "shortlisted": 22,
@@ -85,11 +85,11 @@
  },
  "retrieval": {
   "baseline": {
-   "R@50_silver": 0.7748271092669433,
+   "R@50_silver": 0.7739837398373983,
    "R@50_labelled_relevant": 0.7690476190476191
   },
   "improved": {
-   "R@50_silver": 0.84149377593361,
+   "R@50_silver": 0.8239837398373984,
    "R@50_labelled_relevant": 0.8285714285714285
   }
  },
@@ -150,11 +150,11 @@
   "baseline_tokens_out": 40000,
   "baseline_cost": 0.04150995,
   "improved_calls": 28,
-  "improved_tokens_in": 3925,
+  "improved_tokens_in": 3916,
   "improved_tokens_out": 224,
-  "improved_cost": 0.00072315,
-  "cost_reduction": 0.9825788756671593,
-  "token_reduction": 0.9735282295368557
+  "improved_cost": 0.0007218,
+  "cost_reduction": 0.9826113979901204,
+  "token_reduction": 0.9735856520324373
  },
  "cost_by_brief": {
   "B1_clear": {
@@ -173,9 +173,9 @@
    "baseline_tokens_out": 5000,
    "baseline_cost": 0.0069399,
    "improved_calls": 15,
-   "improved_tokens_in": 2003,
+   "improved_tokens_in": 1994,
    "improved_tokens_out": 120,
-   "improved_cost": 0.00037245000000000003
+   "improved_cost": 0.00037109999999999997
   },
   "B3_complex": {
    "baseline_calls": 50,
@@ -211,12 +211,12 @@
  "latency": {
   "baseline_gate": {
    "median_ms": 6.2,
-   "p95_ms": 7.6,
+   "p95_ms": 7.7,
    "samples": 25
   },
   "improved": {
-   "median_ms": 159.6,
-   "p95_ms": 319.7,
+   "median_ms": 161.1,
+   "p95_ms": 319.4,
    "samples": 25
   }
  },

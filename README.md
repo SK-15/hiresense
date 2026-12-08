@@ -28,12 +28,28 @@ export LLM_API_KEY=...                           # your own key
 
 Without those variables the LLM is simply not used (0 calls). Optional limits: `LLM_MAX_CALLS`, `LLM_MAX_TOKENS`, `LLM_PRICE_IN`/`LLM_PRICE_OUT` (USD per 1M tokens, for cost in traces).
 
+## The web UI (easiest way to see everything)
+
+```bash
+make ui         # then open http://localhost:8000
+```
+
+| Tab | What you can do |
+|---|---|
+| **Run** | pick one of the five sample briefs (or write your own), start a session and walk through the human gates: answer clarifying questions, approve the plan, review the shortlist with verbatim evidence for every must-have, send feedback (reject / pin / reweight), approve a requirement change, approve and save. Shows the strategy timeline and the trace log. |
+| **Graph** | the compiled LangGraph, drawn from the graph object itself, with your session's path highlighted and the node waiting for you pulsing |
+| **Decisions** | every design decision with the alternative we rejected and why |
+| **Evaluation** | baseline vs improved: stress cases, cost, latency, retrieval, parsing; a button re-runs the evaluation |
+| **Docs** | engineering note, failures fixed, rubric, scoring calibration, README |
+
+The UI is a static page served by the same FastAPI app (`src/hiresense/ui/`, no build step). It is meant for local use: bind it to localhost, do not expose it publicly.
+
 ## Run it
 
 ```bash
 make demo       # all five briefs end to end with a scripted recruiter -> outputs/
 make eval       # baseline vs improved evaluation -> docs/eval_report.md
-make api        # HTTP API on :8000 (docs at /docs)
+make ui         # web UI + HTTP API on http://localhost:8000  (API docs at /docs)
 make mcp-demo   # independent MCP client (uses only the mcp SDK) against the MCP server
 ```
 
@@ -79,10 +95,10 @@ Wrong-state calls return 409, unknown sessions 404, invalid input 422. Every act
 ```
 data/        profiles.json (285 synthetic), briefs.json (5), brief_specs.json (gold requirements), labels/labels.json (150), stress_cases.json, asof.txt
 scripts/     generate_data.py  label_helper.py  train_classifier.py  evaluate.py  run_all_briefs.py  mcp_client_demo.py  eval_retrieval.py  eval_gate.py  stress_eval.py
-src/hiresense/  agent.py (LangGraph)  api.py  mcp_server.py  mcp_client.py  tools.py  store.py  brief.py  strategy.py  feedback.py
-                retrieval.py  features.py  classifier.py  rules.py  assess.py  scoring.py  shortlist.py  ontology.py  sanitize.py  llm.py
+src/hiresense/  agent.py (LangGraph)  api.py  api_extras.py  ui/  mcp_server.py  mcp_client.py  tools.py  store.py  brief.py  strategy.py  feedback.py
+                scenarios.py  retrieval.py  features.py  classifier.py  rules.py  assess.py  scoring.py  shortlist.py  ontology.py  sanitize.py  llm.py
 tests/       70+ tests, one command: make test
-docs/        engineering_note.md  eval_report.md  failures.md  rubric.md  scoring_calibration.md
+docs/        decisions.md  engineering_note.md  eval_report.md  failures.md  rubric.md  scoring_calibration.md
 outputs/     per-brief results, traces, transcripts; failure-recovery demos; eval.json
 ```
 
@@ -90,7 +106,7 @@ outputs/     per-brief results, traces, transcripts; failure-recovery demos; eva
 Fully synthetic and script-generated (`scripts/generate_data.py`, seed 42, no LLM, no network): 285 profiles with the messy cases the assignment lists (missing fields, contradictory dates, inconsistent terms, unsupported claims, ambiguous titles, stale experience, misleading descriptions, adjacent skills, prompt injection). As-of date: **2026-12** (`data/asof.txt`). Regenerate with `make data` (this changes ids and invalidates labels, so don't do it casually).
 
 ## Labels
-`data/labels/labels.json`: 30 profiles per brief, split fixed by hash (10 per brief held out). **They are rule-drafted and not yet human-reviewed** (`python3 scripts/label_helper.py stats`). Review with `python3 scripts/label_helper.py review B1_clear`, then `finalize`, then `make train` (delete `models/` first) and `make eval`.
+`data/labels/labels.json`: 30 profiles per brief (150), split fixed by hash (10 per brief held out). Drafted by rules, then **reviewed by an AI reviewer (Claude), not a human**: 7 verdicts overridden, all years rules (`python3 scripts/label_helper.py stats`, `docs/rubric.md` section 4). They are therefore not independent of the rules; a human second review is the right next step: `python3 scripts/label_helper.py review B1_clear`, then `finalize`, delete `models/`, `make eval`.
 
 ## Known limitations
 See the engineering note, section 8. Short version: synthetic data, unreviewed labels, no live-LLM run, a planned pretrained NLI feature not implemented, and a single agent lock.

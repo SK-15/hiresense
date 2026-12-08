@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736894.4094877,
+  "ts": 1796756933.1767585,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -16,10 +16,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 1.08
+  "ms": 0.76
  },
  {
-  "ts": 1796736894.4133947,
+  "ts": 1796756933.1772053,
   "node": "clarify",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -28,10 +28,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736894.4149866,
+  "ts": 1796756933.1787364,
   "node": "human",
   "action": "resume:clarify",
   "input": {
@@ -45,7 +45,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736894.418414,
+  "ts": 1796756933.1793277,
   "node": "clarify",
   "action": "clarify",
   "input": {
@@ -63,7 +63,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736894.4199662,
+  "ts": 1796756933.180787,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -79,10 +79,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 1.03
+  "ms": 0.71
  },
  {
-  "ts": 1796736894.420498,
+  "ts": 1796756933.181485,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -98,10 +98,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.03
  },
  {
-  "ts": 1796736894.4245834,
+  "ts": 1796756933.1821163,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -113,7 +113,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736894.4255493,
+  "ts": 1796756933.184045,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -127,7 +127,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736894.4284406,
+  "ts": 1796756933.1849577,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -146,7 +146,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736894.460977,
+  "ts": 1796756933.2025273,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -166,10 +166,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 31.83
+  "ms": 16.95
  },
  {
-  "ts": 1796736894.6488051,
+  "ts": 1796756933.3916667,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -194,10 +194,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 187.32
+  "ms": 188.74
  },
  {
-  "ts": 1796736894.6493838,
+  "ts": 1796756933.3922346,
   "node": "strategy",
   "action": "adapt:reorder_rarest_first",
   "input": {
@@ -219,7 +219,7 @@
   "ms": 0.03
  },
  {
-  "ts": 1796736894.6611466,
+  "ts": 1796756933.4047887,
   "node": "search",
   "action": "search[reorder_rarest_first]",
   "input": {
@@ -239,10 +239,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 10.84
+  "ms": 11.61
  },
  {
-  "ts": 1796736894.9083042,
+  "ts": 1796756933.650171,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -267,10 +267,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 246.82
+  "ms": 244.9
  },
  {
-  "ts": 1796736894.9089046,
+  "ts": 1796756933.6506534,
   "node": "strategy",
   "action": "adapt:widen",
   "input": {
@@ -292,7 +292,7 @@
   "ms": 0.03
  },
  {
-  "ts": 1796736894.921098,
+  "ts": 1796756933.66238,
   "node": "search",
   "action": "search[widen]",
   "input": {
@@ -312,10 +312,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 11.36
+  "ms": 10.48
  },
  {
-  "ts": 1796736895.3264725,
+  "ts": 1796756934.0722635,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -340,10 +340,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 405.04
+  "ms": 409.47
  },
  {
-  "ts": 1796736895.3270211,
+  "ts": 1796756934.0727844,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -363,7 +363,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736895.7340424,
+  "ts": 1796756934.4773252,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -386,10 +386,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 406.38
+  "ms": 404.1
  },
  {
-  "ts": 1796736895.7346065,
+  "ts": 1796756934.4788558,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -401,7 +401,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736895.7368243,
+  "ts": 1796756934.4812465,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -415,7 +415,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736895.7374787,
+  "ts": 1796756934.4820604,
   "node": "review",
   "action": "review",
   "input": {
@@ -435,7 +435,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736895.738285,
+  "ts": 1796756934.4833267,
   "node": "save",
   "action": "save",
   "input": {
@@ -448,12 +448,12 @@
   "decision": {
    "saved": true,
    "duplicate": false,
-   "idempotency_key": "8f62c5f4a046a974ebafc5d8c6b30a013783a6df",
+   "idempotency_key": "0af9ef66845d9cfe5780183368685acfba857f4b",
    "count": 4
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.13
+  "ms": 0.25
  }
 ]

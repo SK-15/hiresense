@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 MODEL = models/must_have_clf.joblib
-.PHONY: setup data train test demo eval api mcp-demo
+.PHONY: setup data train test demo eval api ui mcp-demo
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 data:
@@ -14,7 +14,7 @@ demo: $(MODEL)
 	PYTHONPATH=src $(PY) scripts/run_all_briefs.py
 eval: $(MODEL)
 	PYTHONPATH=src $(PY) scripts/evaluate.py
-api: $(MODEL)
-	PYTHONPATH=src .venv/bin/uvicorn hiresense.api:app --port 8000
+api ui: $(MODEL)
+	PYTHONPATH=src .venv/bin/uvicorn hiresense.api:app --host 127.0.0.1 --port 8000
 mcp-demo:
 	$(PY) scripts/mcp_client_demo.py

@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736885.2583234,
+  "ts": 1796756925.6750183,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -16,10 +16,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 1.8
+  "ms": 1.24
  },
  {
-  "ts": 1796736885.259516,
+  "ts": 1796756925.6758058,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -35,10 +35,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.03
+  "ms": 0.02
  },
  {
-  "ts": 1796736885.2601812,
+  "ts": 1796756925.6766067,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -47,10 +47,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736885.2614045,
+  "ts": 1796756925.6779206,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -64,7 +64,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736885.2620244,
+  "ts": 1796756925.678527,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -80,10 +80,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736885.278998,
+  "ts": 1796756925.6950464,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -103,10 +103,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 16.44
+  "ms": 15.85
  },
  {
-  "ts": 1796736885.3659148,
+  "ts": 1796756925.7834685,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -131,10 +131,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 86.54
+  "ms": 88.02
  },
  {
-  "ts": 1796736885.3663106,
+  "ts": 1796756925.7839844,
   "node": "strategy",
   "action": "adapt:widen",
   "input": {
@@ -156,7 +156,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736885.3777382,
+  "ts": 1796756925.795315,
   "node": "search",
   "action": "search[widen]",
   "input": {
@@ -176,10 +176,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 10.38
+  "ms": 10.39
  },
  {
-  "ts": 1796736885.5865629,
+  "ts": 1796756926.0050054,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -204,10 +204,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 208.49
+  "ms": 209.32
  },
  {
-  "ts": 1796736885.5872192,
+  "ts": 1796756926.0054975,
   "node": "strategy",
   "action": "adapt:reorder_rarest_first",
   "input": {
@@ -229,7 +229,7 @@
   "ms": 0.04
  },
  {
-  "ts": 1796736885.5939636,
+  "ts": 1796756926.0124002,
   "node": "search",
   "action": "search[reorder_rarest_first]",
   "input": {
@@ -249,10 +249,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 5.87
+  "ms": 6.0
  },
  {
-  "ts": 1796736885.8025095,
+  "ts": 1796756926.223744,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -277,10 +277,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 208.2
+  "ms": 210.99
  },
  {
-  "ts": 1796736885.8030937,
+  "ts": 1796756926.224301,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -297,10 +297,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.01
+  "ms": 0.02
  },
  {
-  "ts": 1796736886.0145223,
+  "ts": 1796756926.4359088,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -323,10 +323,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 210.28
+  "ms": 211.06
  },
  {
-  "ts": 1796736886.0158243,
+  "ts": 1796756926.4369736,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -338,7 +338,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736886.017961,
+  "ts": 1796756926.4393282,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -352,7 +352,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736886.0186725,
+  "ts": 1796756926.4400496,
   "node": "review",
   "action": "review",
   "input": {
@@ -372,7 +372,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736886.0196152,
+  "ts": 1796756926.440971,
   "node": "save",
   "action": "save",
   "input": {
@@ -385,12 +385,12 @@
   "decision": {
    "saved": true,
    "duplicate": false,
-   "idempotency_key": "557e5dc0d2804a847ade7296ec2309034b7ab74d",
+   "idempotency_key": "2c6023815a63130bc78ebe7c7fcfd7d4b4b3adb8",
    "count": 4
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.14
+  "ms": 0.32
  }
 ]

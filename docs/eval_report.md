@@ -1,6 +1,6 @@
 # Evaluation report
 
-**Labels reviewed by a human: 0/150.** Labels are rule-DRAFTS until reviewed, so numbers for rule-like systems are optimistic/circular; the independent stress set below is the honest check.
+**Labels reviewed: 150/150, by claude-ai (author-delegated) (7 verdict overrides of the draft).** The reviewer is an AI working from the same rubric and rules, not an independent human, so numbers for rule-like systems stay optimistic/circular; the independent stress set below is the honest check.
 
 Held-out = 50 of 150 labelled profiles (10 per brief; never used to pick the model, tau or features). Retrieval index: lsa64. As-of 2026-12.
 
@@ -8,14 +8,14 @@ Held-out = 50 of 150 labelled profiles (10 per brief; never used to pick the mod
 
 | Metric | Baseline (literal) | Rules gate | Improved (classifier gate + score) |
 |---|---|---|---|
-| Must-have verdict accuracy (all types) | 0.840 | 1.000 | 1.000 |
+| Must-have verdict accuracy (all types) | 0.844 | 1.000 | 1.000 |
 | Skill must-have accuracy | 0.807 | 1.000 | 1.000 |
-| False 'met' (count) | 31 | 0 | 0 |
+| False 'met' (count) | 30 | 0 | 0 |
 | Ranking nDCG@10 (labelled pool) | 0.967 | 0.999 | 0.999 |
 | Constraint violations in top-5 shortlist | 0 | 0 | 0 |
 | Skill 'met' verdicts whose quote is verbatim in the profile (grounded/total) | 2/83 | 54/54 | 54/54 |
 
-All 150 labelled items: improved skill accuracy 1.000, false-met 0, violations 0; baseline skill accuracy 0.813, false-met 96, violations 0.
+All 150 labelled items: improved skill accuracy 1.000, false-met 0, violations 0; baseline skill accuracy 0.813, false-met 93, violations 0.
 
 ## 2. Independent stress cases (hand-written, truth not from rules)
 
@@ -30,8 +30,8 @@ All 150 labelled items: improved skill accuracy 1.000, false-met 0, violations 0
 
 | System | Recall@50 vs silver (whole corpus) | Recall@50 of labelled-relevant |
 |---|---|---|
-| baseline | 0.775 | 0.769 |
-| improved | 0.841 | 0.829 |
+| baseline | 0.774 | 0.769 |
+| improved | 0.824 | 0.829 |
 
 ## 4. Brief understanding (rule parser vs gold requirements)
 
@@ -52,7 +52,7 @@ Prices are an ASSUMPTION ($0.15/1M in, $0.6/1M out); input tokens are estimated 
 | | LLM-reads-every-candidate baseline | Improved (LLM only refines top-15 evidence) |
 |---|---|---|
 | LLM calls | 250 | 28 (0 in offline mode) |
-| Tokens in / out | 116,733 / 40,000 | 3,925 / 224 |
+| Tokens in / out | 116,733 / 40,000 | 3,916 / 224 |
 | Cost (USD, assumed prices) | 0.0415 | 0.0007 |
 | **Reduction** | | **cost 98.3%, tokens 97.4%** |
 
@@ -62,8 +62,8 @@ Runs: 5 x 5 briefs = 25 samples per system; warm index; single process; 16 CPU c
 
 | Pipeline (retrieve -> gate -> score -> shortlist) | median ms | P95 ms |
 |---|---|---|
-| baseline_gate | 6.2 | 7.6 |
-| improved | 159.6 | 319.7 |
+| baseline_gate | 6.2 | 7.7 |
+| improved | 161.1 | 319.4 |
 
 ## 7. Reading these numbers honestly
 

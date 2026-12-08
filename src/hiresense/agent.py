@@ -15,7 +15,7 @@ from langgraph.errors import GraphInterrupt
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
 
-from . import scoring, strategy as strat, feedback as fbk
+from . import scoring, scenarios, strategy as strat, feedback as fbk
 from .brief import parse_brief
 from .assess import Assessor
 from .shortlist import build_shortlist, DEFAULT_THRESHOLD
@@ -194,44 +194,13 @@ class Agent:
     def _compact(self, e): return {k: e[k] for k in ("id", "name", "weighted", "rationale", "uncertainty") if k in e}
 
     def _scenarios(self, s, strict_out):
-        """Hard brief: compare strict vs the best single relaxation. Relaxing a must-have here is only an EXPLORATION;
-        adopting it needs approval. Candidate relaxations (one requirement at a time, adding adjacent skills) are each
-        evaluated through the same gate+score pipeline and the one that unlocks the most new qualified candidates wins."""
-        reqs = strat.skill_list(s["spec"]); cov = s["obs"]["coverage"]
-        strict_ids = {e["id"] for e in strict_out["qualified"]}
-        best = None
-        for m in reqs:
-            adj = list(dict.fromkeys(x for a in m["any"] for x in self._adjacent(a) if x not in m["any"]))[:4]
-            if not adj: continue
-            relaxed = copy.deepcopy(s["spec"])
-            for rm in relaxed["must"]:
-                if rm["id"] == m["id"]: rm["any"] = list(dict.fromkeys(rm["any"] + adj))
-            try:
-                hits = self._call(s["sid"], "search_profiles", skills=adj, k=40, exclude=s.get("known_failures", []))
-            except ToolError:
-                continue
-            pool = list(dict.fromkeys(s["candidates"] + [h["id"] for h in hits]))
-            rel = self._build_sl(s, spec=relaxed, pids=pool)
-            added = [e for e in rel["qualified"] if e["id"] not in strict_ids]
-            key = (len(added), -min(cov.get(a, {}).get("in_jobs", 0) for a in m["any"]))
-            if best is None or key > best[0]: best = (key, m, adj, relaxed, rel, added)
-        if best is None: return None
-        _, target, adj, relaxed, rel, added = best
-        tradeoffs = []
-        for e in added[:5]:
-            v = next((x for x in e["verdicts"] if x["must"] == target["id"]), {})
-            tradeoffs.append({"id": e["id"], "weighted": e["weighted"], "evidence": v.get("quote"),
-                              "trade_off": f"meets '{target['label']}' only through an adjacent skill, not the requested one"})
-        return {"A_strict": {"requirements_changed": None, "qualified": len(strict_out["qualified"]), "top": [e["id"] for e in strict_out["shortlist"]]},
-                "B_relaxed": {"requirements_changed": {"must": target["id"], "any": [m for m in relaxed["must"] if m["id"] == target["id"]][0]["any"], "added_adjacent": adj},
-                              "qualified": len(rel["qualified"]), "new_candidates": tradeoffs, "top": [e["id"] for e in rel["shortlist"]],
-                              "needs_approval": "adopting B changes a mandatory requirement"},
-                "relaxed_spec": relaxed}
-
-    @staticmethod
-    def _adjacent(a):
-        from . import ontology as ont
-        return ont.adjacent(a)
+        """Strict-vs-relaxed comparison (logic in scenarios.py); tool failures simply mean no scenario is offered."""
+        search = lambda **kw: self._call(s["sid"], "search_profiles", exclude=s.get("known_failures", []), **kw)
+        try:
+            return scenarios.compare(s["spec"], s["obs"]["coverage"], s["candidates"], strict_out, search,
+                                     lambda spec, pids: self._build_sl(s, spec=spec, pids=pids))
+        except ToolError:
+            return None
 
     def n_finalize(self, s):
         try:
@@ -293,7 +262,11 @@ class Agent:
             e = ch["edit"]
             for m in spec["must"]:
                 if m["id"] == e["id"]: m.update({k: v for k, v in e.items() if k != "id"})
-        notes.append(f"requirement changed with approval: {_brief_summary(ch, 200)}")
+        if ch["kind"] == "adopt_scenario":
+            what = f"'{ch['summary']['must']}' now also accepts {', '.join(ch['summary']['added_adjacent'])}"
+        else:
+            what = f"'{ch['edit']['id']}' edited to " + ", ".join(f"{k}={v}" for k, v in ch["edit"].items() if k != "id")
+        notes.append(f"requirement changed with approval: {what}")
         return {"spec": spec, "params": strat.initial_params(spec, self.cfg["k"]), "pending_change": None, "notes": notes, "route": "search",
                 "_decision": {"approved": True}}
 
@@ -308,6 +281,12 @@ class Agent:
         return {"status": "saved", "_decision": res}
 
     # ------------------------------------------------------------------ graph
+    @staticmethod
+    def _after_parse(s):
+        if s.get("questions") and not s.get("clarified"):
+            return "clarify"
+        return "search" if s.get("plan_approved") else "plan"
+
     def _build(self):
         g = StateGraph(State)
         for name, fn in [("parse", self.n_parse), ("clarify", self.n_clarify), ("plan", self.n_plan), ("plan_approval", self.n_plan_approval),
@@ -315,15 +294,19 @@ class Agent:
                          ("review", self.n_review), ("feedback", self.n_feedback), ("requirement_change", self.n_requirement_change), ("save", self.n_save)]:
             g.add_node(name, self._traced(name, fn))
         g.add_edge(START, "parse")
-        g.add_conditional_edges("parse", lambda s: "clarify" if s.get("questions") and not s.get("clarified") else ("search" if s.get("plan_approved") else "plan"))
+        # Conditional edges list their possible targets so the graph can be drawn (see /graph and the UI).
+        g.add_conditional_edges("parse", self._after_parse, ["clarify", "plan", "search"])
         g.add_edge("clarify", "parse")
         g.add_edge("plan", "plan_approval")
-        g.add_conditional_edges("plan_approval", lambda s: END if s.get("route") == "end" else "search")
-        g.add_edge("search", "assess"); g.add_edge("assess", "strategy")
-        g.add_conditional_edges("strategy", lambda s: "search" if s["route"] == "search" else "finalize")
+        g.add_conditional_edges("plan_approval", lambda s: END if s.get("route") == "end" else "search", [END, "search"])
+        g.add_edge("search", "assess")
+        g.add_edge("assess", "strategy")
+        g.add_conditional_edges("strategy", lambda s: "search" if s["route"] == "search" else "finalize", ["search", "finalize"])
         g.add_edge("finalize", "review")
-        g.add_conditional_edges("review", lambda s: {"save": "save", "end": END, "feedback": "feedback"}.get(s["route"], "review"))
-        g.add_conditional_edges("feedback", lambda s: {"end": END, "requirement_change": "requirement_change"}.get(s["route"], "search"))
+        g.add_conditional_edges("review", lambda s: {"save": "save", "end": END, "feedback": "feedback"}.get(s["route"], "review"),
+                                ["save", END, "feedback", "review"])
+        g.add_conditional_edges("feedback", lambda s: {"end": END, "requirement_change": "requirement_change"}.get(s["route"], "search"),
+                                [END, "requirement_change", "search"])
         g.add_edge("requirement_change", "search")
         g.add_edge("save", END)
         return g

@@ -500,7 +500,8 @@
    "failed": [
     "python",
     "machine_learning",
-    "fastapi"
+    "fastapi",
+    "years"
    ]
   },
   {
@@ -514,7 +515,8 @@
   {
    "id": "P0176",
    "failed": [
-    "machine_learning"
+    "machine_learning",
+    "years"
    ]
   },
   {
@@ -534,13 +536,15 @@
   {
    "id": "P0241",
    "failed": [
-    "kafka"
+    "kafka",
+    "years"
    ]
   },
   {
    "id": "P0136",
    "failed": [
-    "kafka"
+    "kafka",
+    "years"
    ]
   },
   {
@@ -581,7 +585,8 @@
   {
    "id": "P0078",
    "failed": [
-    "machine_learning"
+    "machine_learning",
+    "years"
    ]
   },
   {

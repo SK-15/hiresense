@@ -3,6 +3,8 @@
 
   draft     sample 30 profiles per brief, pre-fill DRAFT verdicts from rules   -> data/labels/labels.json
   review    interactive: accept / override each draft (only reviewed counts)
+  adopt     mark every item reviewed by a named reviewer; verdicts that differ from the DRAFT after the reviewer
+            refined the rules are recorded as overrides (draft_verdicts stay untouched so the override count is auditable)
   finalize  assign train/held-out split (10 of 30 per brief held out) and freeze
   stats     progress + how many drafts were overridden
 """
@@ -119,6 +121,24 @@ def review(brief):
     print("done")
 
 
+def adopt(reviewer, note):
+    """Non-interactive review: the reviewer read the evidence, fixed the rules where the rubric disagreed with the draft,
+    and this applies the corrected verdicts. Only meant for a reviewer who actually did that work."""
+    P, S, asof, _ = load()
+    doc = json.loads(LABELS.read_text())
+    changed = 0
+    for it in doc["items"]:
+        fresh = rules.assess(P[it["profile"]], S[it["brief"]], asof)
+        for i, (old, new) in enumerate(zip(it["verdicts"], fresh)):
+            if old["verdict"] != new["verdict"]:
+                it["verdicts"][i] = {**new, "source": "reviewer"}; changed += 1
+                it["note"] = (it["note"] + " " if it["note"] else "") + f"override {old['must']}: {old['verdict']} -> {new['verdict']}"
+        it["overall"], it["relevance"] = rules.overall(it["verdicts"])
+        it["reviewed"], it["reviewed_by"] = True, reviewer
+    doc["review"] = {"reviewer": reviewer, "note": note, "overrides": changed}
+    _save(doc); print(f"{len(doc['items'])} items marked reviewed by {reviewer}; {changed} verdict overrides")
+
+
 def split_of(brief, pid): return hashlib.sha1(f"{brief}:{pid}".encode()).hexdigest()
 
 
@@ -146,7 +166,8 @@ def stats():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["draft", "review", "finalize", "stats"])
+    ap.add_argument("cmd", choices=["draft", "review", "adopt", "finalize", "stats"])
     ap.add_argument("brief", nargs="?")
+    ap.add_argument("--by", default="human"); ap.add_argument("--note", default="")
     a = ap.parse_args()
-    {"draft": draft, "review": lambda: review(a.brief), "finalize": finalize, "stats": stats}[a.cmd]()
+    {"draft": draft, "review": lambda: review(a.brief), "adopt": lambda: adopt(a.by, a.note), "finalize": finalize, "stats": stats}[a.cmd]()

@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736900.2616029,
+  "ts": 1796756936.1889791,
   "node": "llm",
   "action": "parse_brief",
   "input": null,
@@ -15,7 +15,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.2616584,
+  "ts": 1796756936.1890311,
   "node": "llm",
   "action": "parse_brief",
   "input": null,
@@ -30,7 +30,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.2616878,
+  "ts": 1796756936.1890604,
   "node": "llm",
   "action": "parse_brief",
   "input": null,
@@ -45,7 +45,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.2623708,
+  "ts": 1796756936.1897254,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -61,10 +61,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.92
+  "ms": 0.89
  },
  {
-  "ts": 1796736900.2630384,
+  "ts": 1796756936.1905258,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -80,10 +80,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.03
  },
  {
-  "ts": 1796736900.2635825,
+  "ts": 1796756936.1908717,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -95,7 +95,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736900.265457,
+  "ts": 1796756936.1924329,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -109,7 +109,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.2659695,
+  "ts": 1796756936.1930287,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -128,7 +128,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736900.2755375,
+  "ts": 1796756936.2023046,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -148,10 +148,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 9.0
+  "ms": 8.51
  },
  {
-  "ts": 1796736900.4117572,
+  "ts": 1796756936.33854,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -176,10 +176,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 135.87
+  "ms": 135.83
  },
  {
-  "ts": 1796736900.4122097,
+  "ts": 1796756936.339067,
   "node": "llm",
   "action": "choose_strategy",
   "input": null,
@@ -194,7 +194,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.4122496,
+  "ts": 1796756936.3392222,
   "node": "llm",
   "action": "choose_strategy",
   "input": null,
@@ -209,7 +209,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.412475,
+  "ts": 1796756936.3393455,
   "node": "llm",
   "action": "choose_strategy",
   "input": null,
@@ -224,7 +224,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736900.412712,
+  "ts": 1796756936.3393917,
   "node": "strategy",
   "action": "adapt:widen",
   "input": {
@@ -243,10 +243,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.55
+  "ms": 0.37
  },
  {
-  "ts": 1796736900.4247098,
+  "ts": 1796756936.3517787,
   "node": "search",
   "action": "search[widen]",
   "input": {
@@ -266,10 +266,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 11.22
+  "ms": 11.6
  },
  {
-  "ts": 1796736900.7134705,
+  "ts": 1796756936.6503448,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -277,14 +277,14 @@
    "n_candidates": 70
   },
   "output": {
-   "obs": "{\"loop\": 2, \"n_candidates\": 70, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 59, \"n_above_threshold\": 4, \"new_candidates\": 40, \"n_skill_reqs\": 3, \"steps_..."
+   "obs": "{\"loop\": 2, \"n_candidates\": 70, \"n_qualified\": 4, \"n_provisional\": 8, \"n_excluded\": 58, \"n_above_threshold\": 4, \"new_candidates\": 40, \"n_skill_reqs\": 3, \"steps_..."
   },
   "decision": {
    "loop": 2,
    "n_candidates": 70,
    "n_qualified": 4,
-   "n_provisional": 7,
-   "n_excluded": 59,
+   "n_provisional": 8,
+   "n_excluded": 58,
    "n_above_threshold": 4,
    "new_candidates": 40,
    "n_skill_reqs": 3,
@@ -294,10 +294,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 288.33
+  "ms": 298.21
  },
  {
-  "ts": 1796736900.7140143,
+  "ts": 1796756936.650879,
   "node": "strategy",
   "action": "adapt:reorder_rarest_first",
   "input": {
@@ -319,7 +319,7 @@
   "ms": 0.04
  },
  {
-  "ts": 1796736900.720677,
+  "ts": 1796756936.6576557,
   "node": "search",
   "action": "search[reorder_rarest_first]",
   "input": {
@@ -339,10 +339,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 5.71
+  "ms": 6.26
  },
  {
-  "ts": 1796736901.0613365,
+  "ts": 1796756937.0064273,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -350,14 +350,14 @@
    "n_candidates": 81
   },
   "output": {
-   "obs": "{\"loop\": 3, \"n_candidates\": 81, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 70, \"n_above_threshold\": 4, \"new_candidates\": 11, \"n_skill_reqs\": 3, \"steps_..."
+   "obs": "{\"loop\": 3, \"n_candidates\": 81, \"n_qualified\": 4, \"n_provisional\": 8, \"n_excluded\": 69, \"n_above_threshold\": 4, \"new_candidates\": 11, \"n_skill_reqs\": 3, \"steps_..."
   },
   "decision": {
    "loop": 3,
    "n_candidates": 81,
    "n_qualified": 4,
-   "n_provisional": 7,
-   "n_excluded": 70,
+   "n_provisional": 8,
+   "n_excluded": 69,
    "n_above_threshold": 4,
    "new_candidates": 11,
    "n_skill_reqs": 3,
@@ -367,10 +367,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 340.32
+  "ms": 348.4
  },
  {
-  "ts": 1796736901.0618148,
+  "ts": 1796756937.0069864,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -390,7 +390,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736901.4020543,
+  "ts": 1796756937.3542745,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -407,16 +407,16 @@
     "P0251",
     "P0258"
    ],
-   "provisional": 7,
+   "provisional": 8,
    "scenarios": false
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 339.78
+  "ms": 345.99
  },
  {
-  "ts": 1796736901.4026117,
+  "ts": 1796756937.3549514,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -428,7 +428,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736901.4053438,
+  "ts": 1796756937.3578439,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -442,7 +442,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736901.4060369,
+  "ts": 1796756937.3586588,
   "node": "review",
   "action": "review",
   "input": {
@@ -462,7 +462,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736901.407011,
+  "ts": 1796756937.3598294,
   "node": "save",
   "action": "save",
   "input": {
@@ -475,12 +475,12 @@
   "decision": {
    "saved": true,
    "duplicate": false,
-   "idempotency_key": "2a984adcf69cdc408f4f39c493ea6581b1ae4014",
+   "idempotency_key": "3971218528450a910d480980ebf213d9470969dd",
    "count": 4
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.11
+  "ms": 0.24
  }
 ]

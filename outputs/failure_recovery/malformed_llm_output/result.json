@@ -304,6 +304,82 @@
  ],
  "provisional": [
   {
+   "id": "P0059",
+   "name": "Kavya Naidu",
+   "status": "provisional",
+   "weighted": 83.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 0.0,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "8.2 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "7 scale sentences of 11 relevant",
+    "impact": "9 quantified outcomes, 9 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Led migration of legacy modules to Java, reducing incident count by 15%.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Designed Kafka-based pipeline processing 1M events/day with p99 latency under 200ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Optimised Distributed Systems workloads, cutting infrastructure cost by 15% while handling 5M daily transactions.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "8.2 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "unknown",
+     "quote": null,
+     "source": null
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: city. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: city",
+    "no data for: education"
+   ]
+  },
+  {
    "id": "P0189",
    "name": "Anita Desai",
    "status": "provisional",
@@ -934,7 +1010,7 @@
    ]
   }
  ],
- "n_excluded": 70,
+ "n_excluded": 69,
  "scenarios": null,
  "weights": {
   "experience": 20,
@@ -975,8 +1051,8 @@
     "loop": 2,
     "n_candidates": 70,
     "n_qualified": 4,
-    "n_provisional": 7,
-    "n_excluded": 59,
+    "n_provisional": 8,
+    "n_excluded": 58,
     "n_above_threshold": 4,
     "new_candidates": 40,
     "n_skill_reqs": 3,
@@ -993,8 +1069,8 @@
     "loop": 3,
     "n_candidates": 81,
     "n_qualified": 4,
-    "n_provisional": 7,
-    "n_excluded": 70,
+    "n_provisional": 8,
+    "n_excluded": 69,
     "n_above_threshold": 4,
     "new_candidates": 11,
     "n_skill_reqs": 3,

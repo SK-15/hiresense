@@ -466,7 +466,7 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "met",
      "quote": "claimed=14.7 computed=7.7",
      "source": "years_experience"
     },
@@ -477,9 +477,9 @@
      "source": "city"
     }
    ],
-   "rationale": "No must-have failed, but 2 unverified: java, years. Needs recruiter check.",
+   "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
    "uncertainty": [
-    "unverified: java, years",
+    "unverified: java",
     "no data for: education"
    ]
   },

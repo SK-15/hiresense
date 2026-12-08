@@ -70,9 +70,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -143,9 +144,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -216,9 +218,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -289,9 +292,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -362,9 +366,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -435,9 +440,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -508,9 +514,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -581,9 +588,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -654,9 +662,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -727,9 +736,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -800,9 +810,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -873,9 +884,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -946,9 +958,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1019,9 +1032,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1092,9 +1106,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1165,9 +1180,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1238,9 +1254,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1311,9 +1328,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1384,9 +1402,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1457,9 +1476,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1530,9 +1550,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1603,9 +1624,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1676,9 +1698,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1749,9 +1772,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1822,9 +1846,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1895,9 +1920,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1968,9 +1994,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -1996,9 +2023,9 @@
     },
     {
      "must": "years",
-     "verdict": "not_met",
+     "verdict": "met",
      "quote": "4.9 years",
-     "source": "jobs"
+     "source": "reviewer"
     },
     {
      "must": "city",
@@ -2041,9 +2068,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: not_met -> met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -2069,9 +2097,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "not_met",
      "quote": "claimed=14.4 computed=11.4",
-     "source": "years_experience"
+     "source": "reviewer"
     },
     {
      "must": "city",
@@ -2114,9 +2142,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> not_met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B1_clear",
@@ -2187,9 +2216,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2224,9 +2254,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2261,9 +2292,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2298,9 +2330,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2335,9 +2368,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2372,9 +2406,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2409,9 +2444,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2446,9 +2482,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2483,9 +2520,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2499,9 +2537,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "met",
      "quote": "claimed=10.9 computed=7.7",
-     "source": "years_experience"
+     "source": "reviewer"
     }
    ],
    "draft_verdicts": [
@@ -2520,9 +2558,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> met",
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2557,9 +2596,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2594,9 +2634,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2610,9 +2651,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "met",
      "quote": "claimed=13.0 computed=8.0",
-     "source": "years_experience"
+     "source": "reviewer"
     }
    ],
    "draft_verdicts": [
@@ -2631,9 +2672,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2668,9 +2710,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2705,9 +2748,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2742,9 +2786,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2779,9 +2824,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2816,9 +2862,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2853,9 +2900,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2890,9 +2938,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2927,9 +2976,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -2964,9 +3014,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3001,9 +3052,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3038,9 +3090,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3075,9 +3128,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3112,9 +3166,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3149,9 +3204,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3186,9 +3242,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3223,9 +3280,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3260,9 +3318,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B2_vague",
@@ -3297,9 +3356,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3382,9 +3442,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3467,9 +3528,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3552,9 +3614,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3637,9 +3700,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3722,9 +3786,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3807,9 +3872,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3892,9 +3958,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -3977,9 +4044,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4062,9 +4130,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4147,9 +4216,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4232,9 +4302,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4317,9 +4388,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4402,9 +4474,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4487,9 +4560,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4572,9 +4646,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4657,9 +4732,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4742,9 +4818,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4827,9 +4904,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4912,9 +4990,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -4997,9 +5076,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5082,9 +5162,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5167,9 +5248,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5252,9 +5334,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5337,9 +5420,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5422,9 +5506,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5507,9 +5592,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5592,9 +5678,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5677,9 +5764,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5762,9 +5850,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B3_complex",
@@ -5847,9 +5936,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -5944,9 +6034,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6041,9 +6132,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6138,9 +6230,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6235,9 +6328,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6332,9 +6426,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6429,9 +6524,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6526,9 +6622,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6623,9 +6720,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6720,9 +6818,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6817,9 +6916,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -6914,9 +7014,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7011,9 +7112,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7108,9 +7210,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7205,9 +7308,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7302,9 +7406,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7399,9 +7504,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7496,9 +7602,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7593,9 +7700,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7690,9 +7798,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7787,9 +7896,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7884,9 +7994,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -7981,9 +8092,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8078,9 +8190,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8175,9 +8288,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8272,9 +8386,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8369,9 +8484,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8466,9 +8582,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8563,9 +8680,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8660,9 +8778,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B4_hard",
@@ -8757,9 +8876,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -8830,9 +8950,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -8903,9 +9024,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -8976,9 +9098,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9049,9 +9172,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9122,9 +9246,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9195,9 +9320,10 @@
    ],
    "overall": "provisional",
    "relevance": 2,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9268,9 +9394,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9341,9 +9468,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9414,9 +9542,10 @@
    ],
    "overall": "qualified",
    "relevance": 3,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9487,9 +9616,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9560,9 +9690,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9633,9 +9764,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9706,9 +9838,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9779,9 +9912,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9852,9 +9986,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9925,9 +10060,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -9998,9 +10134,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10032,9 +10169,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "not_met",
      "quote": "claimed=10.9 computed=7.7",
-     "source": "years_experience"
+     "source": "reviewer"
     }
    ],
    "draft_verdicts": [
@@ -10071,9 +10208,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> not_met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10144,9 +10282,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10178,9 +10317,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "not_met",
      "quote": "claimed=13.0 computed=8.0",
-     "source": "years_experience"
+     "source": "reviewer"
     }
    ],
    "draft_verdicts": [
@@ -10217,9 +10356,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> not_met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10290,9 +10430,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10363,9 +10504,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10397,9 +10539,9 @@
     },
     {
      "must": "years",
-     "verdict": "unknown",
+     "verdict": "not_met",
      "quote": "claimed=16.8 computed=10.8",
-     "source": "years_experience"
+     "source": "reviewer"
     }
    ],
    "draft_verdicts": [
@@ -10436,9 +10578,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
-   "note": "",
-   "split": null
+   "reviewed": true,
+   "note": "override years: unknown -> not_met",
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10509,9 +10652,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10582,9 +10726,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10655,9 +10800,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10728,9 +10874,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "train",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10801,9 +10948,10 @@
    ],
    "overall": "excluded",
    "relevance": 1,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10874,9 +11022,10 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   },
   {
    "brief": "B5_transferable",
@@ -10947,9 +11096,16 @@
    ],
    "overall": "excluded",
    "relevance": 0,
-   "reviewed": false,
+   "reviewed": true,
    "note": "",
-   "split": null
+   "split": "heldout",
+   "reviewed_by": "claude-ai (author-delegated)"
   }
- ]
+ ],
+ "review": {
+  "reviewer": "claude-ai (author-delegated)",
+  "note": "Contested skill verdicts read against quotes; years rule refined; see docs/rubric.md section 4",
+  "overrides": 7
+ },
+ "frozen": true
 }

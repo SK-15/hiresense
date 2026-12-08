@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736898.7426474,
+  "ts": 1796756935.7743576,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -16,10 +16,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.92
+  "ms": 0.64
  },
  {
-  "ts": 1796736898.7433338,
+  "ts": 1796756935.7754529,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -35,10 +35,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.03
+  "ms": 0.02
  },
  {
-  "ts": 1796736898.7440891,
+  "ts": 1796756935.7760518,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -47,10 +47,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736898.7459095,
+  "ts": 1796756935.7781627,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -64,7 +64,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.746498,
+  "ts": 1796756935.7787538,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -83,7 +83,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736898.7470942,
+  "ts": 1796756935.7795522,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -105,7 +105,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.7674098,
+  "ts": 1796756935.7998312,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -127,7 +127,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.8076744,
+  "ts": 1796756935.8401773,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -149,7 +149,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.8684518,
+  "ts": 1796756935.9008698,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -169,10 +169,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 121.38
+  "ms": 121.34
  },
  {
-  "ts": 1796736898.870473,
+  "ts": 1796756935.9034076,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -197,10 +197,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.71
+  "ms": 1.0
  },
  {
-  "ts": 1796736898.871271,
+  "ts": 1796756935.9044032,
   "node": "strategy",
   "action": "adapt:widen",
   "input": {
@@ -219,10 +219,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.04
+  "ms": 0.03
  },
  {
-  "ts": 1796736898.8721848,
+  "ts": 1796756935.9050415,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -244,7 +244,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.892873,
+  "ts": 1796756935.9253786,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -266,7 +266,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.934079,
+  "ts": 1796756935.965755,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -288,7 +288,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736898.9948115,
+  "ts": 1796756936.0261257,
   "node": "search",
   "action": "search[widen]",
   "input": {
@@ -308,10 +308,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 122.64
+  "ms": 121.1
  },
  {
-  "ts": 1796736898.9971733,
+  "ts": 1796756936.0283077,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -336,10 +336,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.96
+  "ms": 0.92
  },
  {
-  "ts": 1796736898.9975312,
+  "ts": 1796756936.028829,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -359,13 +359,13 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736898.9986396,
+  "ts": 1796756936.0298743,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
+   "exclude": "[]",
    "skills": "[\"kotlin\", \"scala\", \"c#\"]",
-   "k": "40",
-   "exclude": "[]"
+   "k": "40"
   },
   "output": {
    "error": "tool unavailable",
@@ -378,13 +378,13 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736899.0188198,
+  "ts": 1796756936.0506804,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
+   "exclude": "[]",
    "skills": "[\"kotlin\", \"scala\", \"c#\"]",
-   "k": "40",
-   "exclude": "[]"
+   "k": "40"
   },
   "output": {
    "error": "tool unavailable",
@@ -397,13 +397,13 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736899.0597038,
+  "ts": 1796756936.0913973,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
+   "exclude": "[]",
    "skills": "[\"kotlin\", \"scala\", \"c#\"]",
-   "k": "40",
-   "exclude": "[]"
+   "k": "40"
   },
   "output": {
    "error": "tool unavailable",
@@ -416,121 +416,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736899.1200118,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 1
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.1406007,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 2
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.1810217,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"pulsar\", \"rabbitmq\", \"kinesis\", \"pubsub\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 3
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.241884,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"microservices\", \"system design\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 1
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.2622364,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"microservices\", \"system design\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 2
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.3028538,
-  "node": "tool",
-  "action": "search_profiles:failed",
-  "input": {
-   "skills": "[\"microservices\", \"system design\"]",
-   "k": "40",
-   "exclude": "[]"
-  },
-  "output": {
-   "error": "tool unavailable",
-   "attempt": 3
-  },
-  "decision": null,
-  "tokens_in": 0,
-  "tokens_out": 0,
-  "cost": 0.0,
-  "ms": 0.0
- },
- {
-  "ts": 1796736899.3635178,
+  "ts": 1796756936.152907,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -548,10 +434,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 364.93
+  "ms": 123.09
  },
  {
-  "ts": 1796736899.3642764,
+  "ts": 1796756936.1537373,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -563,7 +449,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736899.3659515,
+  "ts": 1796756936.1556654,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -577,7 +463,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736899.366607,
+  "ts": 1796756936.1563556,
   "node": "review",
   "action": "review",
   "input": {
@@ -597,7 +483,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736899.3672204,
+  "ts": 1796756936.1570983,
   "node": "save",
   "action": "save",
   "input": {

@@ -119,9 +119,9 @@
      "id": "P0189",
      "name": "Anita Desai",
      "weighted": 54.6,
-     "rationale": "No must-have failed, but 2 unverified: java, years. Needs recruiter check.",
+     "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
      "uncertainty": [
-      "unverified: java, years",
+      "unverified: java",
       "no data for: education"
      ]
     },

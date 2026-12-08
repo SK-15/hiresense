@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736884.155466,
+  "ts": 1796756925.427451,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -16,10 +16,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.94
+  "ms": 0.67
  },
  {
-  "ts": 1796736884.1560907,
+  "ts": 1796756925.428364,
   "node": "clarify",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -28,10 +28,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736884.1570954,
+  "ts": 1796756925.4299588,
   "node": "human",
   "action": "resume:clarify",
   "input": {
@@ -47,7 +47,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736884.1576972,
+  "ts": 1796756925.4305487,
   "node": "clarify",
   "action": "clarify",
   "input": {
@@ -65,7 +65,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736884.1589713,
+  "ts": 1796756925.431877,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -84,7 +84,7 @@
   "ms": 0.7
  },
  {
-  "ts": 1796736884.1595826,
+  "ts": 1796756925.432521,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -100,10 +100,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.03
  },
  {
-  "ts": 1796736884.1600478,
+  "ts": 1796756925.4331312,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -115,7 +115,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736884.1612153,
+  "ts": 1796756925.434692,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -129,7 +129,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736884.1617203,
+  "ts": 1796756925.4351783,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -148,7 +148,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736884.1674201,
+  "ts": 1796756925.4412143,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -168,10 +168,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 5.16
+  "ms": 5.43
  },
  {
-  "ts": 1796736884.264872,
+  "ts": 1796756925.5401177,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -196,10 +196,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 97.1
+  "ms": 98.35
  },
  {
-  "ts": 1796736884.2653005,
+  "ts": 1796756925.5405798,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -219,7 +219,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736884.3590925,
+  "ts": 1796756925.637553,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -243,10 +243,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 92.7
+  "ms": 95.88
  },
  {
-  "ts": 1796736884.3597388,
+  "ts": 1796756925.6383643,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -258,7 +258,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736884.3621078,
+  "ts": 1796756925.6404226,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -272,7 +272,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736884.36274,
+  "ts": 1796756925.6410704,
   "node": "review",
   "action": "review",
   "input": {
@@ -292,7 +292,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736884.363568,
+  "ts": 1796756925.6421072,
   "node": "save",
   "action": "save",
   "input": {
@@ -305,12 +305,12 @@
   "decision": {
    "saved": true,
    "duplicate": false,
-   "idempotency_key": "e80c4ffa87a5d69995546e6620d8379a796bc8b4",
+   "idempotency_key": "a448ceb27942bfbc1a9203fc30b305af7278e4a1",
    "count": 5
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.12
+  "ms": 0.46
  }
 ]

@@ -1,6 +1,6 @@
 [
  {
-  "ts": 1796736896.6224806,
+  "ts": 1796756934.5143988,
   "node": "parse",
   "action": "parse",
   "input": {
@@ -16,10 +16,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.95
+  "ms": 0.65
  },
  {
-  "ts": 1796736896.6230905,
+  "ts": 1796756934.515455,
   "node": "plan",
   "action": "plan",
   "input": {
@@ -38,7 +38,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736896.6274107,
+  "ts": 1796756934.516102,
   "node": "plan_approval",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -47,10 +47,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.02
+  "ms": 0.01
  },
  {
-  "ts": 1796736896.628346,
+  "ts": 1796756934.5181458,
   "node": "human",
   "action": "resume:plan_approval",
   "input": {
@@ -64,7 +64,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736896.6289587,
+  "ts": 1796756934.5187435,
   "node": "plan_approval",
   "action": "plan_approval",
   "input": {
@@ -83,7 +83,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736896.6297019,
+  "ts": 1796756934.519386,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -105,7 +105,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736896.650427,
+  "ts": 1796756934.5402539,
   "node": "tool",
   "action": "search_profiles:failed",
   "input": {
@@ -127,7 +127,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736896.699764,
+  "ts": 1796756934.590244,
   "node": "tool",
   "action": "search_profiles:recovered",
   "input": null,
@@ -138,10 +138,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 8.35
+  "ms": 9.35
  },
  {
-  "ts": 1796736896.6998396,
+  "ts": 1796756934.5903134,
   "node": "search",
   "action": "search[initial]",
   "input": {
@@ -161,10 +161,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 70.17
+  "ms": 70.95
  },
  {
-  "ts": 1796736896.8390784,
+  "ts": 1796756934.7265294,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -189,10 +189,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 138.71
+  "ms": 135.68
  },
  {
-  "ts": 1796736896.8396354,
+  "ts": 1796756934.727675,
   "node": "strategy",
   "action": "adapt:widen",
   "input": {
@@ -214,7 +214,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736896.852009,
+  "ts": 1796756934.739737,
   "node": "search",
   "action": "search[widen]",
   "input": {
@@ -234,10 +234,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 11.41
+  "ms": 11.68
  },
  {
-  "ts": 1796736897.147473,
+  "ts": 1796756935.0357978,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -245,14 +245,14 @@
    "n_candidates": 70
   },
   "output": {
-   "obs": "{\"loop\": 2, \"n_candidates\": 70, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 59, \"n_above_threshold\": 4, \"new_candidates\": 40, \"n_skill_reqs\": 3, \"steps_..."
+   "obs": "{\"loop\": 2, \"n_candidates\": 70, \"n_qualified\": 4, \"n_provisional\": 8, \"n_excluded\": 58, \"n_above_threshold\": 4, \"new_candidates\": 40, \"n_skill_reqs\": 3, \"steps_..."
   },
   "decision": {
    "loop": 2,
    "n_candidates": 70,
    "n_qualified": 4,
-   "n_provisional": 7,
-   "n_excluded": 59,
+   "n_provisional": 8,
+   "n_excluded": 58,
    "n_above_threshold": 4,
    "new_candidates": 40,
    "n_skill_reqs": 3,
@@ -262,10 +262,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 295.13
+  "ms": 295.7
  },
  {
-  "ts": 1796736897.1479924,
+  "ts": 1796756935.0366282,
   "node": "strategy",
   "action": "adapt:reorder_rarest_first",
   "input": {
@@ -287,7 +287,7 @@
   "ms": 0.03
  },
  {
-  "ts": 1796736897.154816,
+  "ts": 1796756935.043061,
   "node": "search",
   "action": "search[reorder_rarest_first]",
   "input": {
@@ -307,10 +307,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 5.76
+  "ms": 5.98
  },
  {
-  "ts": 1796736897.497174,
+  "ts": 1796756935.392642,
   "node": "assess",
   "action": "assess",
   "input": {
@@ -318,14 +318,14 @@
    "n_candidates": 81
   },
   "output": {
-   "obs": "{\"loop\": 3, \"n_candidates\": 81, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 70, \"n_above_threshold\": 4, \"new_candidates\": 11, \"n_skill_reqs\": 3, \"steps_..."
+   "obs": "{\"loop\": 3, \"n_candidates\": 81, \"n_qualified\": 4, \"n_provisional\": 8, \"n_excluded\": 69, \"n_above_threshold\": 4, \"new_candidates\": 11, \"n_skill_reqs\": 3, \"steps_..."
   },
   "decision": {
    "loop": 3,
    "n_candidates": 81,
    "n_qualified": 4,
-   "n_provisional": 7,
-   "n_excluded": 70,
+   "n_provisional": 8,
+   "n_excluded": 69,
    "n_above_threshold": 4,
    "new_candidates": 11,
    "n_skill_reqs": 3,
@@ -335,10 +335,10 @@
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 342.03
+  "ms": 349.22
  },
  {
-  "ts": 1796736897.4977252,
+  "ts": 1796756935.3931973,
   "node": "strategy",
   "action": "stop",
   "input": {
@@ -358,7 +358,7 @@
   "ms": 0.01
  },
  {
-  "ts": 1796736897.8395102,
+  "ts": 1796756935.7374105,
   "node": "finalize",
   "action": "finalize",
   "input": {
@@ -375,16 +375,16 @@
     "P0251",
     "P0258"
    ],
-   "provisional": 7,
+   "provisional": 8,
    "scenarios": false
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 341.13
+  "ms": 343.05
  },
  {
-  "ts": 1796736897.8404872,
+  "ts": 1796756935.7379332,
   "node": "review",
   "action": "interrupt:awaiting_human",
   "input": null,
@@ -396,7 +396,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736897.8432145,
+  "ts": 1796756935.740498,
   "node": "human",
   "action": "resume:review",
   "input": {
@@ -410,7 +410,7 @@
   "ms": 0.0
  },
  {
-  "ts": 1796736897.8439274,
+  "ts": 1796756935.7414517,
   "node": "review",
   "action": "review",
   "input": {
@@ -430,7 +430,7 @@
   "ms": 0.02
  },
  {
-  "ts": 1796736897.8449051,
+  "ts": 1796756935.7427635,
   "node": "save",
   "action": "save",
   "input": {
@@ -443,12 +443,12 @@
   "decision": {
    "saved": true,
    "duplicate": false,
-   "idempotency_key": "fda14c85981d72032732be88e5ff6d314b747e37",
+   "idempotency_key": "2a33a7f388a55d6b9e4c58b0984b381d8bba0d9c",
    "count": 4
   },
   "tokens_in": 0,
   "tokens_out": 0,
   "cost": 0.0,
-  "ms": 0.11
+  "ms": 0.68
  }
 ]

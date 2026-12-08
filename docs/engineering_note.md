@@ -2,7 +2,7 @@
 
 AI coding assistance: this repository was built with **Claude Code** (Anthropic) pair-programming. The author reviewed the design decisions and must be able to explain and change any part live. Nothing here was auto-generated without being read.
 
-Status of honesty up front: no live LLM was run in this environment (no API key), the 150 evaluation labels are **rule-drafted and not yet human-reviewed**, and the planned pretrained NLI feature was **not implemented**. Section 7 says what each of these means for the numbers.
+Status of honesty up front: no live LLM was run in this environment (no API key), the 150 evaluation labels were drafted by rules and then **reviewed by an AI reviewer (Claude, at the author's request), not an independent human** (7 verdicts overridden; see `docs/rubric.md` section 4), and the planned pretrained NLI feature was **not implemented**. Section 7 says what each of these means for the numbers.
 
 ---
 
@@ -82,7 +82,7 @@ Scenario comparison. When fewer than 3 candidates qualify, each skill requiremen
 - **Traces** log node, action, inputs, outputs, decision, tokens, cost and timing. They do not contain model reasoning text.
 
 ## 7. Evaluation (full tables in `docs/eval_report.md`)
-- **Labels:** 30 profiles per brief (150), sampled by stratum, with a written rubric (`docs/rubric.md`) and a split fixed by hash (10 per brief held out). **0 of 150 are human-reviewed.** Draft verdicts come from rules similar to some model features, so rule-like systems score ~1.0 on them by construction.
+- **Labels:** 30 profiles per brief (150), sampled by stratum, with a written rubric (`docs/rubric.md`) and a split fixed by hash (10 per brief held out). **150 of 150 reviewed, by an AI reviewer working from the same rubric and rules** (0 skill verdicts changed, 7 years verdicts changed: a rounding tolerance and an agreeing-sources rule). The reviewer is not independent of the rule author, so rule-like systems still score ~1.0 on these labels by construction; a human second reviewer is the right next step.
 - **What is therefore trustworthy:** (a) the independent stress sets (28 hand-written cases): baseline accuracy 0.50, rules 0.64, classifier 0.93 with 0 false "met" (n small; `test1` was seen while debugging, `test2` was not); (b) the literal baseline's 31 false "met" on held-out items; (c) projected cost and measured compute latency; (d) verbatim-quote grounding of every skill "met" (54 of 54).
 - **Retrieval:** recall@50 0.775 (literal) vs 0.841 (improved) against rule-derived relevance over the whole corpus.
 - **Latency:** improved pipeline median 159 ms, P95 322 ms (25 samples, warm, offline, 16 cores, LLM network time excluded); baseline gate 6 ms. The improved pipeline is slower; the point is cost and correctness.
@@ -90,7 +90,7 @@ Scenario comparison. When fewer than 3 candidates qualify, each skill requiremen
 - **Tuning discipline:** model and tau selected on the train split only; the 0.60 enough-found threshold and scoring weights were set from planted-candidate score distributions, not from held-out labels.
 
 ## 8. Limitations
-- Synthetic, templated data is easier than real resumes; labels come from my own rubric; single labeller, no agreement score; drafts unreviewed.
+- Synthetic, templated data is easier than real resumes; labels come from my own rubric; one AI reviewer, no human labeller and no agreement score.
 - Several scoring dimensions are heuristics tuned to this data (title ladder, product-company list, scale and outcome markers). Impact scores are compressed low because templates rarely include quantified outcomes.
 - The classifier's cue lexicons were written by me with the test categories in mind; generalisation to unseen phrasing is only partly evidenced.
 - LLM code paths are covered by mock-handler tests only; no live-model run, so real parse, strategy and refine quality is unmeasured.
