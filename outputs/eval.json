@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "labels_reviewed": "0/150",
+  "heldout_items": 50,
+  "total_items": 150,
+  "latency_runs": 5,
+  "python": "3.13.12",
+  "cpu_count": 16,
+  "machine": "x86_64",
+  "retriever": "lsa64",
+  "llm": "none (offline); LLM cost from real prompt sizes with mock handler",
+  "price_usd_per_1M": {
+   "in": 0.15,
+   "out": 0.6
+  },
+  "asof": "2026-12",
+  "tokens_estimated_as": "len(text)//4",
+  "wall_seconds": 8.3
+ },
+ "quality": {
+  "heldout": {
+   "baseline": {
+    "verdict_acc": 0.84,
+    "skill_verdict_acc": 0.8066666666666666,
+    "false_met": 31,
+    "n_verdicts": 250,
+    "ndcg@10": 0.9674726308721574,
+    "shortlisted": 13,
+    "constraint_violations": 0,
+    "quote_grounded": "2/83"
+   },
+   "rules_gate": {
+    "verdict_acc": 1.0,
+    "skill_verdict_acc": 1.0,
+    "false_met": 0,
+    "n_verdicts": 250,
+    "ndcg@10": 0.9987656115310308,
+    "shortlisted": 7,
+    "constraint_violations": 0,
+    "quote_grounded": "54/54"
+   },
+   "improved": {
+    "verdict_acc": 1.0,
+    "skill_verdict_acc": 1.0,
+    "false_met": 0,
+    "n_verdicts": 250,
+    "ndcg@10": 0.9987656115310308,
+    "shortlisted": 7,
+    "constraint_violations": 0,
+    "quote_grounded": "54/54"
+   }
+  },
+  "all": {
+   "baseline": {
+    "verdict_acc": 0.84,
+    "skill_verdict_acc": 0.8133333333333334,
+    "false_met": 96,
+    "n_verdicts": 750,
+    "ndcg@10": 0.9438963288873286,
+    "shortlisted": 22,
+    "constraint_violations": 0,
+    "quote_grounded": "6/268"
+   },
+   "rules_gate": {
+    "verdict_acc": 1.0,
+    "skill_verdict_acc": 1.0,
+    "false_met": 0,
+    "n_verdicts": 750,
+    "ndcg@10": 0.9972983733671349,
+    "shortlisted": 18,
+    "constraint_violations": 0,
+    "quote_grounded": "184/184"
+   },
+   "improved": {
+    "verdict_acc": 1.0,
+    "skill_verdict_acc": 1.0,
+    "false_met": 0,
+    "n_verdicts": 750,
+    "ndcg@10": 0.9972983733671349,
+    "shortlisted": 18,
+    "constraint_violations": 0,
+    "quote_grounded": "184/184"
+   }
+  }
+ },
+ "retrieval": {
+  "baseline": {
+   "R@50_silver": 0.7748271092669433,
+   "R@50_labelled_relevant": 0.7690476190476191
+  },
+  "improved": {
+   "R@50_silver": 0.84149377593361,
+   "R@50_labelled_relevant": 0.8285714285714285
+  }
+ },
+ "parse": {
+  "B1_clear": {
+   "exact": true,
+   "clarifying_questions": 0,
+   "missing": [],
+   "extra": []
+  },
+  "B2_vague": {
+   "exact": false,
+   "clarifying_questions": 4,
+   "missing": [
+    [
+     "skill",
+     [
+      "c#",
+      "go",
+      "java",
+      "kotlin",
+      "node.js",
+      "python",
+      "ruby",
+      "scala"
+     ]
+    ],
+    [
+     "years",
+     3,
+     40
+    ]
+   ],
+   "extra": []
+  },
+  "B3_complex": {
+   "exact": true,
+   "clarifying_questions": 0,
+   "missing": [],
+   "extra": []
+  },
+  "B4_hard": {
+   "exact": true,
+   "clarifying_questions": 0,
+   "missing": [],
+   "extra": []
+  },
+  "B5_transferable": {
+   "exact": true,
+   "clarifying_questions": 1,
+   "missing": [],
+   "extra": []
+  }
+ },
+ "cost": {
+  "baseline_calls": 250,
+  "baseline_tokens_in": 116733,
+  "baseline_tokens_out": 40000,
+  "baseline_cost": 0.04150995,
+  "improved_calls": 28,
+  "improved_tokens_in": 3925,
+  "improved_tokens_out": 224,
+  "improved_cost": 0.00072315,
+  "cost_reduction": 0.9825788756671593,
+  "token_reduction": 0.9735282295368557
+ },
+ "cost_by_brief": {
+  "B1_clear": {
+   "baseline_calls": 50,
+   "baseline_tokens_in": 20839,
+   "baseline_tokens_out": 8000,
+   "baseline_cost": 0.00792585,
+   "improved_calls": 4,
+   "improved_tokens_in": 553,
+   "improved_tokens_out": 32,
+   "improved_cost": 0.00010214999999999999
+  },
+  "B2_vague": {
+   "baseline_calls": 50,
+   "baseline_tokens_in": 26266,
+   "baseline_tokens_out": 5000,
+   "baseline_cost": 0.0069399,
+   "improved_calls": 15,
+   "improved_tokens_in": 2003,
+   "improved_tokens_out": 120,
+   "improved_cost": 0.00037245000000000003
+  },
+  "B3_complex": {
+   "baseline_calls": 50,
+   "baseline_tokens_in": 23805,
+   "baseline_tokens_out": 9000,
+   "baseline_cost": 0.00897075,
+   "improved_calls": 4,
+   "improved_tokens_in": 599,
+   "improved_tokens_out": 32,
+   "improved_cost": 0.00010905
+  },
+  "B4_hard": {
+   "baseline_calls": 50,
+   "baseline_tokens_in": 20770,
+   "baseline_tokens_out": 10000,
+   "baseline_cost": 0.0091155,
+   "improved_calls": 1,
+   "improved_tokens_in": 150,
+   "improved_tokens_out": 8,
+   "improved_cost": 2.73e-05
+  },
+  "B5_transferable": {
+   "baseline_calls": 50,
+   "baseline_tokens_in": 25053,
+   "baseline_tokens_out": 8000,
+   "baseline_cost": 0.00855795,
+   "improved_calls": 4,
+   "improved_tokens_in": 620,
+   "improved_tokens_out": 32,
+   "improved_cost": 0.00011219999999999999
+  }
+ },
+ "latency": {
+  "baseline_gate": {
+   "median_ms": 6.2,
+   "p95_ms": 7.6,
+   "samples": 25
+  },
+  "improved": {
+   "median_ms": 159.6,
+   "p95_ms": 319.7,
+   "samples": 25
+  }
+ },
+ "stress": {
+  "test1": {
+   "baseline_literal": {
+    "acc": 0.5,
+    "false_met": 7
+   },
+   "rules": {
+    "acc": 0.6428571428571429,
+    "false_met": 5
+   },
+   "classifier": {
+    "acc": 0.9285714285714286,
+    "false_met": 0
+   },
+   "n": 14
+  },
+  "test2": {
+   "baseline_literal": {
+    "acc": 0.5,
+    "false_met": 6
+   },
+   "rules": {
+    "acc": 0.6428571428571429,
+    "false_met": 5
+   },
+   "classifier": {
+    "acc": 0.9285714285714286,
+    "false_met": 0
+   },
+   "n": 14
+  }
+ }
+}
