@@ -133,3 +133,12 @@ def test_briefs_and_eval_endpoints(client):
 def test_health_reports_mode(client):
     h = client.get("/healthz").json()
     assert h["ok"] and h["llm"] is False
+
+
+def test_data_endpoint_serves_allowlisted_datasets_only():
+    from fastapi.testclient import TestClient
+    c = TestClient(create_app(build_agent()))
+    assert len(c.get("/data/profiles").json()) == 285
+    assert len(c.get("/data/briefs").json()) == 5
+    assert c.get("/data/../../etc/passwd").status_code == 404
+    assert c.get("/data/secrets").status_code == 404

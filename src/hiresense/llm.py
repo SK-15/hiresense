@@ -8,6 +8,12 @@ from __future__ import annotations
 import json, os, re, time
 from dataclasses import dataclass, field
 
+try:   # read keys from a local .env (git-ignored) if python-dotenv is installed
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 
 class BudgetExceeded(RuntimeError): ...
 class LLMError(RuntimeError): ...

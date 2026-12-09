@@ -12,6 +12,7 @@
     <nav id="tabs">
       <button data-tab="run" class="active">Run</button>
       <button data-tab="steps">Steps</button>
+      <button data-tab="data">Data</button>
       <button data-tab="graph">Graph</button>
       <button data-tab="decisions">Decisions</button>
       <button data-tab="evaluation">Evaluation</button>
@@ -46,6 +47,9 @@
 
     <!-- STEPS: each pipeline step, the decision taken, why, and what was rejected -->
     <section id="tab-steps" class="tab"><div class="panel" id="steps-body"></div></section>
+
+    <!-- DATA: browse every dataset we created -->
+    <section id="tab-data" class="tab"><div class="panel" id="data-body"></div></section>
 
     <!-- GRAPH: the compiled LangGraph, with the current session's path highlighted -->
     <section id="tab-graph" class="tab">

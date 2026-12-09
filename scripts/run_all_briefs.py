@@ -8,7 +8,7 @@ from hiresense.agent import build_agent
 from hiresense.llm import LLM
 from hiresense.tools import FlakyTools
 
-OUT = ROOT / "outputs"; OUT.mkdir(exist_ok=True)
+OUT = ROOT / os.getenv("HS_OUT", "outputs"); OUT.mkdir(exist_ok=True)
 BRIEFS = {b["id"]: b for b in json.loads((ROOT / "data/briefs.json").read_text())}
 live = os.getenv("LLM_MODE") == "live" and os.getenv("LLM_API_KEY")
 mk_llm = lambda: LLM(mode="live") if live else None
@@ -26,6 +26,8 @@ def drive(brief_id, script, agent=None, tag=None):
     for val in script:
         if not snap.get("pending"): break
         before = snap["pending"]
+        if val.get("skip") and before["type"] != "clarify":   # a live model may ask no questions: skip the scripted clarify answer
+            continue
         if before["type"] == "review": snapshots.append({"round": before["round"], "shortlist": before["shortlist"], "provisional": before["provisional"], "scenarios": before["scenarios"]})
         snap = a.resume(sid, val)
         log.append({"event": f"human:{before['type']}", "value": val, "status": snap["status"], "pending": snap["pending"]["type"] if snap["pending"] else None})

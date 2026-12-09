@@ -88,3 +88,9 @@ details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); }
 .step-n { background: var(--info-bg); color: var(--info); width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
 .step dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 8px 0; }
 .step dt { font-weight: 700; color: var(--muted, #666); } .step dd { margin: 0; }
+
+/* data tab */
+.scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; }
+tr.clickable { cursor: pointer; } tr.clickable:hover td { background: var(--info-bg); }
+.subtabs { margin: 10px 0; gap: 8px; }
+#data-q { flex: 1; min-width: 220px; }

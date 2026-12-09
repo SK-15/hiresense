@@ -61,6 +61,7 @@ function showTab(name) {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === `tab-${name}`));
   if (name === "graph") drawGraph();
+  if (name === "data") loadData();
   if (name === "decisions") loadDoc("decisions", "#decisions-body");
   if (name === "evaluation") loadEvaluation();
   if (name === "docs") loadDoc(currentDoc, "#doc-body");
@@ -294,6 +295,97 @@ async function loadSteps() {
       ${s.live && live[s.live] ? (live[s.live]() || "") : ""}</div>`).join("");
 }
 
+// ───────────────────────────── DATA tab ─────────────────────────────
+// Browse every dataset we created: profiles (with messy-case tags), briefs and their gold requirements, labels, stress cases.
+const DATA = { loaded: false, view: "profiles", profiles: [], meta: {}, briefs: [], specs: {}, labels: null, stress: [], filter: "", tag: "", brief: "", openId: null };
+
+async function loadData() {
+  if (DATA.loaded) return renderData();
+  [DATA.profiles, DATA.meta, DATA.briefs, DATA.specs, DATA.labels, DATA.stress] =
+    await Promise.all(["profiles", "meta", "briefs", "specs", "labels", "stress"].map((n) => api(`/data/${n}`)));
+  DATA.loaded = true; renderData();
+}
+
+const messyTags = (id) => (DATA.meta[id] || []).filter((t) => !t.startsWith("arch:") && !t.startsWith("company_kind:"));
+
+function dataSummary() {
+  const jobs = DATA.profiles.reduce((n, p) => n + (p.jobs || []).length, 0);
+  const tagCount = {};
+  Object.keys(DATA.meta).forEach((id) => messyTags(id).forEach((t) => { tagCount[t] = (tagCount[t] || 0) + 1; }));
+  const v = {}; DATA.labels.items.forEach((i) => i.verdicts.forEach((x) => { v[x.verdict] = (v[x.verdict] || 0) + 1; }));
+  const split = {}; DATA.labels.items.forEach((i) => { split[i.split] = (split[i.split] || 0) + 1; });
+  const st = {}; DATA.stress.forEach((c) => { st[c.split] = (st[c.split] || 0) + 1; });
+  return `<div class="stats">
+      <div class="stat"><b>${DATA.profiles.length}</b><span>profiles (${jobs} jobs). Script-generated, seed 42, as-of 2026-12</span></div>
+      <div class="stat"><b>${DATA.briefs.length}</b><span>briefs: clear, vague, complex, hard-to-fill, transferable</span></div>
+      <div class="stat"><b>${DATA.labels.items.length}</b><span>labelled profiles: ${Object.entries(split).map(([k, n]) => `${k} ${n}`).join(", ")}</span></div>
+      <div class="stat"><b>${DATA.stress.length}</b><span>hand-written stress cases: ${Object.entries(st).map(([k, n]) => `${k} ${n}`).join(", ")}</span></div></div>
+    <h3>Messy cases planted in the profiles</h3>
+    <p>${Object.entries(tagCount).sort((a, b) => b[1] - a[1]).map(([t, n]) => chip(`${t.replace(/_/g, " ")}: ${n}`, "info")).join("")}</p>
+    <h3>Label verdicts (${Object.values(v).reduce((a, b) => a + b, 0)})</h3>
+    <p>${Object.entries(v).map(([k, n]) => chip(`${k}: ${n}`, k)).join("")}</p>
+    <p class="hint">Files: <code>data/profiles.json</code>, <code>briefs.json</code>, <code>brief_specs.json</code>, <code>labels/labels.json</code>, <code>stress_cases.json</code>, <code>generation_meta.json</code> (hidden tags, never read by the agent), <code>asof.txt</code>.</p>`;
+}
+
+function profilesView() {
+  const q = DATA.filter.toLowerCase();
+  const rows = DATA.profiles.filter((p) => (!DATA.tag || (DATA.meta[p.id] || []).includes(DATA.tag)) &&
+    (!q || JSON.stringify(p).toLowerCase().includes(q)));
+  const tags = [...new Set(Object.values(DATA.meta).flat())].filter((t) => !t.startsWith("arch:") && !t.startsWith("company_kind:")).sort();
+  const open = DATA.profiles.find((p) => p.id === DATA.openId);
+  return `<div class="row"><input id="data-q" placeholder="Search name, skill, company, text..." value="${esc(DATA.filter)}">
+      <select id="data-tag"><option value="">All messy-case tags</option>${tags.map((t) => `<option ${t === DATA.tag ? "selected" : ""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+      <span class="hint">${rows.length} of ${DATA.profiles.length}</span></div>
+    ${open ? profileDetail(open) : ""}
+    <div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Title</th><th>City</th><th>Yrs</th><th>Jobs</th><th>Messy tags</th></tr>
+    ${rows.slice(0, 150).map((p) => `<tr class="clickable" data-pid="${esc(p.id)}"><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.title)}</td><td>${esc(p.city)}</td><td>${esc(p.years_experience)}</td><td>${(p.jobs || []).length}</td><td>${messyTags(p.id).map((t) => chip(t.replace(/_/g, " "), "warn")).join("")}</td></tr>`).join("")}</table></div>
+    ${rows.length > 150 ? `<p class="hint">Showing first 150. Narrow with search or a tag.</p>` : ""}`;
+}
+
+function profileDetail(p) {
+  return `<div class="card"><h3>${esc(p.id)}: ${esc(p.name)} <span class="hint">${esc(p.title)}, ${esc(p.city)}, ${esc(p.years_experience)} yrs</span></h3>
+    <p>${esc(p.summary)}</p><p>${(p.skills || []).map((s) => chip(s, "info")).join("")}</p>
+    ${messyTags(p.id).length ? `<p>Planted: ${messyTags(p.id).map((t) => chip(t.replace(/_/g, " "), "warn")).join("")}</p>` : ""}
+    <table><tr><th>Company</th><th>Title</th><th>Start</th><th>End</th><th>Description</th></tr>
+    ${(p.jobs || []).map((j) => `<tr><td>${esc(j.company)}</td><td>${esc(j.title)}</td><td>${esc(j.start)}</td><td>${esc(j.end ?? "current")}</td><td>${esc(j.description)}</td></tr>`).join("")}</table></div>`;
+}
+
+function briefsView() {
+  return DATA.briefs.map((b) => `<div class="card"><h3>${esc(b.id)} ${chip(b.kind.replace(/_/g, " "), "info")}</h3><p>${esc(b.text)}</p>
+    <p class="hint">Gold requirements (used only by the evaluation):</p>
+    <table><tr><th>Must-have</th><th>Type</th><th>Accepts</th></tr>${((DATA.specs[b.id] || {}).must || []).map((m) => `<tr><td>${esc(m.label || m.id)}</td><td>${esc(m.type)}</td><td>${esc((m.any || []).join(", ") || (m.min !== undefined ? `${m.min} to ${m.max}` : m.pattern || ""))}</td></tr>`).join("")}</table></div>`).join("");
+}
+
+function labelsView() {
+  const items = DATA.labels.items.filter((i) => !DATA.brief || i.brief === DATA.brief);
+  return `<div class="row"><select id="data-brief"><option value="">All briefs</option>${DATA.briefs.map((b) => `<option ${b.id === DATA.brief ? "selected" : ""} value="${esc(b.id)}">${esc(b.id)}</option>`).join("")}</select>
+    <span class="hint">${items.length} labelled profiles. Reviewed by an AI reviewer, not a human (${esc(DATA.labels.review.note || "")})</span></div>
+    <div class="scroll"><table><tr><th>Brief</th><th>Profile</th><th>Split</th><th>Verdicts (hover for the quote)</th></tr>
+    ${items.map((i) => `<tr><td>${esc(i.brief)}</td><td>${esc(i.profile)}</td><td>${chip(i.split, i.split === "heldout" ? "warn" : "info")}</td><td>${i.verdicts.map((v) => `<span title="${esc(v.quote || "")}">${chip(`${v.must}: ${v.verdict}`, v.verdict)}</span>`).join("")}</td></tr>`).join("")}</table></div>`;
+}
+
+function stressView() {
+  return `<p class="hint">Hand-written single-sentence cases. Truth is our judgement, not produced by the rules. dev = used to train, test1 = seen while debugging, test2 = never inspected.</p>
+    <div class="scroll"><table><tr><th>ID</th><th>Split</th><th>Skill</th><th>Evidence text</th><th>Truth</th></tr>
+    ${DATA.stress.map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(c.split)}</td><td>${esc(c.skill)}</td><td>${esc(c.text)}</td><td>${chip(c.truth, c.truth)}</td></tr>`).join("")}</table></div>`;
+}
+
+function renderData() {
+  const views = { summary: ["Summary", dataSummary], profiles: ["Profiles", profilesView], briefs: ["Briefs and requirements", briefsView], labels: ["Labels", labelsView], stress: ["Stress cases", stressView] };
+  $("#data-body").innerHTML = `<h2>All the data we created</h2>
+    <div class="row subtabs">${Object.entries(views).map(([k, [n]]) => `<button data-dview="${k}" class="${k === DATA.view ? "primary" : "ghost"}">${n}</button>`).join("")}</div>
+    <div id="data-view">${views[DATA.view][1]()}</div>`;
+}
+
+function onDataEvent(e) {
+  const t = e.target;
+  if (t.dataset.dview) { DATA.view = t.dataset.dview; return renderData(); }
+  const tr = t.closest("tr[data-pid]");
+  if (tr) { DATA.openId = DATA.openId === tr.dataset.pid ? null : tr.dataset.pid; renderData(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (t.id === "data-tag") { DATA.tag = t.value; renderData(); }
+  if (t.id === "data-brief") { DATA.brief = t.value; renderData(); }
+}
+
 // ───────────────────────────── GRAPH tab ─────────────────────────────
 // Fixed layout (x, y) per node; the EDGES come from the API so the picture follows the code.
 const LAYOUT = {
@@ -407,6 +499,13 @@ async function boot() {
   const pick = () => { $("#brief-text").value = briefs[$("#brief-select").value].text; };
   $("#brief-select").addEventListener("change", pick); pick();
   buildDocButtons(); renderStepper(); loadSteps();
+  $("#data-body").addEventListener("click", onDataEvent);
+  $("#data-body").addEventListener("change", onDataEvent);
+  $("#data-body").addEventListener("input", (e) => {   // search box: re-render the profile table but keep focus
+    if (e.target.id !== "data-q") return;
+    DATA.filter = e.target.value; renderData();
+    const q = $("#data-q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length);
+  });
   const health = await api("/healthz").catch(() => ({}));
   $("#status-badges").innerHTML = chip(health.llm ? "LLM: live" : "LLM: offline (rules + policy)", health.llm ? "ok" : "info") + chip(`tools: ${esc(health.tools || "local")}`, "info");
 }

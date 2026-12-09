@@ -237,6 +237,20 @@ def eval_results():
     return json.loads(path.read_text())
 
 
+DATA = {  # allowlist: name -> file under data/ (user input never becomes a path)
+    "profiles": "profiles.json", "briefs": "briefs.json", "specs": "brief_specs.json",
+    "labels": "labels/labels.json", "stress": "stress_cases.json", "meta": "generation_meta.json",
+}
+
+
+@router.get("/data/{name}")
+def data_file(name: str):
+    """Read-only view of the datasets we created, for the Data tab."""
+    if name not in DATA:
+        raise HTTPException(404, f"unknown dataset {name}")
+    return json.loads((ROOT / "data" / DATA[name]).read_text())
+
+
 @router.get("/nli")
 def nli_results():
     """Result of scripts/nli_eval.py: does the NLI feature help? (404 until `make nli` has been run)"""

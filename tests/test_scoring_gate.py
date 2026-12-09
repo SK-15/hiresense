@@ -103,3 +103,14 @@ def test_llm_retry_then_succeed():
 def test_extract_json_variants():
     assert extract_json('Sure! {"x": 1} hope it helps') == {"x": 1}
     with pytest.raises(Exception): extract_json("nope")
+
+
+def test_llm_parse_demotes_unbacked_must_have():
+    """Regression (found with a live model): an 'ideally' clause must not become a hard must-have."""
+    from hiresense.brief import parse_brief
+    bad = ('{"spec":{"must":[{"id":"skill_any","type":"skill_any","label":"backend","any":["backend"]},'
+           '{"id":"ns","type":"not_services_only","label":"not services only"}],"preferred":[]},"inferred":[],"unknowns":[],"questions":[]}')
+    llm = LLM(mode="mock", handler=lambda s, u: bad)
+    d = parse_brief("We need a good engineer who can build backend things. Ideally from a product company.", llm)
+    assert [m["type"] for m in d["spec"]["must"]] == ["skill_any"]
+    assert "not services only" in d["spec"]["preferred"]
