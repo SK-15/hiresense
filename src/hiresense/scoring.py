@@ -1,4 +1,4 @@
-"""SCORE: 7 anchored dimensions (0-5) -> weighted score for GATE SURVIVORS (see docs/rubric.md section 6).
+"""SCORE: 7 anchored dimensions (0-5) -> weighted score for GATE SURVIVORS (see docs/appendix.md section 6).
 
 Most dimensions are computed by code from evidence; project depth and impact can optionally be refined
 by an LLM on the top-K only. A dimension with no data (e.g. education: profiles have no such field) is

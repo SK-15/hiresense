@@ -10,8 +10,8 @@ from fastapi import APIRouter, HTTPException, Request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = {  # allowlist: name -> file (user input never becomes a path)
     "decisions": "docs/decisions.md", "engineering_note": "docs/engineering_note.md", "eval_report": "docs/eval_report.md",
-    "failures": "docs/failures.md", "rubric": "docs/rubric.md", "scoring_calibration": "docs/scoring_calibration.md",
-    "readme": "README.md", "plan": "PLAN.md",
+    "appendix": "docs/appendix.md",
+    "readme": "README.md",
 }
 router = APIRouter()
 _eval_state = {"running": False, "started": None, "finished": None, "ok": None, "log": ""}

@@ -3,7 +3,7 @@ known failures excluded with the failing requirement. Every verdict carries its 
 from __future__ import annotations
 from . import scoring
 
-DEFAULT_THRESHOLD = 0.60   # "enough strong candidates found" cutoff; calibrated in docs/scoring_calibration.md
+DEFAULT_THRESHOLD = 0.60   # "enough strong candidates found" cutoff; calibrated in docs/appendix.md
 
 
 def _entry(profile, verdicts, status, scored):

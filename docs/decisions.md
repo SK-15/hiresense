@@ -74,7 +74,7 @@ How the design evolved, then one entry per decision: what we chose, what we reje
 
 ### D13. Threshold 60%, not 80%
 - **Chosen:** "enough strong candidates" means 60% or higher; it only decides when to stop searching, not who qualifies.
-- **Why:** truly qualified candidates scored 67-85. At 80%, two briefs would report no strong candidates and burn all three loops. See `scoring_calibration`.
+- **Why:** truly qualified candidates scored 67-85. At 80%, two briefs would report no strong candidates and burn all three loops. See `docs/appendix.md`.
 
 ### D14. Evaluate honestly, including against ourselves
 - **Chosen:** hand-written stress cases whose truth is not produced by the rules, a held-out third of labels, a costed baseline, and a failure log with measured fixes.
@@ -82,7 +82,7 @@ How the design evolved, then one entry per decision: what we chose, what we reje
 - **Disclosed:** the 150 labels were reviewed by an AI reviewer working from the same rubric, not a human; a second human reviewer is still the right next step.
 
 ### D15. Failures are measured, fixed and kept as tests
-Four real bugs were found and fixed with regression tests: the year filter dropping valid candidates (F1), negated or learning-only evidence judged "met" (F2), a duplicate-request cache swallowing a legitimate approval (F3), and a broken model burning 21 calls (F4, now 6 via a circuit breaker). See `failures`.
+Four real bugs were found and fixed with regression tests: the year filter dropping valid candidates (F1), negated or learning-only evidence judged "met" (F2), a duplicate-request cache swallowing a legitimate approval (F3), and a broken model burning 21 calls (F4, now 6 via a circuit breaker). See `docs/appendix.md`.
 
 ## Where to find things
 

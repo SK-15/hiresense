@@ -2,7 +2,7 @@
 
 AI coding assistance: this repository was built with **Claude Code** (Anthropic) pair-programming. The author reviewed the design decisions and must be able to explain and change any part live. Nothing here was auto-generated without being read.
 
-Status of honesty up front: no live LLM was run in this environment (no API key), the 150 evaluation labels were drafted by rules and then **reviewed by an AI reviewer (Claude, at the author's request), not an independent human** (7 verdicts overridden; see `docs/rubric.md` section 4), and the planned pretrained NLI feature was **not implemented**. Section 7 says what each of these means for the numbers.
+Status of honesty up front: no live LLM was run in this environment (no API key), the 150 evaluation labels were drafted by rules and then **reviewed by an AI reviewer (Claude, at the author's request), not an independent human** (7 verdicts overridden; see `docs/appendix.md` part 2), and the planned pretrained NLI feature was **not implemented**. Section 7 says what each of these means for the numbers.
 
 ---
 
@@ -82,11 +82,11 @@ Scenario comparison. When fewer than 3 candidates qualify, each skill requiremen
 - **Traces** log node, action, inputs, outputs, decision, tokens, cost and timing. They do not contain model reasoning text.
 
 ## 7. Evaluation (full tables in `docs/eval_report.md`)
-- **Labels:** 30 profiles per brief (150), sampled by stratum, with a written rubric (`docs/rubric.md`) and a split fixed by hash (10 per brief held out). **150 of 150 reviewed, by an AI reviewer working from the same rubric and rules** (0 skill verdicts changed, 7 years verdicts changed: a rounding tolerance and an agreeing-sources rule). The reviewer is not independent of the rule author, so rule-like systems still score ~1.0 on these labels by construction; a human second reviewer is the right next step.
+- **Labels:** 30 profiles per brief (150), sampled by stratum, with a written rubric (`docs/appendix.md`) and a split fixed by hash (10 per brief held out). **150 of 150 reviewed, by an AI reviewer working from the same rubric and rules** (0 skill verdicts changed, 7 years verdicts changed: a rounding tolerance and an agreeing-sources rule). The reviewer is not independent of the rule author, so rule-like systems still score ~1.0 on these labels by construction; a human second reviewer is the right next step.
 - **What is therefore trustworthy:** (a) the independent stress sets (28 hand-written cases): baseline accuracy 0.50, rules 0.64, classifier 0.93 with 0 false "met" (n small; `test1` was seen while debugging, `test2` was not); (b) the literal baseline's 30 false "met" on held-out items; (c) projected cost and measured compute latency; (d) verbatim-quote grounding of every skill "met" (54 of 54).
 - **Retrieval:** recall@50 0.774 (literal) vs 0.824 (improved) against rule-derived relevance over the whole corpus.
 - **Latency:** improved pipeline median 161 ms, P95 319 ms (25 samples, warm, offline, 16 cores, LLM network time excluded); baseline gate 6 ms. The improved pipeline is slower; the point is cost and correctness.
-- **Meaningful errors found and fixed** (`docs/failures.md`): F1 year filter dropped valid candidates (recall 0.82 -> 1.00); F2 negated or learning-only evidence judged "met" (accuracy 0.64 -> 0.93, false-met 5 -> 0); F3 duplicate-request cache swallowed a legitimate approval; F4 a broken model burned 21 calls (-> 6).
+- **Meaningful errors found and fixed** (`docs/appendix.md`): F1 year filter dropped valid candidates (recall 0.82 -> 1.00); F2 negated or learning-only evidence judged "met" (accuracy 0.64 -> 0.93, false-met 5 -> 0); F3 duplicate-request cache swallowed a legitimate approval; F4 a broken model burned 21 calls (-> 6).
 - **Tuning discipline:** model and tau selected on the train split only; the 0.60 enough-found threshold and scoring weights were set from planted-candidate score distributions, not from held-out labels.
 
 ## 8. Limitations
@@ -124,4 +124,4 @@ Scenario comparison. When fewer than 3 candidates qualify, each skill requiremen
 - "Or similar" in a brief is read as adjacent systems from the ontology and shown as an assumption in the plan for approval.
 - A vague brief gets clarifying questions; skipping them proceeds with stated assumptions and no invented requirements.
 - A candidate is "qualified" only if every must-have is met with evidence; unknowns are listed as provisional, known failures excluded.
-- The enough-found threshold is 60% (the proposed 80% would report zero strong candidates on two briefs; `docs/scoring_calibration.md`).
+- The enough-found threshold is 60% (the proposed 80% would report zero strong candidates on two briefs; `docs/appendix.md`).

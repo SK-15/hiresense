@@ -1,4 +1,4 @@
-"""Transparent rule-based must-have assessor. Implements docs/rubric.md.
+"""Transparent rule-based must-have assessor. Implements docs/appendix.md.
 
 Used for (1) draft labels that a human reviews, (2) the keyword/rules BASELINE
 the trained classifier is compared against.

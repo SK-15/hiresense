@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Labelling workflow (see docs/rubric.md).
+"""Labelling workflow (see docs/appendix.md).
 
   draft     sample 30 profiles per brief, pre-fill DRAFT verdicts from rules   -> data/labels/labels.json
   review    interactive: accept / override each draft (only reviewed counts)
