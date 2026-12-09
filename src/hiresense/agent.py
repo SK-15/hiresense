@@ -7,6 +7,12 @@ Human gates (LangGraph interrupts, state checkpointed in SQLite so sessions surv
 Nodes that interrupt do nothing else first, so re-execution on resume has no duplicate side effects.
 """
 from __future__ import annotations
+import os, pathlib
+from .retrieval import Retriever
+from .store import Store
+from .tools import Tools
+from . import classifier as C
+
 import copy, hashlib, json, sqlite3, threading, time, uuid
 from typing import TypedDict, Any
 
@@ -15,10 +21,10 @@ from langgraph.errors import GraphInterrupt
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
 
-from . import scoring, scenarios, strategy as strat, feedback as fbk
+from . import scoring, strategy as strat
 from .brief import parse_brief
-from .assess import Assessor
-from .shortlist import build_shortlist, DEFAULT_THRESHOLD
+from .classifier import Assessor
+from .scoring import build_shortlist, DEFAULT_THRESHOLD
 from .llm import BudgetExceeded
 from .tools import ToolError
 
@@ -197,7 +203,7 @@ class Agent:
         """Strict-vs-relaxed comparison (logic in scenarios.py); tool failures simply mean no scenario is offered."""
         search = lambda **kw: self._call(s["sid"], "search_profiles", exclude=s.get("known_failures", []), **kw)
         try:
-            return scenarios.compare(s["spec"], s["obs"]["coverage"], s["candidates"], strict_out, search,
+            return strat.compare(s["spec"], s["obs"]["coverage"], s["candidates"], strict_out, search,
                                      lambda spec, pids: self._build_sl(s, spec=spec, pids=pids))
         except ToolError:
             return None
@@ -236,7 +242,7 @@ class Agent:
     def n_feedback(self, s):
         fb = s["review"].get("feedback", {}) or {}
         rr = s.get("review_round", 0) + 1
-        w, kf, pin, notes = fbk.apply_feedback(s["weights"], s.get("known_failures", []), s.get("pinned", []), fb)
+        w, kf, pin, notes = strat.apply_feedback(s["weights"], s.get("known_failures", []), s.get("pinned", []), fb)
         out = {"weights": w, "known_failures": sorted(kf), "pinned": pin, "review_round": rr, "notes": s.get("notes", []) + notes, "pending_change": None,
                "loop": 0, "tried": [], "params": strat.initial_params(s["spec"], self.cfg["k"]), "status": "refining", "route": "search"}
         if fb.get("change_must_have"):
@@ -361,3 +367,39 @@ class Agent:
         return r
 
     def traces(self, sid): return self.store.traces(sid)
+
+
+# ======================================================================
+# Wiring: build_agent() assembles everything
+# ======================================================================
+# Wire everything together (used by scripts, API and MCP server).
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def load_data(data_dir=None):
+    d = pathlib.Path(data_dir or os.getenv("HS_DATA", ROOT / "data"))
+    profiles = json.loads((d / "profiles.json").read_text())
+    asof = (d / "asof.txt").read_text().strip() if (d / "asof.txt").exists() else "2026-12"
+    return profiles, asof
+
+
+_RCACHE = {}
+
+
+def build_agent(db_path=":memory:", llm=None, cfg=None, tools_wrapper=None, data_dir=None, use_classifier=True, tools_mode="local"):
+    profiles, asof = load_data(data_dir)
+    key = (str(data_dir), len(profiles), asof)
+    R = _RCACHE.get(key) or _RCACHE.setdefault(key, Retriever(profiles, asof))  # index is read-only: safe to share
+    clf = C.MustHaveClassifier.load() if use_classifier and C.MODEL_PATH.exists() else None
+    store = Store(db_path)
+    if tools_mode == "mcp":
+        from .mcp_client import McpTools
+        assert db_path != ":memory:", "MCP mode needs a file DB shared with the server process"
+        tools = McpTools(db_path, str(data_dir) if data_dir else None)
+    else:
+        tools = Tools(R, store)
+    if tools_wrapper: tools = tools_wrapper(tools)
+    agent = Agent(R, store, tools, Assessor(R, asof, clf, clf is not None), asof, llm=llm, cfg=cfg,
+                  checkpoint_path=None if db_path != ":memory:" else ":memory:")
+    return agent

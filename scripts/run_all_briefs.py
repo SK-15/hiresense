@@ -4,7 +4,7 @@ Uses an LLM only if LLM_MODE=live with a key is configured; otherwise the determ
 import json, os, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from hiresense.factory import build_agent
+from hiresense.agent import build_agent
 from hiresense.llm import LLM
 from hiresense.tools import FlakyTools
 

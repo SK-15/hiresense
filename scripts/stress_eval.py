@@ -6,7 +6,7 @@ from sklearn.metrics import accuracy_score, f1_score
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from hiresense import classifier as C, rules
-from hiresense.stress import load_cases, to_profile
+from hiresense.classifier import load_cases, to_profile
 from hiresense.retrieval import Retriever
 
 ASOF = (ROOT / "data/asof.txt").read_text().strip()

@@ -5,6 +5,10 @@ allowed actions with a one-line reason; its output is validated and anything inv
 policy. Mandatory requirements are never changed here (that needs human approval).
 """
 from __future__ import annotations
+import copy
+from typing import Callable
+from . import ontology as ont
+
 
 ACTIONS = {
     "reorder_rarest_first": "search each requirement separately, rarest first, then union (a combined query can bury candidates who have the rare skill but miss another)",
@@ -91,3 +95,90 @@ def choose_action(obs, tried, llm=None):
             pass
     a, why = default_policy(obs, allowed)
     return a, why, "code"
+
+
+# ======================================================================
+# Recruiter feedback (re-ranks this session only)
+# ======================================================================
+# FEEDBACK: simulated recruiter feedback changes THIS session's ranking. It is not model learning:
+
+REASON_TO_DIM = {"wrong_domain": "domain", "needs_more_depth": "project_depth", "weak_impact": "impact"}
+BOUNDS = (0.0, 40.0)
+
+
+def reweight(weights, dim, delta):
+    w = dict(weights)
+    if dim not in w: raise ValueError(f"unknown dimension {dim}")
+    w[dim] = min(BOUNDS[1], max(BOUNDS[0], w[dim] + delta))
+    others = [k for k in w if k != dim]
+    rest = sum(w[k] for k in others)
+    target = 100 - w[dim]
+    for k in others: w[k] = w[k] * target / rest if rest else target / len(others)
+    return {k: round(v, 2) for k, v in w.items()}
+
+
+def apply_feedback(weights, known_failures, pinned, fb):
+    notes, w, kf, pin = [], dict(weights), set(known_failures), list(pinned)
+    for r in fb.get("reject", []) or []:
+        kf.add(r["id"]); notes.append(f"excluded {r['id']} ({r.get('reason', 'rejected')})")
+        d = REASON_TO_DIM.get(r.get("reason", ""))
+        if d: w = reweight(w, d, +5); notes.append(f"weight {d} +5 (renormalised)")
+    for pid in fb.get("like", []) or []:
+        if pid not in pin: pin.append(pid); notes.append(f"pinned {pid}")
+    pr = fb.get("prefer")
+    if pr:
+        w = reweight(w, pr["dimension"], float(pr.get("delta", 5))); notes.append(f"weight {pr['dimension']} {pr.get('delta', 5):+g}")
+    return w, kf, pin, notes
+
+
+# ======================================================================
+# Scenario comparison: strict search vs best relaxation
+# ======================================================================
+# Scenario comparison for hard-to-fill briefs: strict search vs the best single relaxation.
+
+def _relaxed_copy(spec: dict, requirement_id: str, extra_skills: list[str]) -> dict:
+    relaxed = copy.deepcopy(spec)
+    for must in relaxed["must"]:
+        if must["id"] == requirement_id:
+            must["any"] = list(dict.fromkeys(must["any"] + extra_skills))
+    return relaxed
+
+
+def compare(spec: dict, coverage: dict, candidates: list[str], strict: dict,
+            search: Callable[..., list], build: Callable[[dict, list], dict]) -> dict | None:
+    """search(skills=..) -> hits;  build(spec, candidate_ids) -> shortlist output.
+    Returns the scenario summary plus the relaxed spec (kept so a later approval can adopt it), or None."""
+    strict_ids = {e["id"] for e in strict["qualified"]}
+    best = None
+    for must in skill_list(spec):
+        adjacent = list(dict.fromkeys(a for s in must["any"] for a in ont.adjacent(s) if a not in must["any"]))[:4]
+        if not adjacent:
+            continue
+        relaxed = _relaxed_copy(spec, must["id"], adjacent)
+        pool = list(dict.fromkeys(candidates + [h["id"] for h in search(skills=adjacent, k=40)]))
+        result = build(relaxed, pool)
+        gained = [e for e in result["qualified"] if e["id"] not in strict_ids]
+        rarity = -min(coverage.get(a, {}).get("in_jobs", 0) for a in must["any"])   # tie-break: rarest skill first
+        if best is None or (len(gained), rarity) > best["score"]:
+            best = {"score": (len(gained), rarity), "must": must, "adjacent": adjacent, "relaxed": relaxed, "result": result, "gained": gained}
+    if best is None:
+        return None
+
+    must, result = best["must"], best["result"]
+    trade_offs = []
+    for entry in best["gained"][:5]:
+        verdict = next((v for v in entry["verdicts"] if v["must"] == must["id"]), {})
+        trade_offs.append({"id": entry["id"], "weighted": entry["weighted"], "evidence": verdict.get("quote"),
+                           "trade_off": f"meets '{must['label']}' only through an adjacent skill, not the requested one"})
+    return {
+        "A_strict": {"requirements_changed": None, "qualified": len(strict["qualified"]), "top": [e["id"] for e in strict["shortlist"]]},
+        "B_relaxed": {"requirements_changed": {"must": must["id"], "any": best["relaxed"]["must"][_index(best["relaxed"], must["id"])]["any"],
+                                               "added_adjacent": best["adjacent"]},
+                      "qualified": len(result["qualified"]), "new_candidates": trade_offs, "top": [e["id"] for e in result["shortlist"]],
+                      "needs_approval": "adopting B changes a mandatory requirement"},
+        "relaxed_spec": best["relaxed"],
+    }
+
+
+def _index(spec: dict, requirement_id: str) -> int:
+    return [m["id"] for m in spec["must"]].index(requirement_id)

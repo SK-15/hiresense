@@ -36,20 +36,22 @@ Other commands: `make demo` (runs all 5 briefs, writes `outputs/`), `make eval` 
 
 `src/hiresense/ui/` (3 plain files: `index.html`, `style.css`, `app.js`, no build step). The same FastAPI server (`api.py`) serves it at `/ui/`, and `make ui` opens it at `http://localhost:8000`. Tabs: **Run** (do a search), **Graph** (the flow above, live), **Decisions**, **Evaluation**, **Docs**.
 
-## Code map (read in this order)
+## Code map (16 files in `src/hiresense/`, read in this order)
 
-| Folder / file | What it is |
+| File | What it is |
 |---|---|
-| `src/hiresense/agent.py` | the flow above (LangGraph); start here |
-| `brief.py` `retrieval.py` `rules.py` `scoring.py` `strategy.py` | one step each |
-| `classifier.py` `features.py` | small trained model that helps judge must-haves |
-| `api.py` `api_extras.py` `ui/` | web API and UI |
+| `agent.py` | the flow above (LangGraph); start here. Also `build_agent()` that wires everything |
+| `brief.py` | brief text -> must-haves and preferences |
+| `retrieval.py` | search over profiles |
+| `rules.py` | exact checks for each must-have (years, location, quotes) |
+| `classifier.py` `features.py` | small trained model for skill must-haves; also `Assessor` (combines rules + model) |
+| `scoring.py` | 7-dimension score, and `build_shortlist` (gate, score, rank) |
+| `strategy.py` | search tactics, recruiter feedback, strict-vs-relaxed scenarios |
+| `ontology.py` | skill vocabulary, and prompt-injection cleaning |
+| `api.py` + `ui/` | web API, UI endpoints, and the UI itself |
 | `tools.py` `mcp_server.py` `mcp_client.py` | the same tools over MCP |
-| `store.py` `llm.py` `sanitize.py` | SQLite storage, optional LLM, prompt-injection cleaning |
-| `scripts/` | data generation, labelling, evaluation, demo runs |
-| `tests/` | 81 tests |
-| `data/` | profiles, briefs, labels |
-| `outputs/` | results and traces for the 5 briefs (`SUMMARY.md` first) |
+| `store.py` `llm.py` | SQLite storage, optional LLM |
+| `scripts/` `tests/` `data/` `outputs/` | data generation and evaluation, 81 tests, inputs, results (`outputs/SUMMARY.md` first) |
 
 ## Docs (only 4)
 

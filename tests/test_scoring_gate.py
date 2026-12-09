@@ -5,8 +5,8 @@ import pytest
 from hiresense import scoring, classifier as C, rules
 from hiresense.llm import LLM, BudgetExceeded, LLMError, extract_json
 from hiresense.retrieval import Retriever
-from hiresense.assess import Assessor
-from hiresense.shortlist import build_shortlist
+from hiresense.classifier import Assessor
+from hiresense.scoring import build_shortlist
 
 ASOF = "2026-12"
 P = json.loads((ROOT / "data/profiles.json").read_text())

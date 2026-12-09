@@ -2,7 +2,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from hiresense import rules
-from hiresense.sanitize import clean_text, is_injection
+from hiresense.ontology import clean_text, is_injection
 
 P = {p["id"]: p for p in json.loads((ROOT / "data/profiles.json").read_text())}
 S = json.loads((ROOT / "data/brief_specs.json").read_text())

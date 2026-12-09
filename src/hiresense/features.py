@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 import numpy as np
 from . import ontology as ont, rules
-from .sanitize import split_sentences, is_injection
+from .ontology import split_sentences, is_injection
 
 FEATURES = [
     "n_strong_sents", "n_weak_sents", "n_jobs_strong", "n_jobs_any",

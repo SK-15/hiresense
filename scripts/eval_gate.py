@@ -6,8 +6,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from hiresense import rules, classifier as C
 from hiresense.retrieval import Retriever
-from hiresense.assess import Assessor
-from hiresense.shortlist import build_shortlist
+from hiresense.classifier import Assessor
+from hiresense.scoring import build_shortlist
 
 P = json.loads((ROOT / "data/profiles.json").read_text()); S = json.loads((ROOT / "data/brief_specs.json").read_text())
 B = {b["id"]: b for b in json.loads((ROOT / "data/briefs.json").read_text())}

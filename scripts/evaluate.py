@@ -20,11 +20,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from hiresense import rules, classifier as C, strategy as strat
 from hiresense.retrieval import Retriever
-from hiresense.assess import Assessor
-from hiresense.shortlist import build_shortlist
+from hiresense.classifier import Assessor
+from hiresense.scoring import build_shortlist
 from hiresense.brief import rule_parse
 from hiresense.llm import LLM
-from hiresense.stress import load_cases, to_profile
+from hiresense.classifier import load_cases, to_profile
 
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", type=int, default=5); args = ap.parse_args()
 P = {p["id"]: p for p in json.loads((ROOT / "data/profiles.json").read_text())}

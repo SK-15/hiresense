@@ -6,7 +6,7 @@ the trained classifier is compared against.
 from __future__ import annotations
 import re
 from . import ontology as ont
-from .sanitize import clean_text, split_sentences
+from .ontology import clean_text, split_sentences
 
 SERVICES = {"tcs", "infosys", "wipro", "cognizant", "capgemini", "hcl", "tech mahindra",
             "accenture", "ltimindtree", "mphasis"}

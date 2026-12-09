@@ -6,7 +6,7 @@ Env: HS_DB (shared SQLite file), HS_DATA (data dir). Logs go to stderr only (std
 from __future__ import annotations
 import os, sys
 from mcp.server.fastmcp import FastMCP
-from .factory import load_data
+from .agent import load_data
 from .retrieval import Retriever
 from .store import Store
 from .tools import Tools, ToolError

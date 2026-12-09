@@ -4,7 +4,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import pytest
 from fastapi.testclient import TestClient
 from hiresense.api import create_app
-from hiresense.factory import build_agent
+from hiresense.agent import build_agent
 
 B = {b["id"]: b["text"] for b in json.loads((ROOT / "data/briefs.json").read_text())}
 

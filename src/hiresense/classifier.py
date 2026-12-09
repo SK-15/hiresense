@@ -86,7 +86,6 @@ class MustHaveClassifier:
 
 def pairs_from_cases(cases, retriever, asof):
     """Feature pairs for independent stress cases (profiles must be in the retriever corpus)."""
-    from .stress import to_profile
     idx = {pid: i for i, pid in enumerate(retriever.ids)}
     X, y = [], []
     for c in cases:
@@ -94,3 +93,52 @@ def pairs_from_cases(cases, retriever, asof):
         X.append(F.vector(F.extract(to_profile(c), [c["skill"]], asof, sig, idx[c["id"]])))
         y.append(CLASSES.index(c["truth"]))
     return np.array(X), np.array(y)
+
+
+# ======================================================================
+# Assessor: per-requirement verdicts and overall status
+# ======================================================================
+# GATE: per-requirement verdicts for a candidate and overall status.
+
+class Assessor:
+    def __init__(self, retriever, asof: str, classifier=None, use_classifier: bool = True):
+        self.R, self.asof, self.clf = retriever, asof, classifier
+        self.use_clf = use_classifier and classifier is not None
+        self.asof_m = rules.parse_asof(asof)
+
+    def assess(self, profile: dict, spec: dict) -> list[dict]:
+        out = []
+        for m in spec["must"]:
+            if m["type"] == "skill_any" and self.use_clf:
+                out.append(self.clf.assess(profile, m, self.asof, self.R))
+            else:
+                v, q, s = rules.assess_must(profile, m, self.asof_m)
+                out.append({"must": m["id"], "verdict": v, "quote": q, "source": s})
+        return out
+
+    @staticmethod
+    def status(verdicts: list[dict]) -> str:
+        vs = [v["verdict"] for v in verdicts]
+        if all(v == "met" for v in vs): return "qualified"
+        return "provisional" if "not_met" not in vs else "excluded"
+
+
+# ======================================================================
+# Hand-written stress cases
+# ======================================================================
+# Independent, hand-written stress cases (data/stress_cases.json). Truth is the author's judgement,
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def load_cases(split=None):
+    cs = json.loads((ROOT / "data/stress_cases.json").read_text())
+    return [c for c in cs if split is None or c["split"] == split]
+
+
+def to_profile(c):
+    ended = c["ended"]
+    start = "2014-01" if ended else "2020-01"
+    return {"id": c["id"], "city": "Bengaluru", "years_experience": 6, "title": "Software Engineer", "summary": "Software engineer.",
+            "skills": [], "jobs": [{"company": "Acme Labs", "title": "Software Engineer", "start": start, "end": ended or None,
+                                    "description": c["text"]}]}

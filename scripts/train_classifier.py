@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from hiresense import classifier as C, rules
 from hiresense.retrieval import Retriever
-from hiresense.stress import load_cases, to_profile
+from hiresense.classifier import load_cases, to_profile
 
 P = {p["id"]: p for p in json.loads((ROOT / "data/profiles.json").read_text())}
 S = json.loads((ROOT / "data/brief_specs.json").read_text())

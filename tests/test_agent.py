@@ -2,7 +2,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import pytest
-from hiresense.factory import build_agent
+from hiresense.agent import build_agent
 from hiresense.llm import LLM
 from hiresense.tools import FlakyTools, Tools, ToolError
 from hiresense.store import Store

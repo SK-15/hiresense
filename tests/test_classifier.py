@@ -4,7 +4,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np, pytest
 from hiresense import classifier as C, features as F
 from hiresense.retrieval import Retriever
-from hiresense.stress import load_cases, to_profile
+from hiresense.classifier import load_cases, to_profile
 
 ASOF = (ROOT / "data/asof.txt").read_text().strip()
 

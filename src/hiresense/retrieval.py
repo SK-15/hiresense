@@ -19,7 +19,7 @@ from sklearn.decomposition import TruncatedSVD
 from sklearn.preprocessing import normalize
 
 from . import ontology as ont, rules
-from .sanitize import clean_text, split_sentences
+from .ontology import clean_text, split_sentences
 
 TOKEN_RX = re.compile(r"[a-z0-9+#.]+")
 K1, B = 1.4, 0.75

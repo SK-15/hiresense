@@ -14,6 +14,9 @@ Web UI: /ui/  (served from src/hiresense/ui). Read-only helpers for it: /briefs 
 Every action takes an optional request_id: a repeated request_id returns the first response without re-running anything.
 """
 from __future__ import annotations
+import json, subprocess, sys, threading, time
+from fastapi import APIRouter
+
 import os
 from contextlib import asynccontextmanager
 from typing import Literal
@@ -101,7 +104,7 @@ def create_app(agent=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         if agent is None:
-            from .factory import build_agent
+            from .agent import build_agent
             from .llm import LLM
             live = os.getenv("LLM_MODE") == "live" and os.getenv("LLM_API_KEY")
             app.state.agent = build_agent(db_path=os.getenv("HS_DB", "hiresense.db"), llm=LLM(mode="live") if live else None,
@@ -111,8 +114,7 @@ def create_app(agent=None) -> FastAPI:
         yield
 
     app = FastAPI(title="HireSense agentic shortlist service", lifespan=lifespan)
-    from .api_extras import router as extras
-    app.include_router(extras)
+    app.include_router(router)
     app.mount("/ui", StaticFiles(directory=pathlib.Path(__file__).parent / "ui", html=True), name="ui")
     A = lambda r: r.app.state.agent
 
@@ -185,6 +187,79 @@ def create_app(agent=None) -> FastAPI:
                 "traces": tr}
 
     return app
+
+
+
+
+# ======================================================================
+# Read-only endpoints that feed the web UI
+# ======================================================================
+# Read-only endpoints that feed the web UI: sample briefs, the agent graph, documentation, evaluation results.
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DOCS = {  # allowlist: name -> file (user input never becomes a path)
+    "decisions": "docs/decisions.md", "engineering_note": "docs/engineering_note.md", "eval_report": "docs/eval_report.md",
+    "appendix": "docs/appendix.md",
+    "readme": "README.md",
+}
+router = APIRouter()
+_eval_state = {"running": False, "started": None, "finished": None, "ok": None, "log": ""}
+
+
+@router.get("/briefs")
+def briefs():
+    """The five sample briefs, with their kind (clear, vague, complex, hard_to_fill, transferable)."""
+    return json.loads((ROOT / "data/briefs.json").read_text())
+
+
+@router.get("/graph")
+def graph(request: Request):
+    """Nodes and edges of the compiled LangGraph, straight from the graph object so the picture cannot drift from the code."""
+    g = request.app.state.agent.graph.get_graph()
+    human_gates = {"clarify", "plan_approval", "review", "requirement_change"}
+    return {"nodes": [{"id": n, "gate": n in human_gates} for n in g.nodes],
+            "edges": [{"from": e.source, "to": e.target, "conditional": bool(e.conditional)} for e in g.edges]}
+
+
+@router.get("/content/{name}")
+def content(name: str):
+    if name not in DOCS:
+        raise HTTPException(404, f"unknown document {name}")
+    path = ROOT / DOCS[name]
+    return {"name": name, "markdown": path.read_text() if path.exists() else "(not found)"}
+
+
+@router.get("/eval")
+def eval_results():
+    path = ROOT / "outputs/eval.json"
+    if not path.exists():
+        raise HTTPException(404, "no evaluation results yet; run the evaluation first")
+    return json.loads(path.read_text())
+
+
+def _run_eval():
+    _eval_state.update(running=True, started=time.time(), finished=None, ok=None, log="")
+    try:
+        proc = subprocess.run([sys.executable, str(ROOT / "scripts/evaluate.py"), "--runs", "3"], cwd=ROOT, capture_output=True, text=True, timeout=900,
+                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
+        _eval_state.update(ok=proc.returncode == 0, log=(proc.stdout + proc.stderr)[-1500:])
+    except Exception as e:  # timeout etc.
+        _eval_state.update(ok=False, log=str(e))
+    finally:
+        _eval_state.update(running=False, finished=time.time())
+
+
+@router.post("/eval/run", status_code=202)
+def eval_run():
+    if _eval_state["running"]:
+        raise HTTPException(409, "evaluation already running")
+    threading.Thread(target=_run_eval, daemon=True).start()
+    return {"started": True}
+
+
+@router.get("/eval/status")
+def eval_status():
+    return _eval_state
 
 
 app = create_app()
