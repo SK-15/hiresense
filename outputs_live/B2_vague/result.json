@@ -1,0 +1,795 @@
+{
+ "shortlist": [
+  {
+   "id": "P0162",
+   "name": "Aarav Khan",
+   "status": "qualified",
+   "weighted": 91.1,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 3.75,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "10.3 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "75% of jobs at product companies",
+    "project_depth": "1 scale sentences of 4 relevant | llm refined",
+    "impact": "4 quantified outcomes, 4 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Led migration of legacy modules to Python, reducing incident count by 20%.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "10.3 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0223",
+   "name": "Arjun Gupta",
+   "status": "qualified",
+   "weighted": 85.3,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 1.0,
+    "domain": 5.0,
+    "project_depth": 4.0,
+    "impact": 4.0
+   },
+   "dim_notes": {
+    "experience": "9.6 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 3->2",
+    "domain": "100% of jobs at product companies",
+    "project_depth": "3 scale sentences of 4 relevant | llm refined",
+    "impact": "8 quantified outcomes, 8 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Optimised java 8script workloads, cutting infrastructure cost by 30% while handling 50K daily transactions.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "11.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0230",
+   "name": "Zara Desai",
+   "status": "qualified",
+   "weighted": 84.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 4.0,
+    "domain": 0.0,
+    "project_depth": 4.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "8.1 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "2 scale sentences of 3 relevant | llm refined",
+    "impact": "1 quantified outcomes, 1 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built and maintained services using Python handling 20M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "8.1 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0004",
+   "name": "Divya Das",
+   "status": "qualified",
+   "weighted": 83.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 0.0,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "11.7 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "2 scale sentences of 4 relevant | llm refined",
+    "impact": "3 quantified outcomes, 3 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Implemented Python integration across 5 services; owned on-call for the platform.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "11.7 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0255",
+   "name": "Sanjay Naidu",
+   "status": "qualified",
+   "weighted": 83.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 3.0,
+    "impact": 4.0
+   },
+   "dim_notes": {
+    "experience": "7.2 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "1 scale sentences of 1 relevant | llm refined",
+    "impact": "0 quantified outcomes, 0 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "12.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  }
+ ],
+ "provisional": [
+  {
+   "id": "P0059",
+   "name": "Kavya Naidu",
+   "status": "provisional",
+   "weighted": 83.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 0.0,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "8.2 relevant yrs vs target 3",
+    "skills": "per-requirement depth [5]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "2 scale sentences of 4 relevant",
+    "impact": "9 quantified outcomes, 9 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Led migration of legacy modules to Java, reducing incident count by 15%.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "8.2 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "unknown",
+     "quote": null,
+     "source": null
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: city. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: city",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0068",
+   "name": "Suresh Desai",
+   "status": "provisional",
+   "weighted": 64.7,
+   "dims": {
+    "experience": 4.0,
+    "skills": 3.0,
+    "education": null,
+    "progression": null,
+    "domain": 0.0,
+    "project_depth": 4.0,
+    "impact": 4.0
+   },
+   "dim_notes": {
+    "experience": "3.3 relevant yrs vs target 3",
+    "skills": "per-requirement depth [3]",
+    "education": "no education data in profile",
+    "progression": "fewer than 2 dated jobs",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "1 scale sentences of 2 relevant",
+    "impact": "2 quantified outcomes, 2 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Implemented Java integration across 8 services; owned on-call for the platform.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 1.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "unknown",
+     "quote": "claimed=5.4 computed=3.3",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 2 unverified: java, years. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java, years",
+    "no data for: education, progression"
+   ]
+  },
+  {
+   "id": "P0109",
+   "name": "Divya Nair",
+   "status": "provisional",
+   "weighted": 58.2,
+   "dims": {
+    "experience": 0.11,
+    "skills": 3.0,
+    "education": null,
+    "progression": null,
+    "domain": 5.0,
+    "project_depth": 3.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "0.7 relevant yrs vs target 3",
+    "skills": "per-requirement depth [3]",
+    "education": "no education data in profile",
+    "progression": "fewer than 2 dated jobs",
+    "domain": "100% of jobs at product companies",
+    "project_depth": "0 scale sentences of 2 relevant",
+    "impact": "4 quantified outcomes, 4 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Implemented Java integration across 3 services; owned on-call for the platform.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.999,
+      "not_met": 0.0,
+      "unknown": 0.001
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "unknown",
+     "quote": "claimed=4.7 computed=0.7",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: years. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: years",
+    "no data for: education, progression"
+   ]
+  },
+  {
+   "id": "P0189",
+   "name": "Anita Desai",
+   "status": "provisional",
+   "weighted": 54.6,
+   "dims": {
+    "experience": 2.89,
+    "skills": 2.0,
+    "education": null,
+    "progression": 3.0,
+    "domain": 1.67,
+    "project_depth": 2.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "2.3 relevant yrs vs target 3",
+    "skills": "per-requirement depth [2]",
+    "education": "no education data in profile",
+    "progression": "level 3->3",
+    "domain": "33% of jobs at product companies",
+    "project_depth": "0 scale sentences of 1 relevant",
+    "impact": "4 quantified outcomes, 4 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Implemented Java integration across 8 services; owned on-call for the platform.",
+     "source": "jobs[2].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "claimed=14.7 computed=7.7",
+     "source": "years_experience"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0135",
+   "name": "Sneha Sharma",
+   "status": "provisional",
+   "weighted": 53.0,
+   "dims": {
+    "experience": 4.0,
+    "skills": 3.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 1.67,
+    "project_depth": 4.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "5.2 relevant yrs vs target 3",
+    "skills": "per-requirement depth [3]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "33% of jobs at product companies",
+    "project_depth": "1 scale sentences of 3 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Designed java 8-based pipeline processing 1M events/day with p99 latency under 200ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "5.2 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0260",
+   "name": "Varun Rao",
+   "status": "provisional",
+   "weighted": 52.6,
+   "dims": {
+    "experience": 4.0,
+    "skills": 3.0,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 2.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "3.8 relevant yrs vs target 3",
+    "skills": "per-requirement depth [3]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "1 scale sentences of 1 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "6.5 years",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0194",
+   "name": "Zara Chatterjee",
+   "status": "provisional",
+   "weighted": 36.5,
+   "dims": {
+    "experience": 0.0,
+    "skills": 2.0,
+    "education": null,
+    "progression": null,
+    "domain": 0.0,
+    "project_depth": 3.0,
+    "impact": 4.0
+   },
+   "dim_notes": {
+    "experience": "0.0 relevant yrs vs target 3",
+    "skills": "per-requirement depth [2]",
+    "education": "no education data in profile",
+    "progression": "fewer than 2 dated jobs",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "1 scale sentences of 1 relevant",
+    "impact": "2 quantified outcomes, 2 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Designed Java-based pipeline processing 200K events/day with p99 latency under 200ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 1.0
+     }
+    },
+    {
+     "must": "years",
+     "verdict": "unknown",
+     "quote": "claimed=3.8 computed=None",
+     "source": "jobs"
+    },
+    {
+     "must": "city",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    }
+   ],
+   "rationale": "No must-have failed, but 2 unverified: java, years. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java, years",
+    "no data for: education, progression"
+   ]
+  }
+ ],
+ "excluded": [],
+ "n_excluded": 0,
+ "scenarios": null,
+ "weights": {
+  "experience": 20,
+  "skills": 25,
+  "education": 5,
+  "progression": 10,
+  "domain": 10,
+  "project_depth": 15,
+  "impact": 15
+ },
+ "assessed": 30,
+ "stop_reason": ">= 5 candidates above threshold",
+ "strategy_history": [
+  {
+   "loop": 1,
+   "action": "stop",
+   "reason": ">= 5 candidates above threshold",
+   "by": "code",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 30,
+    "n_qualified": 23,
+    "n_provisional": 7,
+    "n_excluded": 0,
+    "n_above_threshold": 19,
+    "new_candidates": 30,
+    "n_skill_reqs": 1,
+    "steps_left": 53,
+    "top_score": 91.6
+   }
+  }
+ ],
+ "warning": null,
+ "spec": {
+  "must": [
+   {
+    "id": "java",
+    "type": "skill_any",
+    "any": [
+     "java",
+     "python"
+    ],
+    "label": "Java or Python"
+   },
+   {
+    "id": "years",
+    "type": "years",
+    "min": 3,
+    "max": 40,
+    "label": ">= 3 years"
+   },
+   {
+    "id": "city",
+    "type": "location_any",
+    "any": [
+     "bengaluru",
+     "bangalore"
+    ],
+    "label": "Bengaluru"
+   }
+  ],
+  "preferred": [
+   "product engineering"
+  ]
+ },
+ "notes": [],
+ "plan": {
+  "requirements": {
+   "must": [
+    {
+     "id": "java",
+     "type": "skill_any",
+     "any": [
+      "java",
+      "python"
+     ],
+     "label": "Java or Python"
+    },
+    {
+     "id": "years",
+     "type": "years",
+     "min": 3,
+     "max": 40,
+     "label": ">= 3 years"
+    },
+    {
+     "id": "city",
+     "type": "location_any",
+     "any": [
+      "bengaluru",
+      "bangalore"
+     ],
+     "label": "Bengaluru"
+    }
+   ],
+   "preferred": [
+    "product engineering"
+   ]
+  },
+  "inferred": [],
+  "assumptions": [],
+  "unknowns": [],
+  "weights": {
+   "experience": 20,
+   "skills": 25,
+   "education": 5,
+   "progression": 10,
+   "domain": 10,
+   "project_depth": 15,
+   "impact": 15
+  },
+  "first_search": {
+   "mode": "combined",
+   "skills": [
+    "java",
+    "python"
+   ],
+   "filters": {
+    "min_years": 3,
+    "max_years": 40,
+    "city_any": [
+     "bengaluru",
+     "bangalore"
+    ]
+   },
+   "k": 30
+  },
+  "strategy_menu": [
+   "reorder_rarest_first",
+   "widen",
+   "expand_synonyms",
+   "stop"
+  ],
+  "stop_conditions": {
+   "max_loops": 3,
+   "enough": ">= 5 candidates above 60%",
+   "max_steps": 60
+  }
+ },
+ "llm_usage": {
+  "calls": 19,
+  "tokens": 12271,
+  "cost": 0.0
+ }
+}

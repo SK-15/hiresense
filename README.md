@@ -69,8 +69,8 @@ Other commands: `make demo` (runs all 5 briefs, writes `outputs/`), `make eval` 
 export LLM_MODE=live LLM_BASE_URL=https://api.openai.com/v1 LLM_MODEL=gpt-4o-mini LLM_API_KEY=...
 ```
 
-Without these the LLM is not used. Not yet tested against a real model.
+Without these the LLM is not used. Tested live with Groq (`openai/gpt-oss-20b`, base URL `https://api.groq.com/openai/v1`): all 5 briefs complete, results in `outputs_live/` (`HS_OUT=outputs_live LLM_MODE=live make demo`). Put keys in a git-ignored `.env`, never in `.env.example`.
 
 ## Honest limits
 
-Data is synthetic. Labels were reviewed by an AI, not a human. No live-LLM run. The pretrained NLI feature is built but opt-in: it did not beat the base classifier. One request at a time. AI tools used: Claude Code.
+Data is synthetic. Labels were reviewed by an AI, not a human. Live-LLM run done on one small model only (Groq); the LLM baseline's quality is still unmeasured. The pretrained NLI feature is built but opt-in: it did not beat the base classifier. One request at a time. AI tools used: Claude Code.

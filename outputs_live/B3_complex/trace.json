@@ -1,0 +1,413 @@
+[
+ {
+  "ts": 1796796951.8612607,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 261,
+  "tokens_out": 658,
+  "cost": 0.0,
+  "ms": 5186.8
+ },
+ {
+  "ts": 1796796951.8636472,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "llm",
+   "n_must": 6,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 5189.29
+ },
+ {
+  "ts": 1796796951.8645434,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"kubernetes\", \"terraform\", \"go\", \"rust\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_yea..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796951.8653147,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796951.868537,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796951.8694227,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796796951.893394,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "22"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 22,
+   "new": 22
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 23.05
+ },
+ {
+  "ts": 1796796952.0302603,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 22
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 22, \"n_qualified\": 4, \"n_provisional\": 2, \"n_excluded\": 16, \"n_above_threshold\": 4, \"new_candidates\": 22, \"n_skill_reqs\": 3, \"steps_..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 22,
+   "n_qualified": 4,
+   "n_provisional": 2,
+   "n_excluded": 16,
+   "n_above_threshold": 4,
+   "new_candidates": 22,
+   "n_skill_reqs": 3,
+   "steps_left": 55,
+   "top_score": 84.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 136.26
+ },
+ {
+  "ts": 1796796958.780307,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 359,
+  "tokens_out": 237,
+  "cost": 0.0,
+  "ms": 6749.2
+ },
+ {
+  "ts": 1796796958.7805092,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 1,
+   "n_candidates": 22
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"kubernetes\", \"terraform\", \"go\", \"rust\"], \"order\": [[\"go\", \"rust\"], [\"terraform\"], [\"kubern..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Prioritize the rarest skill (rust) to surface candidates who meet all requirements and avoid burying them in a broad query.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 6749.5
+ },
+ {
+  "ts": 1796796958.7996402,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 22
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 30,
+   "found": 38,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 18.15
+ },
+ {
+  "ts": 1796796958.9328203,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 22
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 22, \"n_qualified\": 4, \"n_provisional\": 2, \"n_excluded\": 16, \"n_above_threshold\": 4, \"new_candidates\": 0, \"n_skill_reqs\": 3, \"steps_l..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 22,
+   "n_qualified": 4,
+   "n_provisional": 2,
+   "n_excluded": 16,
+   "n_above_threshold": 4,
+   "new_candidates": 0,
+   "n_skill_reqs": 3,
+   "steps_left": 52,
+   "top_score": 84.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 132.46
+ },
+ {
+  "ts": 1796796958.9341173,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 2,
+   "n_candidates": 22
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"no new candidates in last loop\""
+  },
+  "decision": {
+   "reason": "no new candidates in last loop"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796796960.8130794,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 234,
+  "tokens_out": 259,
+  "cost": 0.0,
+  "ms": 1749.1
+ },
+ {
+  "ts": 1796796965.8432932,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 198,
+  "tokens_out": 220,
+  "cost": 0.0,
+  "ms": 1698.2
+ },
+ {
+  "ts": 1796796966.4380214,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 188,
+  "tokens_out": 160,
+  "cost": 0.0,
+  "ms": 594.4
+ },
+ {
+  "ts": 1796796971.0889783,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 190,
+  "tokens_out": 262,
+  "cost": 0.0,
+  "ms": 4650.6
+ },
+ {
+  "ts": 1796796971.089229,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 2,
+   "n_candidates": 22
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0263",
+    "P0265",
+    "P0264",
+    "P0133"
+   ],
+   "provisional": 2,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 12154.36
+ },
+ {
+  "ts": 1796796971.0899389,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796971.0929823,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796971.0940678,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 2,
+   "n_candidates": 22
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796971.096014,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 2,
+   "n_candidates": 22
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "d100aba40ea3cf292bf0174ff6e8468a3e55928d",
+   "count": 4
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.6
+ }
+]

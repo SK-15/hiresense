@@ -1,0 +1,485 @@
+[
+ {
+  "ts": 1796797030.124905,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 241,
+  "tokens_out": 1183,
+  "cost": 0.0,
+  "ms": 1632.6
+ },
+ {
+  "ts": 1796797030.1295998,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "llm",
+   "n_must": 5,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 1637.32
+ },
+ {
+  "ts": 1796797030.1305788,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"python\", \"machine learning\", \"rest\", \"restful services\", \"fastapi\", \"django\", \"kafka\", \"kafka streams\", ..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.05
+ },
+ {
+  "ts": 1796797030.1315453,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796797030.1337333,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796797030.1346104,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797030.1560977,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "30"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 30,
+   "new": 30
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 20.6
+ },
+ {
+  "ts": 1796797030.4217577,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 30, \"n_qualified\": 3, \"n_provisional\": 2, \"n_excluded\": 25, \"n_above_threshold\": 3, \"new_candidates\": 30, \"n_skill_reqs\": 4, \"steps_..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 30,
+   "n_qualified": 3,
+   "n_provisional": 2,
+   "n_excluded": 25,
+   "n_above_threshold": 3,
+   "new_candidates": 30,
+   "n_skill_reqs": 4,
+   "steps_left": 55,
+   "top_score": 70.8
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 265.09
+ },
+ {
+  "ts": 1796797039.5759733,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 434,
+  "tokens_out": 625,
+  "cost": 0.0,
+  "ms": 9153.6
+ },
+ {
+  "ts": 1796797039.576085,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"python\", \"machine learning\", \"rest\", \"restful services\", \"fastapi\", \"django\", \"kafka\", \"ka..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Search each requirement separately, starting with the rarest (machine learning/fastapi), to avoid burying candidates who have the rare skill but miss another.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 9153.81
+ },
+ {
+  "ts": 1796797039.5919025,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "n_new": "14"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 30,
+   "found": 60,
+   "new": 14
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 15.0
+ },
+ {
+  "ts": 1796797039.970816,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 44
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 44, \"n_qualified\": 3, \"n_provisional\": 2, \"n_excluded\": 39, \"n_above_threshold\": 3, \"new_candidates\": 14, \"n_skill_reqs\": 4, \"steps_..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 44,
+   "n_qualified": 3,
+   "n_provisional": 2,
+   "n_excluded": 39,
+   "n_above_threshold": 3,
+   "new_candidates": 14,
+   "n_skill_reqs": 4,
+   "steps_left": 52,
+   "top_score": 70.8
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 378.34
+ },
+ {
+  "ts": 1796797046.4383187,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 392,
+  "tokens_out": 166,
+  "cost": 0.0,
+  "ms": 6466.8
+ },
+ {
+  "ts": 1796797046.4384294,
+  "node": "strategy",
+  "action": "adapt:widen",
+  "input": {
+   "loop": 2,
+   "n_candidates": 44
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"widen\", \"mode\": \"per_skill\", \"skills\": [\"python\", \"machine learning\", \"rest\", \"restful services\", \"fastapi\", \"django\", \"kafka\", \"kafka streams\", \"..."
+  },
+  "decision": {
+   "action": "widen",
+   "reason": "Increase recall by retrieving more candidates to improve qualification rate.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 6466.97
+ },
+ {
+  "ts": 1796797046.4519184,
+  "node": "search",
+  "action": "search[widen]",
+  "input": {
+   "loop": 2,
+   "n_candidates": 44
+  },
+  "output": {
+   "n_new": "30"
+  },
+  "decision": {
+   "strategy": "widen",
+   "mode": "per_skill",
+   "k": 60,
+   "found": 60,
+   "new": 30
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 12.67
+ },
+ {
+  "ts": 1796797047.0992885,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 3,
+   "n_candidates": 74
+  },
+  "output": {
+   "obs": "{\"loop\": 3, \"n_candidates\": 74, \"n_qualified\": 3, \"n_provisional\": 2, \"n_excluded\": 69, \"n_above_threshold\": 3, \"new_candidates\": 30, \"n_skill_reqs\": 4, \"steps_..."
+  },
+  "decision": {
+   "loop": 3,
+   "n_candidates": 74,
+   "n_qualified": 3,
+   "n_provisional": 2,
+   "n_excluded": 69,
+   "n_above_threshold": 3,
+   "new_candidates": 30,
+   "n_skill_reqs": 4,
+   "steps_left": 49,
+   "top_score": 70.8
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 646.86
+ },
+ {
+  "ts": 1796797047.1002812,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 3,
+   "n_candidates": 74
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"loop limit 3 reached\""
+  },
+  "decision": {
+   "reason": "loop limit 3 reached"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797051.4049232,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 210,
+  "tokens_out": 287,
+  "cost": 0.0,
+  "ms": 3858.0
+ },
+ {
+  "ts": 1796797053.3974493,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 215,
+  "tokens_out": 184,
+  "cost": 0.0,
+  "ms": 1992.0
+ },
+ {
+  "ts": 1796797058.014835,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 211,
+  "tokens_out": 110,
+  "cost": 0.0,
+  "ms": 4616.7
+ },
+ {
+  "ts": 1796797058.015375,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 3,
+   "n_candidates": 74
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0277",
+    "P0279",
+    "P0285"
+   ],
+   "provisional": 2,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 10913.64
+ },
+ {
+  "ts": 1796797058.0161312,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796797058.0180807,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796797058.0190735,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 3,
+   "n_candidates": 74
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796797058.0204754,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 3,
+   "n_candidates": 74
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "980bc1c1b1d913c29de6b7879e48c1190f88190c",
+   "count": 3
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.3
+ }
+]

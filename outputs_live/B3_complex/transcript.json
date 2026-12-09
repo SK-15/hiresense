@@ -1,0 +1,93 @@
+{
+ "brief": "Staff-level platform engineer, 8\u201312 years, Hyderabad or Bengaluru or remote. Must have Kubernetes and Terraform in production, and Go or Rust. Strong preference for observability tooling and on-call ownership. Nice to have Kafka. Candidates who only did consulting or services work without owning production systems are not a fit.",
+ "mode": "live LLM",
+ "steps": [
+  {
+   "event": "start",
+   "status": "awaiting_plan_approval",
+   "pending": "plan_approval"
+  },
+  {
+   "event": "human:plan_approval",
+   "value": {
+    "approved": true
+   },
+   "status": "awaiting_review",
+   "pending": "review"
+  },
+  {
+   "event": "human:review",
+   "value": {
+    "action": "approve"
+   },
+   "status": "saved",
+   "pending": null
+  }
+ ],
+ "review_snapshots": [
+  {
+   "round": 0,
+   "shortlist": [
+    {
+     "id": "P0263",
+     "name": "Tanvi Ali",
+     "weighted": 100.0,
+     "rationale": "Meets all 6 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0265",
+     "name": "Naveen Khan",
+     "weighted": 97.9,
+     "rationale": "Meets all 6 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0264",
+     "name": "Vikram Bhat",
+     "weighted": 93.7,
+     "rationale": "Meets all 6 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0133",
+     "name": "Vivaan Menon",
+     "weighted": 88.1,
+     "rationale": "Meets all 6 must-haves with quoted evidence. Strongest: experience 5/5, project_depth 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    }
+   ],
+   "provisional": [
+    {
+     "id": "P0269",
+     "name": "Nikhil Kulkarni",
+     "weighted": 70.9,
+     "rationale": "No must-have failed, but 1 unverified: terraform. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: terraform",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0270",
+     "name": "Pooja Naidu",
+     "weighted": 69.5,
+     "rationale": "No must-have failed, but 3 unverified: kubernetes, terraform, programming_language. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: kubernetes, terraform, programming_language",
+      "no data for: education"
+     ]
+    }
+   ],
+   "scenarios": null
+  }
+ ]
+}

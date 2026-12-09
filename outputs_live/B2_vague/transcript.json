@@ -1,0 +1,142 @@
+{
+ "brief": "We need a good engineer who can build backend things and work well with the team. Someone experienced, ideally from a product company.",
+ "mode": "live LLM",
+ "steps": [
+  {
+   "event": "start",
+   "status": "awaiting_clarification",
+   "pending": "clarify"
+  },
+  {
+   "event": "human:clarify",
+   "value": {
+    "answers": [
+     "Java or Python backend, at least 3 years, Bengaluru"
+    ]
+   },
+   "status": "awaiting_plan_approval",
+   "pending": "plan_approval"
+  },
+  {
+   "event": "human:plan_approval",
+   "value": {
+    "approved": true
+   },
+   "status": "awaiting_review",
+   "pending": "review"
+  },
+  {
+   "event": "human:review",
+   "value": {
+    "action": "approve"
+   },
+   "status": "saved",
+   "pending": null
+  }
+ ],
+ "review_snapshots": [
+  {
+   "round": 0,
+   "shortlist": [
+    {
+     "id": "P0162",
+     "name": "Aarav Khan",
+     "weighted": 91.1,
+     "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0223",
+     "name": "Arjun Gupta",
+     "weighted": 85.3,
+     "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0230",
+     "name": "Zara Desai",
+     "weighted": 84.2,
+     "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0004",
+     "name": "Divya Das",
+     "weighted": 83.2,
+     "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0255",
+     "name": "Sanjay Naidu",
+     "weighted": 83.2,
+     "rationale": "Meets all 3 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+     "uncertainty": [
+      "no data for: education"
+     ]
+    }
+   ],
+   "provisional": [
+    {
+     "id": "P0059",
+     "name": "Kavya Naidu",
+     "weighted": 83.2,
+     "rationale": "No must-have failed, but 1 unverified: city. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: city",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0068",
+     "name": "Suresh Desai",
+     "weighted": 64.7,
+     "rationale": "No must-have failed, but 2 unverified: java, years. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: java, years",
+      "no data for: education, progression"
+     ]
+    },
+    {
+     "id": "P0109",
+     "name": "Divya Nair",
+     "weighted": 58.2,
+     "rationale": "No must-have failed, but 1 unverified: years. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: years",
+      "no data for: education, progression"
+     ]
+    },
+    {
+     "id": "P0189",
+     "name": "Anita Desai",
+     "weighted": 54.6,
+     "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: java",
+      "no data for: education"
+     ]
+    },
+    {
+     "id": "P0135",
+     "name": "Sneha Sharma",
+     "weighted": 53.0,
+     "rationale": "No must-have failed, but 1 unverified: java. Needs recruiter check.",
+     "uncertainty": [
+      "unverified: java",
+      "no data for: education"
+     ]
+    }
+   ],
+   "scenarios": null
+  }
+ ]
+}

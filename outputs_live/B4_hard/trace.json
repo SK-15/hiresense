@@ -1,0 +1,812 @@
+[
+ {
+  "ts": 1796796974.83983,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": false,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 233,
+  "tokens_out": 1162,
+  "cost": 0.0,
+  "ms": 3697.6
+ },
+ {
+  "ts": 1796796985.17895,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": false,
+   "attempt": 1
+  },
+  "decision": null,
+  "tokens_in": 242,
+  "tokens_out": 999,
+  "cost": 0.0,
+  "ms": 10339.0
+ },
+ {
+  "ts": 1796796994.3273072,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": false,
+   "attempt": 2
+  },
+  "decision": null,
+  "tokens_in": 242,
+  "tokens_out": 610,
+  "cost": 0.0,
+  "ms": 9148.2
+ },
+ {
+  "ts": 1796796994.3283565,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "rules",
+   "n_must": 7,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 23186.22
+ },
+ {
+  "ts": 1796796994.3292556,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"pulsar\", \"flink\", \"rust\", \"cassandra\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_year..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796994.3312118,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796994.3330977,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796994.3340318,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796796994.3513453,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "14"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 14,
+   "new": 14
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 16.15
+ },
+ {
+  "ts": 1796796994.4573941,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 14
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 14, \"n_qualified\": 1, \"n_provisional\": 1, \"n_excluded\": 12, \"n_above_threshold\": 1, \"new_candidates\": 14, \"n_skill_reqs\": 4, \"steps_..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 14,
+   "n_qualified": 1,
+   "n_provisional": 1,
+   "n_excluded": 12,
+   "n_above_threshold": 1,
+   "new_candidates": 14,
+   "n_skill_reqs": 4,
+   "steps_left": 55,
+   "top_score": 81.1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 105.5
+ },
+ {
+  "ts": 1796797002.3946214,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 362,
+  "tokens_out": 379,
+  "cost": 0.0,
+  "ms": 7936.6
+ },
+ {
+  "ts": 1796797002.394752,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 1,
+   "n_candidates": 14
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"pulsar\", \"flink\", \"rust\", \"cassandra\"], \"order\": [[\"rust\"], [\"cassandra\"], [\"pulsar\"], [\"f..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Rust is the rarest skill; searching it first will surface candidates who might otherwise be buried in a combined query.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 7936.75
+ },
+ {
+  "ts": 1796797002.4199567,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 14
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 30,
+   "found": 29,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 24.35
+ },
+ {
+  "ts": 1796797002.516801,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 14
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 14, \"n_qualified\": 1, \"n_provisional\": 1, \"n_excluded\": 12, \"n_above_threshold\": 1, \"new_candidates\": 0, \"n_skill_reqs\": 4, \"steps_l..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 14,
+   "n_qualified": 1,
+   "n_provisional": 1,
+   "n_excluded": 12,
+   "n_above_threshold": 1,
+   "new_candidates": 0,
+   "n_skill_reqs": 4,
+   "steps_left": 52,
+   "top_score": 81.1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 96.35
+ },
+ {
+  "ts": 1796797002.5178618,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 2,
+   "n_candidates": 14
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"no new candidates in last loop\""
+  },
+  "decision": {
+   "reason": "no new candidates in last loop"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796797004.2738898,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 213,
+  "tokens_out": 244,
+  "cost": 0.0,
+  "ms": 1658.3
+ },
+ {
+  "ts": 1796797005.620347,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 2,
+   "n_candidates": 14
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0274"
+   ],
+   "provisional": 1,
+   "scenarios": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 3101.53
+ },
+ {
+  "ts": 1796797005.6209085,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797005.6228518,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "refine",
+   "adopt_scenario": "B_relaxed",
+   "feedback": {}
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796797005.6235833,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 2,
+   "n_candidates": 14
+  },
+  "output": {
+   "route": "\"feedback\"",
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "action": "refine"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797005.6243236,
+  "node": "feedback",
+  "action": "feedback",
+  "input": {
+   "loop": 2,
+   "n_candidates": 14
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"pulsar\", \"flink\", \"rust\", \"cassandra\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"min_year...",
+   "status": "\"refining\"",
+   "route": "\"requirement_change\""
+  },
+  "decision": {
+   "feedback_applied": [],
+   "pending_change": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796797005.6251748,
+  "node": "requirement_change",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796797005.6269057,
+  "node": "human",
+  "action": "resume:requirement_change",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796797005.6275935,
+  "node": "requirement_change",
+  "action": "requirement_change",
+  "input": {
+   "loop": 0,
+   "n_candidates": 14
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"pulsar\", \"kafka\", \"rabbitmq\", \"flink\", \"rust\", \"cassandra\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", ...",
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.06
+ },
+ {
+  "ts": 1796797005.6436393,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 14
+  },
+  "output": {
+   "n_new": "9"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 23,
+   "new": 9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 15.5
+ },
+ {
+  "ts": 1796797005.7766023,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 23
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 23, \"n_qualified\": 2, \"n_provisional\": 1, \"n_excluded\": 20, \"n_above_threshold\": 2, \"new_candidates\": 9, \"n_skill_reqs\": 4, \"steps_l..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 23,
+   "n_qualified": 2,
+   "n_provisional": 1,
+   "n_excluded": 20,
+   "n_above_threshold": 2,
+   "new_candidates": 9,
+   "n_skill_reqs": 4,
+   "steps_left": 45,
+   "top_score": 81.1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 132.62
+ },
+ {
+  "ts": 1796797010.5715106,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 398,
+  "tokens_out": 285,
+  "cost": 0.0,
+  "ms": 4793.9
+ },
+ {
+  "ts": 1796797010.571611,
+  "node": "strategy",
+  "action": "adapt:widen",
+  "input": {
+   "loop": 1,
+   "n_candidates": 23
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"widen\", \"mode\": \"combined\", \"skills\": [\"pulsar\", \"kafka\", \"rabbitmq\", \"flink\", \"rust\", \"cassandra\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"f..."
+  },
+  "decision": {
+   "action": "widen",
+   "reason": "Increase depth and relax filters to bring in more candidates for further qualification.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 4794.02
+ },
+ {
+  "ts": 1796797010.603626,
+  "node": "search",
+  "action": "search[widen]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 23
+  },
+  "output": {
+   "n_new": "48"
+  },
+  "decision": {
+   "strategy": "widen",
+   "mode": "combined",
+   "k": 60,
+   "found": 60,
+   "new": 48
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 31.25
+ },
+ {
+  "ts": 1796797011.1285205,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 71
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 71, \"n_qualified\": 2, \"n_provisional\": 1, \"n_excluded\": 68, \"n_above_threshold\": 2, \"new_candidates\": 48, \"n_skill_reqs\": 4, \"steps_..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 71,
+   "n_qualified": 2,
+   "n_provisional": 1,
+   "n_excluded": 68,
+   "n_above_threshold": 2,
+   "new_candidates": 48,
+   "n_skill_reqs": 4,
+   "steps_left": 42,
+   "top_score": 81.1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 523.81
+ },
+ {
+  "ts": 1796797015.2137334,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 374,
+  "tokens_out": 524,
+  "cost": 0.0,
+  "ms": 4084.6
+ },
+ {
+  "ts": 1796797015.2138438,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 2,
+   "n_candidates": 71
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"pulsar\", \"kafka\", \"rabbitmq\", \"flink\", \"rust\", \"cassandra\"], \"order\": [[\"rust\"], [\"cassand..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Search rarest skills first to avoid burying candidates with rare expertise, then union to improve recall.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 4084.79
+ },
+ {
+  "ts": 1796797015.2454581,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 2,
+   "n_candidates": 71
+  },
+  "output": {
+   "n_new": "4"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 60,
+   "found": 55,
+   "new": 4
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 30.85
+ },
+ {
+  "ts": 1796797015.7522283,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 3,
+   "n_candidates": 75
+  },
+  "output": {
+   "obs": "{\"loop\": 3, \"n_candidates\": 75, \"n_qualified\": 2, \"n_provisional\": 1, \"n_excluded\": 72, \"n_above_threshold\": 2, \"new_candidates\": 4, \"n_skill_reqs\": 4, \"steps_l..."
+  },
+  "decision": {
+   "loop": 3,
+   "n_candidates": 75,
+   "n_qualified": 2,
+   "n_provisional": 1,
+   "n_excluded": 72,
+   "n_above_threshold": 2,
+   "new_candidates": 4,
+   "n_skill_reqs": 4,
+   "steps_left": 39,
+   "top_score": 81.1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 506.08
+ },
+ {
+  "ts": 1796797015.7528024,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 3,
+   "n_candidates": 75
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"loop limit 3 reached\""
+  },
+  "decision": {
+   "reason": "loop limit 3 reached"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796797020.8777313,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 213,
+  "tokens_out": 244,
+  "cost": 0.0,
+  "ms": 4731.9
+ },
+ {
+  "ts": 1796797025.9545565,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 212,
+  "tokens_out": 208,
+  "cost": 0.0,
+  "ms": 5076.3
+ },
+ {
+  "ts": 1796797028.4568212,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 3,
+   "n_candidates": 75
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0274",
+    "P0276"
+   ],
+   "provisional": 1,
+   "scenarios": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 12703.4
+ },
+ {
+  "ts": 1796797028.457389,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797028.4595907,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796797028.460401,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 3,
+   "n_candidates": 75
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796797028.4614162,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 3,
+   "n_candidates": 75
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "204ce8f463abd65b28efe2f2427f21ff025c4b92",
+   "count": 2
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.36
+ }
+]

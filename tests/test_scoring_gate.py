@@ -114,3 +114,17 @@ def test_llm_parse_demotes_unbacked_must_have():
     d = parse_brief("We need a good engineer who can build backend things. Ideally from a product company.", llm)
     assert [m["type"] for m in d["spec"]["must"]] == ["skill_any"]
     assert "not services only" in d["spec"]["preferred"]
+
+
+def test_llm_parse_splits_and_merged_skills_and_expands_city():
+    """Regression (found with a live model): 'Java and Kafka' came back as ONE any-of, and the city lacked 'bangalore'."""
+    from hiresense.brief import parse_brief
+    merged = ('{"spec":{"must":[{"id":"s","type":"skill_any","label":"x","any":["java","kafka"]},'
+              '{"id":"c","type":"location_any","label":"Bengaluru","any":["bengaluru"]}],"preferred":[]},"inferred":[],"unknowns":[],"questions":[]}')
+    d = parse_brief("Backend engineer in Bengaluru, strong Java and Kafka.", LLM(mode="mock", handler=lambda s, u: merged))
+    skills = [m["any"] for m in d["spec"]["must"] if m["type"] == "skill_any"]
+    assert skills == [["java"], ["kafka"]]
+    assert "bangalore" in next(m for m in d["spec"]["must"] if m["type"] == "location_any")["any"]
+    either = merged.replace('["java","kafka"]', '["go","rust"]')
+    d2 = parse_brief("Needs Go or Rust experience in Bengaluru.", LLM(mode="mock", handler=lambda s, u: either))
+    assert [m["any"] for m in d2["spec"]["must"] if m["type"] == "skill_any"] == [["go", "rust"]]

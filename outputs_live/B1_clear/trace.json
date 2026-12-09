@@ -1,0 +1,725 @@
+[
+ {
+  "ts": 1796796848.6818519,
+  "node": "llm",
+  "action": "parse_brief",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 227,
+  "tokens_out": 758,
+  "cost": 0.0,
+  "ms": 1506.0
+ },
+ {
+  "ts": 1796796848.685395,
+  "node": "parse",
+  "action": "parse",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {},
+  "decision": {
+   "source": "llm",
+   "n_must": 5,
+   "questions": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 1509.63
+ },
+ {
+  "ts": 1796796848.6862352,
+  "node": "plan",
+  "action": "plan",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"city_any..."
+  },
+  "decision": {
+   "plan_ready": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796848.6870625,
+  "node": "plan_approval",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796796848.6885262,
+  "node": "human",
+  "action": "resume:plan_approval",
+  "input": {
+   "approved": true
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796848.689258,
+  "node": "plan_approval",
+  "action": "plan_approval",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "route": "\"search\""
+  },
+  "decision": {
+   "approved": true
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796796848.6987507,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 0
+  },
+  "output": {
+   "n_new": "30"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 30,
+   "new": 30
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 8.53
+ },
+ {
+  "ts": 1796796848.854348,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 30, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 19, \"n_above_threshold\": 4, \"new_candidates\": 30, \"n_skill_reqs\": 3, \"steps_..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 30,
+   "n_qualified": 4,
+   "n_provisional": 7,
+   "n_excluded": 19,
+   "n_above_threshold": 4,
+   "new_candidates": 30,
+   "n_skill_reqs": 3,
+   "steps_left": 55,
+   "top_score": 78.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 155.23
+ },
+ {
+  "ts": 1796796849.6075828,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 343,
+  "tokens_out": 373,
+  "cost": 0.0,
+  "ms": 752.6
+ },
+ {
+  "ts": 1796796849.6077175,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [[\"distributed systems\"], [\"java\"], [\"kaf..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Search the rarest skill (distributed systems) first to avoid burying candidates who have it but miss other skills.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 752.79
+ },
+ {
+  "ts": 1796796849.617324,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 30
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 30,
+   "found": 45,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 8.83
+ },
+ {
+  "ts": 1796796849.8264332,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 30
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 30, \"n_qualified\": 4, \"n_provisional\": 7, \"n_excluded\": 19, \"n_above_threshold\": 4, \"new_candidates\": 0, \"n_skill_reqs\": 3, \"steps_l..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 30,
+   "n_qualified": 4,
+   "n_provisional": 7,
+   "n_excluded": 19,
+   "n_above_threshold": 4,
+   "new_candidates": 0,
+   "n_skill_reqs": 3,
+   "steps_left": 52,
+   "top_score": 78.9
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 208.56
+ },
+ {
+  "ts": 1796796849.8269887,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 2,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"no new candidates in last loop\""
+  },
+  "decision": {
+   "reason": "no new candidates in last loop"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.01
+ },
+ {
+  "ts": 1796796850.7144413,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 190,
+  "tokens_out": 318,
+  "cost": 0.0,
+  "ms": 744.3
+ },
+ {
+  "ts": 1796796851.360483,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 194,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 645.6
+ },
+ {
+  "ts": 1796796852.0338283,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 197,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 672.8
+ },
+ {
+  "ts": 1796796852.6394231,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 194,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 605.2
+ },
+ {
+  "ts": 1796796852.6397877,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 2,
+   "n_candidates": 30
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0252",
+    "P0261",
+    "P0251",
+    "P0258"
+   ],
+   "provisional": 7,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 2811.9
+ },
+ {
+  "ts": 1796796852.6405287,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.04
+ },
+ {
+  "ts": 1796796852.643351,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "refine",
+   "feedback": {
+    "reject": [
+     {
+      "id": "P0252",
+      "reason": "needs_more_depth"
+     }
+    ],
+    "like": [
+     "P0258"
+    ]
+   }
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796852.6443996,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 2,
+   "n_candidates": 30
+  },
+  "output": {
+   "route": "\"feedback\"",
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "action": "refine"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796852.6455102,
+  "node": "feedback",
+  "action": "feedback",
+  "input": {
+   "loop": 2,
+   "n_candidates": 30
+  },
+  "output": {
+   "params": "{\"strategy\": \"initial\", \"mode\": \"combined\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [], \"expand\": \"none\", \"text\": \"\", \"filters\": {\"city_any...",
+   "status": "\"refining\"",
+   "route": "\"search\""
+  },
+  "decision": {
+   "feedback_applied": [
+    "excluded P0252 (needs_more_depth)",
+    "weight project_depth +5 (renormalised)",
+    "pinned P0258"
+   ],
+   "pending_change": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.07
+ },
+ {
+  "ts": 1796796852.6603985,
+  "node": "search",
+  "action": "search[initial]",
+  "input": {
+   "loop": 0,
+   "n_candidates": 30
+  },
+  "output": {
+   "n_new": "1"
+  },
+  "decision": {
+   "strategy": "initial",
+   "mode": "combined",
+   "k": 30,
+   "found": 30,
+   "new": 1
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 13.54
+ },
+ {
+  "ts": 1796796852.8690522,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 1,
+   "n_candidates": 31
+  },
+  "output": {
+   "obs": "{\"loop\": 1, \"n_candidates\": 31, \"n_qualified\": 3, \"n_provisional\": 7, \"n_excluded\": 20, \"n_above_threshold\": 3, \"new_candidates\": 1, \"n_skill_reqs\": 3, \"steps_l..."
+  },
+  "decision": {
+   "loop": 1,
+   "n_candidates": 31,
+   "n_qualified": 3,
+   "n_provisional": 7,
+   "n_excluded": 20,
+   "n_above_threshold": 3,
+   "new_candidates": 1,
+   "n_skill_reqs": 3,
+   "steps_left": 46,
+   "top_score": 78.3
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 208.05
+ },
+ {
+  "ts": 1796796853.784177,
+  "node": "llm",
+  "action": "choose_strategy",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 343,
+  "tokens_out": 568,
+  "cost": 0.0,
+  "ms": 914.4
+ },
+ {
+  "ts": 1796796853.7842855,
+  "node": "strategy",
+  "action": "adapt:reorder_rarest_first",
+  "input": {
+   "loop": 1,
+   "n_candidates": 31
+  },
+  "output": {
+   "route": "\"search\"",
+   "params": "{\"strategy\": \"reorder_rarest_first\", \"mode\": \"per_skill\", \"skills\": [\"java\", \"kafka\", \"distributed systems\"], \"order\": [[\"distributed systems\"], [\"java\"], [\"kaf..."
+  },
+  "decision": {
+   "action": "reorder_rarest_first",
+   "reason": "Search each requirement separately, starting with the rarest skill (distributed systems), to surface candidates who might otherwise be buried in a combined query.",
+   "by": "llm"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 914.53
+ },
+ {
+  "ts": 1796796853.7947361,
+  "node": "search",
+  "action": "search[reorder_rarest_first]",
+  "input": {
+   "loop": 1,
+   "n_candidates": 31
+  },
+  "output": {
+   "n_new": "0"
+  },
+  "decision": {
+   "strategy": "reorder_rarest_first",
+   "mode": "per_skill",
+   "k": 30,
+   "found": 45,
+   "new": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 9.67
+ },
+ {
+  "ts": 1796796854.0063908,
+  "node": "assess",
+  "action": "assess",
+  "input": {
+   "loop": 2,
+   "n_candidates": 31
+  },
+  "output": {
+   "obs": "{\"loop\": 2, \"n_candidates\": 31, \"n_qualified\": 3, \"n_provisional\": 7, \"n_excluded\": 20, \"n_above_threshold\": 3, \"new_candidates\": 0, \"n_skill_reqs\": 3, \"steps_l..."
+  },
+  "decision": {
+   "loop": 2,
+   "n_candidates": 31,
+   "n_qualified": 3,
+   "n_provisional": 7,
+   "n_excluded": 20,
+   "n_above_threshold": 3,
+   "new_candidates": 0,
+   "n_skill_reqs": 3,
+   "steps_left": 43,
+   "top_score": 78.3
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 211.13
+ },
+ {
+  "ts": 1796796854.007196,
+  "node": "strategy",
+  "action": "stop",
+  "input": {
+   "loop": 2,
+   "n_candidates": 31
+  },
+  "output": {
+   "route": "\"finalize\"",
+   "stop_reason": "\"no new candidates in last loop\""
+  },
+  "decision": {
+   "reason": "no new candidates in last loop"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.02
+ },
+ {
+  "ts": 1796796854.907748,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 194,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 689.9
+ },
+ {
+  "ts": 1796796855.3875546,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 197,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 479.3
+ },
+ {
+  "ts": 1796796856.0043786,
+  "node": "llm",
+  "action": "score_refine",
+  "input": null,
+  "output": {
+   "ok": true,
+   "attempt": 0
+  },
+  "decision": null,
+  "tokens_in": 194,
+  "tokens_out": 253,
+  "cost": 0.0,
+  "ms": 616.4
+ },
+ {
+  "ts": 1796796856.0047536,
+  "node": "finalize",
+  "action": "finalize",
+  "input": {
+   "loop": 2,
+   "n_candidates": 31
+  },
+  "output": {
+   "status": "\"awaiting_review\""
+  },
+  "decision": {
+   "shortlist": [
+    "P0258",
+    "P0261",
+    "P0251"
+   ],
+   "provisional": 7,
+   "scenarios": false
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 1996.41
+ },
+ {
+  "ts": 1796796856.0054708,
+  "node": "review",
+  "action": "interrupt:awaiting_human",
+  "input": null,
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.04
+ },
+ {
+  "ts": 1796796856.008223,
+  "node": "human",
+  "action": "resume:review",
+  "input": {
+   "action": "approve"
+  },
+  "output": null,
+  "decision": null,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.0
+ },
+ {
+  "ts": 1796796856.009366,
+  "node": "review",
+  "action": "review",
+  "input": {
+   "loop": 2,
+   "n_candidates": 31
+  },
+  "output": {
+   "route": "\"save\"",
+   "status": "\"approved\""
+  },
+  "decision": {
+   "action": "approve"
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.03
+ },
+ {
+  "ts": 1796796856.0111687,
+  "node": "save",
+  "action": "save",
+  "input": {
+   "loop": 2,
+   "n_candidates": 31
+  },
+  "output": {
+   "status": "\"saved\""
+  },
+  "decision": {
+   "saved": true,
+   "duplicate": false,
+   "idempotency_key": "f2c685259dd2d4562d3ed6d6a50b441063c83238",
+   "count": 3
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost": 0.0,
+  "ms": 0.67
+ }
+]

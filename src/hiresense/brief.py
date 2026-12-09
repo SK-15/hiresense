@@ -115,6 +115,18 @@ def _validate(d):
     assert isinstance(d.get("questions", []), list)
 
 
+def _split_and(m: dict, clauses: list[str]) -> list[dict]:
+    """"Java and Kafka" must become two must-haves, not one any-of. Found with a live model, which merged three
+    required skills into a single any-of and so let people with only one of them pass the gate.
+    A skill_any with several skills is kept only if the brief links them with "or", "/" or "similar"."""
+    if m["type"] != "skill_any" or len(m["any"]) < 2:
+        return [m]
+    clause = next((c for c in clauses if m["any"][0].lower() in c.lower()), "")
+    if re.search(r"\bor\b|/|similar|equivalent", clause, re.I):
+        return [m]
+    return [{"id": _slug(a), "type": "skill_any", "label": a.title() if len(a) > 3 else a.upper(), "any": [a]} for a in m["any"]]
+
+
 def _ground(d: dict, text: str) -> dict:
     """Code check on LLM output: a must-have must be backed by a non-optional clause of the brief.
     Found with a live model: "ideally from a product company" came back as a hard not-services-only must-have, which
@@ -132,7 +144,10 @@ def _ground(d: dict, text: str) -> dict:
 
     keep, demoted = [], []
     for m in d["spec"]["must"]:
+        if m["type"] == "location_any":     # a city may be spelled several ways
+            m["any"] = list(dict.fromkeys(a for c in m["any"] for a in CITIES.get(c.lower(), [c.lower()])))
         (keep if backed(m) else demoted).append(m)
+    keep = [x for m in keep for x in _split_and(m, clauses)]
     d["spec"]["must"] = keep
     for m in demoted:
         d["spec"]["preferred"].append(m["label"])

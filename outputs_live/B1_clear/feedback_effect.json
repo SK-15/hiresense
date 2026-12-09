@@ -1,0 +1,48 @@
+{
+ "before": [
+  {
+   "id": "P0252",
+   "weighted": 94.7,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  },
+  {
+   "id": "P0261",
+   "weighted": 92.6,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  },
+  {
+   "id": "P0251",
+   "weighted": 89.5,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  },
+  {
+   "id": "P0258",
+   "weighted": 83.2,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  }
+ ],
+ "after": [
+  {
+   "id": "P0258",
+   "weighted": 84.2,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  },
+  {
+   "id": "P0261",
+   "weighted": 93.1,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  },
+  {
+   "id": "P0251",
+   "weighted": 88.9,
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5."
+  }
+ ],
+ "weights_before": null,
+ "notes": [
+  "excluded P0252 (needs_more_depth)",
+  "weight project_depth +5 (renormalised)",
+  "pinned P0258"
+ ],
+ "note": "Session-local reranking: exclusions, a pin and a bounded weight change. No model parameters are updated and nothing persists to other sessions."
+}

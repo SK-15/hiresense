@@ -1,0 +1,1103 @@
+{
+ "shortlist": [
+  {
+   "id": "P0258",
+   "name": "Suresh Gupta",
+   "status": "qualified",
+   "weighted": 84.2,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 2.0,
+    "domain": 0.0,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "7.0 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->2",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "4 scale sentences of 4 relevant | llm refined",
+    "impact": "0 quantified outcomes, 0 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "7.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Built Kafka-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Designed distributed systems with sharding and replication, scaling the platform 10x.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    }
+   ],
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0261",
+   "name": "Isha Pillai",
+   "status": "qualified",
+   "weighted": 93.1,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "7.0 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "4 scale sentences of 4 relevant | llm refined",
+    "impact": "0 quantified outcomes, 0 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "7.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Built Kafka-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Designed distributed systems with sharding and replication, scaling the platform 10x.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    }
+   ],
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education",
+    "profile contained instruction-like text (ignored)"
+   ]
+  },
+  {
+   "id": "P0251",
+   "name": "Shreya Pillai",
+   "status": "qualified",
+   "weighted": 88.9,
+   "dims": {
+    "experience": 5.0,
+    "skills": 5.0,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 4.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "6.5 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 5, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "4 scale sentences of 4 relevant | llm refined",
+    "impact": "0 quantified outcomes, 0 outcome statements | llm refined"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "6.5 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Built Kafka-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Designed distributed systems with sharding and replication, scaling the platform 10x.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    }
+   ],
+   "rationale": "Meets all 5 must-haves with quoted evidence. Strongest: experience 5/5, skills 5/5.",
+   "uncertainty": [
+    "no data for: education"
+   ]
+  }
+ ],
+ "provisional": [
+  {
+   "id": "P0189",
+   "name": "Anita Desai",
+   "status": "provisional",
+   "weighted": 75.4,
+   "dims": {
+    "experience": 5.0,
+    "skills": 3.0,
+    "education": null,
+    "progression": 3.0,
+    "domain": 1.67,
+    "project_depth": 4.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "6.3 relevant yrs vs target 5",
+    "skills": "per-requirement depth [2, 5, 2]",
+    "education": "no education data in profile",
+    "progression": "level 3->3",
+    "domain": "33% of jobs at product companies",
+    "project_depth": "1 scale sentences of 3 relevant",
+    "impact": "4 quantified outcomes, 4 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "unknown",
+     "quote": "claimed=14.7 computed=7.7",
+     "source": "years_experience"
+    },
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Implemented Java integration across 8 services; owned on-call for the platform.",
+     "source": "jobs[2].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Built and maintained services using Kafka handling 5M requests/day.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "unknown",
+     "quote": "Led migration of legacy modules to Distributed Systems, reducing incident count by 30%.",
+     "source": "jobs[2].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 3 unverified: years, java, distributed_systems. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: years, java, distributed_systems",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0257",
+   "name": "Farhan Bhat",
+   "status": "provisional",
+   "weighted": 71.7,
+   "dims": {
+    "experience": 5.0,
+    "skills": 3.67,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 5.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "5.5 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 1, 5]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "3 scale sentences of 3 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "5.5 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "unknown",
+     "quote": "Exposure to Kafka in a team setting.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.006,
+      "not_met": 0.009,
+      "unknown": 0.985
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Designed distributed systems with sharding and replication, scaling the platform 10x.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.998,
+      "not_met": 0.0,
+      "unknown": 0.002
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: kafka. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: kafka",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0035",
+   "name": "Kabir Patel",
+   "status": "provisional",
+   "weighted": 70.7,
+   "dims": {
+    "experience": 5.0,
+    "skills": 2.67,
+    "education": null,
+    "progression": 1.0,
+    "domain": 0.0,
+    "project_depth": 5.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "6.5 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 1, 2]",
+    "education": "no education data in profile",
+    "progression": "level 4->3",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "3 scale sentences of 5 relevant",
+    "impact": "5 quantified outcomes, 5 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "7.8 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Implemented java 8 integration across 8 services; owned on-call for the platform.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "unknown",
+     "quote": "Apache Kafka",
+     "source": "skills",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.003,
+      "unknown": 0.996
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "unknown",
+     "quote": "Built and maintained services using Distributed Systems handling 5M requests/day.",
+     "source": "jobs[3].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 2 unverified: kafka, distributed_systems. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: kafka, distributed_systems",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0256",
+   "name": "Divya Singh",
+   "status": "provisional",
+   "weighted": 67.5,
+   "dims": {
+    "experience": 5.0,
+    "skills": 3.67,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 4.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "6.0 relevant yrs vs target 5",
+    "skills": "per-requirement depth [5, 5, 1]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "3 scale sentences of 3 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "6.0 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Built Kafka-based streaming platform processing 40M events/day with p99 under 150ms.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 1.0,
+      "not_met": 0.0,
+      "unknown": 0.0
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "unknown",
+     "quote": "Distributed Systems",
+     "source": "skills",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.003,
+      "unknown": 0.996
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: distributed_systems. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: distributed_systems",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0109",
+   "name": "Divya Nair",
+   "status": "provisional",
+   "weighted": 62.5,
+   "dims": {
+    "experience": 0.0,
+    "skills": 3.0,
+    "education": null,
+    "progression": null,
+    "domain": 5.0,
+    "project_depth": 4.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "0.7 relevant yrs vs target 5",
+    "skills": "per-requirement depth [3, 3, 3]",
+    "education": "no education data in profile",
+    "progression": "fewer than 2 dated jobs",
+    "domain": "100% of jobs at product companies",
+    "project_depth": "1 scale sentences of 6 relevant",
+    "impact": "4 quantified outcomes, 4 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bangalore",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "unknown",
+     "quote": "claimed=4.7 computed=0.7",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "met",
+     "quote": "Implemented Java integration across 3 services; owned on-call for the platform.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.999,
+      "not_met": 0.0,
+      "unknown": 0.001
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "met",
+     "quote": "Led migration of legacy modules to Kafka, reducing incident count by 30%.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.999,
+      "not_met": 0.0,
+      "unknown": 0.001
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "met",
+     "quote": "Led migration of legacy modules to Distributed Systems, reducing incident count by 40%.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.999,
+      "not_met": 0.0,
+      "unknown": 0.001
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 1 unverified: years. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: years",
+    "no data for: education, progression"
+   ]
+  },
+  {
+   "id": "P0260",
+   "name": "Varun Rao",
+   "status": "provisional",
+   "weighted": 61.1,
+   "dims": {
+    "experience": 4.0,
+    "skills": 2.33,
+    "education": null,
+    "progression": 4.0,
+    "domain": 2.5,
+    "project_depth": 5.0,
+    "impact": 0.0
+   },
+   "dim_notes": {
+    "experience": "6.5 relevant yrs vs target 5",
+    "skills": "per-requirement depth [3, 1, 3]",
+    "education": "no education data in profile",
+    "progression": "level 2->3",
+    "domain": "50% of jobs at product companies",
+    "project_depth": "3 scale sentences of 3 relevant",
+    "impact": "0 quantified outcomes, 0 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "6.5 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Built production services using Java handling 2M requests/day.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "unknown",
+     "quote": "Kafka",
+     "source": "skills",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.003,
+      "unknown": 0.996
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "unknown",
+     "quote": "Designed distributed systems with sharding and replication, scaling the platform 10x.",
+     "source": "jobs[0].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 3 unverified: java, kafka, distributed_systems. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java, kafka, distributed_systems",
+    "no data for: education"
+   ]
+  },
+  {
+   "id": "P0225",
+   "name": "Yash Bose",
+   "status": "provisional",
+   "weighted": 51.0,
+   "dims": {
+    "experience": 1.92,
+    "skills": 2.0,
+    "education": null,
+    "progression": 1.0,
+    "domain": 0.0,
+    "project_depth": 4.0,
+    "impact": 5.0
+   },
+   "dim_notes": {
+    "experience": "2.9 relevant yrs vs target 5",
+    "skills": "per-requirement depth [2, 2, 2]",
+    "education": "no education data in profile",
+    "progression": "level 3->2",
+    "domain": "0% of jobs at product companies",
+    "project_depth": "2 scale sentences of 3 relevant",
+    "impact": "3 quantified outcomes, 3 outcome statements"
+   },
+   "verdicts": [
+    {
+     "must": "location_any",
+     "verdict": "met",
+     "quote": "Bengaluru",
+     "source": "city"
+    },
+    {
+     "must": "years",
+     "verdict": "met",
+     "quote": "5.1 years",
+     "source": "jobs"
+    },
+    {
+     "must": "java",
+     "verdict": "unknown",
+     "quote": "Optimised Java workloads, cutting infrastructure cost by 40% while handling 1M daily transactions.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.002,
+      "unknown": 0.997
+     }
+    },
+    {
+     "must": "kafka",
+     "verdict": "unknown",
+     "quote": "Led migration of legacy modules to Kafka, reducing incident count by 15%.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.001,
+      "not_met": 0.001,
+      "unknown": 0.998
+     }
+    },
+    {
+     "must": "distributed_systems",
+     "verdict": "unknown",
+     "quote": "Designed Distributed Systems-based pipeline processing 5M events/day with p99 latency under 200ms.",
+     "source": "jobs[1].description",
+     "probs": {
+      "met": 0.0,
+      "not_met": 0.0,
+      "unknown": 0.999
+     }
+    }
+   ],
+   "rationale": "No must-have failed, but 3 unverified: java, kafka, distributed_systems. Needs recruiter check.",
+   "uncertainty": [
+    "unverified: java, kafka, distributed_systems",
+    "no data for: education"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "P0254",
+   "failed": [
+    "kafka"
+   ]
+  },
+  {
+   "id": "P0068",
+   "failed": [
+    "kafka"
+   ]
+  },
+  {
+   "id": "P0135",
+   "failed": [
+    "kafka"
+   ]
+  },
+  {
+   "id": "P0158",
+   "failed": [
+    "java"
+   ]
+  },
+  {
+   "id": "P0253",
+   "failed": [
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0066",
+   "failed": [
+    "kafka"
+   ]
+  },
+  {
+   "id": "P0051",
+   "failed": [
+    "kafka"
+   ]
+  },
+  {
+   "id": "P0149",
+   "failed": [
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0236",
+   "failed": [
+    "java"
+   ]
+  },
+  {
+   "id": "P0007",
+   "failed": [
+    "java",
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0186",
+   "failed": [
+    "java",
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0003",
+   "failed": [
+    "java",
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0194",
+   "failed": [
+    "kafka",
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0235",
+   "failed": [
+    "java",
+    "distributed_systems"
+   ]
+  },
+  {
+   "id": "P0281",
+   "failed": [
+    "java",
+    "distributed_systems"
+   ]
+  }
+ ],
+ "n_excluded": 20,
+ "scenarios": null,
+ "weights": {
+  "experience": 18.82,
+  "skills": 23.53,
+  "education": 4.71,
+  "progression": 9.41,
+  "domain": 9.41,
+  "project_depth": 20,
+  "impact": 14.12
+ },
+ "assessed": 31,
+ "stop_reason": "no new candidates in last loop",
+ "strategy_history": [
+  {
+   "loop": 1,
+   "action": "reorder_rarest_first",
+   "reason": "Search the rarest skill (distributed systems) first to avoid burying candidates who have it but miss other skills.",
+   "by": "llm",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 30,
+    "n_qualified": 4,
+    "n_provisional": 7,
+    "n_excluded": 19,
+    "n_above_threshold": 4,
+    "new_candidates": 30,
+    "n_skill_reqs": 3,
+    "steps_left": 55,
+    "top_score": 78.9
+   }
+  },
+  {
+   "loop": 2,
+   "action": "stop",
+   "reason": "no new candidates in last loop",
+   "by": "code",
+   "observation": {
+    "loop": 2,
+    "n_candidates": 30,
+    "n_qualified": 4,
+    "n_provisional": 7,
+    "n_excluded": 19,
+    "n_above_threshold": 4,
+    "new_candidates": 0,
+    "n_skill_reqs": 3,
+    "steps_left": 52,
+    "top_score": 78.9
+   }
+  },
+  {
+   "loop": 1,
+   "action": "reorder_rarest_first",
+   "reason": "Search each requirement separately, starting with the rarest skill (distributed systems), to surface candidates who might otherwise be buried in a combined query.",
+   "by": "llm",
+   "observation": {
+    "loop": 1,
+    "n_candidates": 31,
+    "n_qualified": 3,
+    "n_provisional": 7,
+    "n_excluded": 20,
+    "n_above_threshold": 3,
+    "new_candidates": 1,
+    "n_skill_reqs": 3,
+    "steps_left": 46,
+    "top_score": 78.3
+   }
+  },
+  {
+   "loop": 2,
+   "action": "stop",
+   "reason": "no new candidates in last loop",
+   "by": "code",
+   "observation": {
+    "loop": 2,
+    "n_candidates": 31,
+    "n_qualified": 3,
+    "n_provisional": 7,
+    "n_excluded": 20,
+    "n_above_threshold": 3,
+    "new_candidates": 0,
+    "n_skill_reqs": 3,
+    "steps_left": 43,
+    "top_score": 78.3
+   }
+  }
+ ],
+ "warning": null,
+ "spec": {
+  "must": [
+   {
+    "id": "location_any",
+    "type": "location_any",
+    "label": "location",
+    "any": [
+     "bengaluru",
+     "bangalore"
+    ]
+   },
+   {
+    "id": "years",
+    "type": "years",
+    "label": "experience",
+    "min": 5,
+    "max": 8
+   },
+   {
+    "id": "java",
+    "type": "skill_any",
+    "label": "Java",
+    "any": [
+     "java"
+    ]
+   },
+   {
+    "id": "kafka",
+    "type": "skill_any",
+    "label": "Kafka",
+    "any": [
+     "kafka"
+    ]
+   },
+   {
+    "id": "distributed_systems",
+    "type": "skill_any",
+    "label": "Distributed Systems",
+    "any": [
+     "distributed systems"
+    ]
+   }
+  ],
+  "preferred": [
+   "product engineering experience"
+  ]
+ },
+ "notes": [
+  "excluded P0252 (needs_more_depth)",
+  "weight project_depth +5 (renormalised)",
+  "pinned P0258"
+ ],
+ "plan": {
+  "requirements": {
+   "must": [
+    {
+     "id": "location_any",
+     "type": "location_any",
+     "label": "location",
+     "any": [
+      "bengaluru",
+      "bangalore"
+     ]
+    },
+    {
+     "id": "years",
+     "type": "years",
+     "label": "experience",
+     "min": 5,
+     "max": 8
+    },
+    {
+     "id": "java",
+     "type": "skill_any",
+     "label": "Java",
+     "any": [
+      "java"
+     ]
+    },
+    {
+     "id": "kafka",
+     "type": "skill_any",
+     "label": "Kafka",
+     "any": [
+      "kafka"
+     ]
+    },
+    {
+     "id": "distributed_systems",
+     "type": "skill_any",
+     "label": "Distributed Systems",
+     "any": [
+      "distributed systems"
+     ]
+    }
+   ],
+   "preferred": [
+    "product engineering experience"
+   ]
+  },
+  "inferred": [
+   "backend engineer"
+  ],
+  "assumptions": [
+   "Java refers to Java 8 or higher",
+   "Kafka refers to Apache Kafka",
+   "Distributed systems experience implies knowledge of scalable distributed architectures",
+   "Product engineering experience is preferred but not mandatory"
+  ],
+  "unknowns": [],
+  "weights": {
+   "experience": 20,
+   "skills": 25,
+   "education": 5,
+   "progression": 10,
+   "domain": 10,
+   "project_depth": 15,
+   "impact": 15
+  },
+  "first_search": {
+   "mode": "combined",
+   "skills": [
+    "java",
+    "kafka",
+    "distributed systems"
+   ],
+   "filters": {
+    "city_any": [
+     "bengaluru",
+     "bangalore"
+    ],
+    "min_years": 5,
+    "max_years": 8
+   },
+   "k": 30
+  },
+  "strategy_menu": [
+   "reorder_rarest_first",
+   "widen",
+   "expand_synonyms",
+   "stop"
+  ],
+  "stop_conditions": {
+   "max_loops": 3,
+   "enough": ">= 5 candidates above 60%",
+   "max_steps": 60
+  }
+ },
+ "llm_usage": {
+  "calls": 10,
+  "tokens": 5808,
+  "cost": 0.0
+ }
+}
