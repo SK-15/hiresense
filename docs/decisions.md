@@ -48,7 +48,7 @@ How the design evolved, then one entry per decision: what we chose, what we reje
 - **Chosen:** a gradient-boosted classifier over 23 evidence features (counts of strong, weak, negated and learning-only mentions, recency, duration, list-only, date problems, similarity signals) for skill requirements. Years, location, services-only and regex checks stay exact code.
 - **Rejected:** LLM-only assessment, and BART/DeBERTa NLI for everything.
 - **Why:** an LLM reading every candidate costs about 250 calls and 157k tokens for five briefs versus about 28 calls and 4k tokens. A small model is fast, calibrated and abstains. Exact fields should not be learned.
-- **Not done:** the pretrained NLI feature from the original plan (needs torch and a model download). It would help most on paraphrased negation and intent.
+- **NLI:** built (`nli.py`, `make nli`) and measured: alone 21-43%, as features no better than the base model on unseen stress cases, so it is opt-in (`HS_NLI=1`). See the Steps tab.
 
 ### D8. Retrieval: ontology BM25 + LSA, fused
 - **Chosen:** per-skill BM25 over ontology-canonical tokens (so `k8s` = Kubernetes), usage in a job weighted above a skills-list mention, weak-context chunks down-weighted, LSA for semantic similarity, reciprocal-rank fusion, filters that drop only on a *known* violation.

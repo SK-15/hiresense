@@ -81,3 +81,10 @@ details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); }
 #graph .node text { fill: var(--text); font: 600 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 #graph .edge { fill: none; stroke: var(--muted); stroke-width: 1.6; opacity: .7; } #graph .edge.conditional { stroke-dasharray: 5 4; }
 #graph marker path { fill: var(--muted); }
+
+/* steps tab */
+.step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.step-head h3 { margin: 0; flex: 1; }
+.step-n { background: var(--info-bg); color: var(--info); width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.step dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 8px 0; }
+.step dt { font-weight: 700; color: var(--muted, #666); } .step dd { margin: 0; }

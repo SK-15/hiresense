@@ -1,0 +1,54 @@
+{
+  "nli_model": "cross-encoder/nli-deberta-v3-xsmall",
+  "hypothesis": "The candidate has hands-on professional experience with <skill>.",
+  "sets": {
+    "test1": [
+      {
+        "name": "NLI alone (zero-shot)",
+        "acc": 0.429,
+        "macro_f1": 0.357,
+        "false_met": 0,
+        "n": 14
+      },
+      {
+        "name": "classifier, no NLI (default)",
+        "acc": 0.929,
+        "macro_f1": 0.926,
+        "false_met": 0,
+        "n": 14
+      },
+      {
+        "name": "classifier + NLI features",
+        "acc": 0.929,
+        "macro_f1": 0.926,
+        "false_met": 0,
+        "n": 14
+      }
+    ],
+    "test2": [
+      {
+        "name": "NLI alone (zero-shot)",
+        "acc": 0.214,
+        "macro_f1": 0.2,
+        "false_met": 0,
+        "n": 14
+      },
+      {
+        "name": "classifier, no NLI (default)",
+        "acc": 0.929,
+        "macro_f1": 0.926,
+        "false_met": 0,
+        "n": 14
+      },
+      {
+        "name": "classifier + NLI features",
+        "acc": 0.786,
+        "macro_f1": 0.783,
+        "false_met": 1,
+        "n": 14
+      }
+    ]
+  },
+  "ms_per_sentence_pair": 18.1,
+  "verdict": "NLI alone is weak (a strict 'hands-on experience' claim leaves most sentences 'neutral'). Added as features it did NOT beat the base classifier on the unseen stress set, so it stays opt-in (HS_NLI=1) and the default is the base model."
+}

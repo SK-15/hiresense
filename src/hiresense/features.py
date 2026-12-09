@@ -6,6 +6,7 @@ from __future__ import annotations
 import re
 import numpy as np
 from . import ontology as ont, rules
+from .nli import FEATURES as NLI_FEATURES
 from .ontology import split_sentences, is_injection
 
 FEATURES = [
@@ -23,12 +24,14 @@ NEG = re.compile(r"\b(not|no|never|none|nothing|without|zero|n't|yet)\b", re.I)
 LEARN = re.compile(r"\b(read(ing)?|stud(y|ied|ying)|learn(ing|ed)?|interested|keen|familiar|attend(ed)?|workshop|tutorial|shadow(ed)?|watch(ed)?|"
                    r"sat in|hobby(ist)?|side project|explor(e|ing)|lunch-and-learn|blog|certification|demos?|wants?|plans?|may be|prepare)\b", re.I)
 CAP = 120.0
+ALL_FEATURES = FEATURES + NLI_FEATURES   # NLI columns are 0 unless an NLI model is passed to extract()
 
 
-def extract(profile: dict, skills: list[str], asof: str, sig: dict | None = None, idx: int | None = None) -> dict:
+def extract(profile: dict, skills: list[str], asof: str, sig: dict | None = None, idx: int | None = None, nli=None) -> dict:
     asof_m = rules.parse_asof(asof)
     jobs = profile.get("jobs") or []
-    f = {k: 0.0 for k in FEATURES}
+    f = {k: 0.0 for k in ALL_FEATURES}
+    evidence = []      # sentences that mention the skill (premises for the NLI model)
     f["months_since_strong"] = f["months_since_any"] = CAP
     f["has_jobs"] = float(bool(jobs))
     f["bad_dates_profile"] = float(rules.has_bad_dates(profile, asof_m))
@@ -47,6 +50,7 @@ def extract(profile: dict, skills: list[str], asof: str, sig: dict | None = None
         strong = weak = 0
         for x in sents:
             if any(ont.mentions(x, s) for s in skills):
+                evidence.append(x)
                 if rules.WEAK.search(x): weak += 1
                 else: strong += 1
                 if NEG.search(x): f["n_neg_sents"] += 1
@@ -76,8 +80,10 @@ def extract(profile: dict, skills: list[str], asof: str, sig: dict | None = None
     f["n_aliases_hit_distinct"] = float(len(aliases_hit))
     if sig is not None and idx is not None:
         f["bm25_job"], f["bm25_prof"], f["dense_job"] = float(sig["bm25_job"][idx]), float(sig["bm25_prof"][idx]), float(sig["dense_job"][idx])
+    if nli is not None:
+        f.update(nli.score(evidence, skills))
     return f
 
 
-def vector(f: dict) -> np.ndarray:
-    return np.array([f[k] for k in FEATURES], dtype=np.float32)
+def vector(f: dict, names=FEATURES) -> np.ndarray:
+    return np.array([f[k] for k in names], dtype=np.float32)

@@ -199,7 +199,7 @@ def create_app(agent=None) -> FastAPI:
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = {  # allowlist: name -> file (user input never becomes a path)
     "decisions": "docs/decisions.md", "engineering_note": "docs/engineering_note.md", "eval_report": "docs/eval_report.md",
-    "appendix": "docs/appendix.md",
+    "appendix": "docs/appendix.md", "talking_points": "docs/talking_points.md",
     "readme": "README.md",
 }
 router = APIRouter()
@@ -234,6 +234,15 @@ def eval_results():
     path = ROOT / "outputs/eval.json"
     if not path.exists():
         raise HTTPException(404, "no evaluation results yet; run the evaluation first")
+    return json.loads(path.read_text())
+
+
+@router.get("/nli")
+def nli_results():
+    """Result of scripts/nli_eval.py: does the NLI feature help? (404 until `make nli` has been run)"""
+    path = ROOT / "outputs/nli_eval.json"
+    if not path.exists():
+        raise HTTPException(404, "run `make nli` first")
     return json.loads(path.read_text())
 
 

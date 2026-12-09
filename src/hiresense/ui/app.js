@@ -274,6 +274,26 @@ function weightBars(weights) {
   return `<div class="dims">${Object.entries(weights).map(([k, v]) => `<span>${esc(k.replace("_", " "))}</span><div class="bar"><i style="width:${Math.min(100, v * 2.5)}%"></i></div><span>${(+v).toFixed(1)}</span>`).join("")}</div>`;
 }
 
+// ───────────────────────────── STEPS tab ─────────────────────────────
+// One card per pipeline step: what it does, the decision we took, why, what we rejected, and live numbers where they exist.
+async function loadSteps() {
+  const el = $("#steps-body");
+  const steps = await fetch("steps.json").then((r) => r.json());
+  const [ev, nli] = await Promise.all([api("/eval").catch(() => null), api("/nli").catch(() => null)]);
+  const live = {
+    stress: () => ev && `<div class="callout info"><b>Measured (unseen stress cases, n=${ev.stress.test2.n}):</b> keyword ${pct(ev.stress.test2.baseline_literal.acc)}, rules ${pct(ev.stress.test2.rules.acc)}, trained classifier ${pct(ev.stress.test2.classifier.acc)}. False "met": ${ev.stress.test2.rules.false_met} for rules, ${ev.stress.test2.classifier.false_met} for the classifier.</div>`,
+    nli: () => nli ? `<div class="callout warn"><b>Measured: does NLI help?</b> (model ${esc(nli.nli_model)})
+      ${Object.entries(nli.sets).map(([k, rows]) => `<table><tr><th>${esc(k)}</th><th>Accuracy</th><th>False "met"</th></tr>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${pct(r.acc)}</td><td>${r.false_met}/${r.n}</td></tr>`).join("")}</table>`).join("")}
+      <p>${esc(nli.verdict)} Cost: about ${nli.ms_per_sentence_pair} ms per sentence pair on CPU.</p></div>` : `<p class="hint">Run <code>make nli</code> to produce the NLI measurement.</p>`,
+  };
+  el.innerHTML = `<h2>Step by step: what happens and what we decided</h2>
+    <p class="hint">Follow the pipeline top to bottom. Each card: what the step does, the decision, why, and what we rejected.</p>` +
+    steps.map((s) => `<div class="card step"><div class="step-head"><span class="step-n">${s.n}</span><h3>${esc(s.title)}</h3><code>${esc(s.file)}</code></div>
+      <p>${esc(s.does)}</p>
+      <dl><dt>Decision</dt><dd>${esc(s.decision)}</dd><dt>Why</dt><dd>${esc(s.why)}</dd><dt>Rejected</dt><dd>${esc(s.rejected)}</dd></dl>
+      ${s.live && live[s.live] ? (live[s.live]() || "") : ""}</div>`).join("");
+}
+
 // ───────────────────────────── GRAPH tab ─────────────────────────────
 // Fixed layout (x, y) per node; the EDGES come from the API so the picture follows the code.
 const LAYOUT = {
@@ -313,7 +333,7 @@ async function drawGraph() {
 }
 
 // ───────────────────────────── DOCS & DECISIONS ─────────────────────────────
-const DOC_LIST = [["engineering_note", "Engineering note"], ["appendix", "Failures, rubric, calibration"], ["readme", "README"]];
+const DOC_LIST = [["talking_points", "Talking points"], ["engineering_note", "Engineering note"], ["appendix", "Failures, rubric, calibration"], ["readme", "README"]];
 let currentDoc = "engineering_note";
 
 async function loadDoc(name, target) {
@@ -386,7 +406,7 @@ async function boot() {
   $("#brief-select").innerHTML = briefs.map((b, i) => `<option value="${i}">${esc(b.id)}: ${esc(b.kind.replace(/_/g, " "))}</option>`).join("");
   const pick = () => { $("#brief-text").value = briefs[$("#brief-select").value].text; };
   $("#brief-select").addEventListener("change", pick); pick();
-  buildDocButtons(); renderStepper();
+  buildDocButtons(); renderStepper(); loadSteps();
   const health = await api("/healthz").catch(() => ({}));
   $("#status-badges").innerHTML = chip(health.llm ? "LLM: live" : "LLM: offline (rules + policy)", health.llm ? "ok" : "info") + chip(`tools: ${esc(health.tools || "local")}`, "info");
 }

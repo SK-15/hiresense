@@ -5,6 +5,8 @@ Evaluation protocol (labels from data/labels/labels.json):
   * train / held-out split (10 of 30 profiles per brief held out; never used for model or tau selection)
   * leave-one-brief-out (LOBO): train on 4 briefs, test on the 5th, to check generalisation across skills
 Model + threshold tau are chosen by cross-validation on TRAIN only.
+
+Run twice: plain (23 features -> models/must_have_clf.joblib) and with `--nli` (+3 NLI features -> must_have_clf_nli.joblib).
 """
 import json, pathlib, sys, time, hashlib
 import numpy as np
@@ -21,6 +23,14 @@ from hiresense import classifier as C, rules
 from hiresense.retrieval import Retriever
 from hiresense.classifier import load_cases, to_profile
 
+USE_NLI = "--nli" in sys.argv
+NLI_MODEL = None
+if USE_NLI:
+    from hiresense.nli import NLI
+    NLI_MODEL = NLI()
+FEATS = C.F.ALL_FEATURES if USE_NLI else C.F.FEATURES
+print("features:", len(FEATS), "(with NLI)" if USE_NLI else "(no NLI)")
+
 P = {p["id"]: p for p in json.loads((ROOT / "data/profiles.json").read_text())}
 S = json.loads((ROOT / "data/brief_specs.json").read_text())
 ASOF = (ROOT / "data/asof.txt").read_text().strip()
@@ -36,10 +46,10 @@ if any(i["split"] is None for i in items):
     print("NOTE: labels not finalized; using provisional hash split (identical to finalize rule)")
 
 R = Retriever(list(P.values()) + [to_profile(c) for c in load_cases()], ASOF)
-Xtr, ytr, mtr = C.build_pairs(items, S, P, ASOF, R, "train")
-Xte, yte, mte = C.build_pairs(items, S, P, ASOF, R, "heldout")
-Xall, yall, mall = C.build_pairs(items, S, P, ASOF, R)
-Xdev, ydev = C.pairs_from_cases(load_cases("dev"), R, ASOF)
+Xtr, ytr, mtr = C.build_pairs(items, S, P, ASOF, R, "train", NLI_MODEL)
+Xte, yte, mte = C.build_pairs(items, S, P, ASOF, R, "heldout", NLI_MODEL)
+Xall, yall, mall = C.build_pairs(items, S, P, ASOF, R, None, NLI_MODEL)
+Xdev, ydev = C.pairs_from_cases(load_cases("dev"), R, ASOF, NLI_MODEL)
 Xtr_aug, ytr_aug = np.vstack([Xtr, Xdev]), np.concatenate([ytr, ydev])
 print(f"pairs: train {len(ytr)}  heldout {len(yte)}  | reviewed items {reviewed}/{len(items)}")
 print("class balance train (met/not_met/unknown):", np.bincount(ytr, minlength=3))
@@ -112,7 +122,7 @@ print(f"  mean macroF1 = {np.mean([r['f1'] for r in lobo]):.3f}, total false_met
 
 print("\n== INDEPENDENT STRESS (hand-written, truth not from rules) ==")
 for split in ("test1", "test2"):
-    cs = load_cases(split); Xs, ys = C.pairs_from_cases(cs, R, ASOF)
+    cs = load_cases(split); Xs, ys = C.pairs_from_cases(cs, R, ASOF, NLI_MODEL)
     note = "(exposed while debugging)" if split == "test1" else "(written before the fix, never inspected)"
     print(f" {split} n={len(ys)} {note}")
     lit = np.array([0 if c["skill"] in c["text"].lower() else 1 for c in cs])
@@ -123,9 +133,10 @@ for split in ("test1", "test2"):
         report(nm, ys, pr)
 
 # final model on train+heldout is NOT used: keep the held-out clean. Save the train-only model.
-C.MustHaveClassifier(clf_model, tau).save()
-print("\nsaved", C.MODEL_PATH)
+path = C.NLI_MODEL_PATH if USE_NLI else C.MODEL_PATH
+C.MustHaveClassifier(clf_model, tau, FEATS).save(path)
+print("\nsaved", path)
 if mname == "logreg" or mname.startswith("logreg"):
     lr = clf_model.named_steps["logisticregression"]
     from hiresense import features as F
-    print("top |coef| for 'met':", sorted(zip(F.FEATURES, lr.coef_[0].round(2)), key=lambda x: -abs(x[1]))[:6])
+    print("top |coef| for 'met':", sorted(zip(FEATS, lr.coef_[0].round(2)), key=lambda x: -abs(x[1]))[:6])

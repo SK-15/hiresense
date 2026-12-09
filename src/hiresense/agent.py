@@ -392,6 +392,10 @@ def build_agent(db_path=":memory:", llm=None, cfg=None, tools_wrapper=None, data
     key = (str(data_dir), len(profiles), asof)
     R = _RCACHE.get(key) or _RCACHE.setdefault(key, Retriever(profiles, asof))  # index is read-only: safe to share
     clf = C.MustHaveClassifier.load() if use_classifier and C.MODEL_PATH.exists() else None
+    if use_classifier and os.getenv("HS_NLI") == "1" and C.NLI_MODEL_PATH.exists():   # opt-in: needs torch + transformers
+        from . import nli
+        if nli.available():
+            clf = C.MustHaveClassifier.load(C.NLI_MODEL_PATH, nli.NLI())
     store = Store(db_path)
     if tools_mode == "mcp":
         from .mcp_client import McpTools
