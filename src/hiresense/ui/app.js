@@ -425,7 +425,7 @@ async function drawGraph() {
 }
 
 // ───────────────────────────── DOCS & DECISIONS ─────────────────────────────
-const DOC_LIST = [["talking_points", "Talking points"], ["engineering_note", "Engineering note"], ["appendix", "Failures, rubric, calibration"], ["readme", "README"]];
+const DOC_LIST = [["solution", "Solution explained"], ["talking_points", "Talking points"], ["engineering_note", "Engineering note"], ["appendix", "Failures, rubric, calibration"], ["readme", "README"]];
 let currentDoc = "engineering_note";
 
 async function loadDoc(name, target) {

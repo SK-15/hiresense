@@ -199,7 +199,7 @@ def create_app(agent=None) -> FastAPI:
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = {  # allowlist: name -> file (user input never becomes a path)
     "decisions": "docs/decisions.md", "engineering_note": "docs/engineering_note.md", "eval_report": "docs/eval_report.md",
-    "appendix": "docs/appendix.md", "talking_points": "docs/talking_points.md",
+    "appendix": "docs/appendix.md", "talking_points": "docs/talking_points.md", "solution": "docs/SOLUTION_EXPLAINED.md",
     "readme": "README.md",
 }
 router = APIRouter()

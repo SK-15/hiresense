@@ -57,6 +57,7 @@ Other commands: `make demo` (runs all 5 briefs, writes `outputs/`), `make eval` 
 
 ## Docs
 
+- `docs/SOLUTION_EXPLAINED.md`: the whole solution in plain language (start here)
 - `docs/talking_points.md`: simple talking points and the assessment checklist
 - `docs/engineering_note.md`: design, models, scale plan (the assignment note)
 - `docs/decisions.md`: choices made and why
